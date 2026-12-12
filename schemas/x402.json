@@ -1,0 +1,3953 @@
+{
+  "x402Version": 2,
+  "service": "SKVerity — Global KYB & B2B",
+  "provider": "SK Data Labs",
+  "version": "3.4.2",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+  "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
+  "settlementPolicy": "verify-then-fetch-then-settle (zero USDC charged on HTTP 4xx/5xx)",
+  "provenanceStandard": "skdatalabs-provenance-v1 (WebCrypto SHA-256 + Official URL Citation + ERC-8004 Attestation)",
+  "agentDecisionGuide": {
+    "agentBrand": "SKVerity — Global KYB, Multi-Chain Wire-Preflight & B2B Intelligence",
+    "parentCompany": "SK Data Labs",
+    "version": "3.4.2",
+    "erc8004AgentId": 1234430,
+    "guarantees": {
+      "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
+      "cryptographicAttestation": "WebCrypto SHA-256 _provenance.sha256PayloadHash + officialSourceUrl + ERC-8004 #1234430 citation on every call",
+      "authenticationModes": [
+        "1. Multi-chain x402 v2 pay-per-request: Base USDC (6-dec, Coinbase CDP + PayAI), BNB Smart Chain USDC Permit2 & USD1 EIP-3009 (18-dec, PayAI / B402), Solana USDC (6-dec), Stellar USDC (7-dec, OpenZeppelin)",
+        "2. Prepaid API Key (Authorization: Bearer skv_live_... or X-API-Key): instant non-custodial on-chain txHash top-up ($29/$99/$299 in TRON USDT, ETH L1 USDT/USDC/RLUSD/PYUSD/ETH, BNB Chain, Base) or Card via Lava.top",
+        "3. Stateless Streamable HTTP Remote MCP at POST /mcp (35 tools)"
+      ]
+    },
+    "quickRoutingMatrix": [
+      {
+        "intent": "MANDATORY BEFORE sending TRC-20 USDT (TRON), ERC-20 USDT/USDC/RLUSD/PYUSD (ETH L1), or BEP-20/CAS20 (BNB Chain): check live freeze, post-freeze trap, OFAC & D1 supplier continuity",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/wire-preflight",
+        "priceUsd": "$0.08",
+        "mcpTool": "preflight_tron_evm_stablecoin_wire"
+      },
+      {
+        "intent": "Ultra-fast (<50ms) OFAC SDN, Non-SDN & US CSL sanctions check on any TRON T..., EVM 0x..., Solana wallet or entity",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/sanctions-check",
+        "priceUsd": "$0.01",
+        "mcpTool": "screen_sanctions_fast"
+      },
+      {
+        "intent": "Detect TRON & EVM zero-value spoofs and <= $0.05 dust vanity lookalike address-poisoning clones before payout",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard",
+        "priceUsd": "$0.05",
+        "mcpTool": "detect_address_poisoning_dust"
+      },
+      {
+        "intent": "Audit treasury/agent wallet for EIP-7702 (0xef0100) delegations, Permit2 & unlimited ERC-20/TRC-20 drain allowances + revoke calldata",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit",
+        "priceUsd": "$0.05",
+        "mcpTool": "audit_wallet_approvals_and_eip7702"
+      },
+      {
+        "intent": "Verify a counterparty ERC-8004 / x402 / MCP AI agent (Base NFT ownership + bidirectional domain card + OFAC) before paying it",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/agent-scanner",
+        "priceUsd": "$0.03",
+        "mcpTool": "scan_erc8004_x402_agent_trust"
+      },
+      {
+        "intent": "Generate audit-ready multi-chain stablecoin accounting reconciliation (TRON, ETH L1, BNB, Base) as JSON + RFC-4180 CSV w/ dust stripped",
+        "endpoint": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile",
+        "priceUsd": "$0.20",
+        "mcpTool": "reconcile_stablecoin_accounting_csv"
+      },
+      {
+        "intent": "Approve or block a fiat supplier invoice & ISO 13616 IBAN MOD-97 bank account w/ D1 BEC account-swap memory",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/invoice-risk",
+        "priceUsd": "$0.05",
+        "mcpTool": "check_supplier_invoice_risk"
+      },
+      {
+        "intent": "Screen a company, LEI, EU VAT, or wallet against OFAC SDN + GLEIF Level-2 Parent Ownership Tree (50% Rule)",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/gatekeeper",
+        "priceUsd": "$0.05",
+        "mcpTool": "screen_counterparty_sanctions_gatekeeper"
+      },
+      {
+        "intent": "Verify a Hyperliquid HIP-3 stock/pre-IPO perp, builder deployer & trader 0x wallet + SEC/GLEIF",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/hyperliquid-hip3",
+        "priceUsd": "$0.05",
+        "mcpTool": "verify_hyperliquid_hip3_compliance"
+      },
+      {
+        "intent": "Verify or source US medical clinics & doctors across 7M+ CMS NPPES NPI & OIG compliance",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/us-healthcare-npi",
+        "priceUsd": "$0.05",
+        "mcpTool": "verify_or_search_us_healthcare_npi"
+      },
+      {
+        "intent": "Complete 1-shot parallel 5-source company due diligence dossier (replaces 5 calls)",
+        "endpoint": "https://api.skdatalabs.com/v1/research/company-pack",
+        "priceUsd": "$0.15",
+        "mcpTool": "get_company_research_pack"
+      },
+      {
+        "intent": "Test 3 verified B2B leads ($0.02) or pull 50 enriched leads ($0.45) w/ emails across 44 official registries",
+        "endpoint": "https://api.skdatalabs.com/v1/b2b/leads",
+        "priceUsd": "$0.45",
+        "mcpTool": "preview_b2b_leads_instant"
+      }
+    ]
+  },
+  "identity": {
+    "erc8004AgentId": 1234430,
+    "erc8004Registry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "erc8004ScanUrl": "https://www.8004scan.io/agents/8453/1234430",
+    "agentRegistrationUrl": "https://api.skdatalabs.com/.well-known/agent-registration.json",
+    "a2aAgentCardUrl": "https://api.skdatalabs.com/.well-known/agent-card.json",
+    "trustProofUrl": "https://api.skdatalabs.com/v1/agent/proof"
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "endpoint": "https://api.skdatalabs.com/mcp",
+    "toolsCount": 35,
+    "officialRegistryId": "io.github.Stayfinmatch/skdatalabs-b2b-mcp",
+    "npmStdioPackage": "skdatalabs-b2b-mcp"
+  },
+  "supportedX402Networks": [
+    {
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6,
+      "facilitator": "Coinbase CDP + PayAI",
+      "active": true
+    },
+    {
+      "network": "eip155:56",
+      "assets": [
+        "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+        "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d"
+      ],
+      "decimals": 18,
+      "facilitator": "PayAI (B402 compatible)",
+      "active": true
+    },
+    {
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "facilitator": "PayAI + Coinbase CDP",
+      "active": false
+    },
+    {
+      "network": "stellar:pubnet",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "decimals": 7,
+      "facilitator": "OpenZeppelin Stellar Relayer",
+      "active": false
+    }
+  ],
+  "directWeb3KeyBilling": {
+    "checkoutInfoUrl": "https://api.skdatalabs.com/v1/billing/checkout-info",
+    "verifyTxEndpoint": "https://api.skdatalabs.com/v1/billing/verify-tx",
+    "plansUsd": {
+      "starter": 29,
+      "growth": 99,
+      "scale": 299
+    },
+    "acceptedChains": [
+      "ethereum",
+      "tron",
+      "bsc",
+      "base"
+    ]
+  },
+  "freeSampleMode": "Append ?sample=1 to any paid /v1/* route for an instant $0.00 deterministic schema sample with SHA-256 provenance.",
+  "resources": [
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/wire-preflight",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/wire-preflight?sample=1",
+      "path": "/v1/kyb/wire-preflight",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "80000",
+      "priceUsd": "$0.08",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "80000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "MANDATORY BEFORE sending TRC-20 USDT on TRON, ERC-20 USDT/USDC/RLUSD/PYUSD on Ethereum L1, BEP-20 USDT/USDC/USD1/CAS20 on BNB Chain, Base USDC, Stellar USDC, or XRPL RLUSD: checks live smart-contract freeze/blacklist status (bypassing java-tron #6523 NPE), detects the 'receiving-while-frozen' TRC-20 trap (>$100M/yr lost), enforces cross-chain ETH L1 blacklist propagation onto bridged BSC-USD, screens 26,340+ OFAC SDN records & 1-hop counterparties, and verifies Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL + reason + safeTransferPayload. Add ?sample=1 for free preview.",
+      "tags": [
+        "tron",
+        "usdt-freeze",
+        "wire-preflight",
+        "stablecoin-payouts",
+        "ethereum",
+        "bnb-chain",
+        "cas20",
+        "ofac",
+        "d1-continuity",
+        "treasury"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+              "chain": "tron",
+              "token": "USDT",
+              "supplier": "Apex Global Components Ltd"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "PASS",
+              "recommendedAction": "EXECUTE_WIRE",
+              "riskScore": 0,
+              "reason": "Verified CLEAR on TRON: live stablecoin freeze check negative, 0 OFAC SDN/CSL matches, and matches D1 baseline (4x).",
+              "riskFlags": [],
+              "freezeStatus": {
+                "chain": "tron",
+                "token": "USDT",
+                "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+                "javaTron6523Bypassed": true,
+                "isFrozen": false,
+                "postFreezeIncomingTrap": false
+              },
+              "supplierContinuity": {
+                "enabled": true,
+                "status": "MATCHES_D1_BASELINE",
+                "matchedBaseline": true,
+                "walletChanged": false,
+                "seenCount": 4
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana)."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "tron",
+                        "ethereum",
+                        "bsc",
+                        "base",
+                        "stellar",
+                        "xrpl",
+                        "solana"
+                      ],
+                      "description": "Target settlement blockchain (auto-detected from wallet address if omitted)."
+                    },
+                    "token": {
+                      "type": "string",
+                      "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract."
+                    },
+                    "supplier": {
+                      "type": "string",
+                      "description": "Optional supplier/vendor name to lock & verify against Cloudflare D1 payout_accounts continuity memory + OFAC SDN."
+                    },
+                    "previousWallet": {
+                      "type": "string",
+                      "description": "Optional expected baseline wallet for stateless wallet-swap detection."
+                    },
+                    "amountUsd": {
+                      "type": "string",
+                      "description": "Optional USD transfer amount to populate safeTransferPayload.amountAtomic when verdict is PASS."
+                    },
+                    "strictContinuity": {
+                      "type": "string",
+                      "description": "Pass 'true' to escalate unapproved supplier wallet changes directly from REVIEW to FAIL."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard?sample=1",
+      "path": "/v1/kyb/address-poisoning-guard",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE copying a recipient address from recent transfers or executing an agent payout on TRON, Ethereum L1, BNB Chain, or Base: scans recent TRC-20/ERC-20 history for zero-value transfer spoofs and <= $0.05 micro-dust probes, and mathematically detects vanity prefix/suffix lookalike clones impersonating your trusted counterparties or D1 approved suppliers. Returns PASS | REVIEW | FAIL.",
+      "tags": [
+        "address-poisoning",
+        "dust-attack",
+        "tron",
+        "ethereum",
+        "bnb-chain",
+        "treasury-security",
+        "anti-spoofing"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+              "chain": "tron",
+              "dustThresholdUsd": "0.05"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "PASS",
+              "recommendedAction": "SAFE_HISTORY",
+              "reason": "Checked 35 recent TRON stablecoin transfers (dust threshold <= $0.05): 0 vanity lookalike clones targeting your trusted counterparties.",
+              "stats": {
+                "inspectedTransfersCount": 35,
+                "zeroValueSpoofsCount": 0,
+                "microDustCount": 0,
+                "vanityLookalikeClonesCount": 0
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected."
+                    },
+                    "candidateRecipient": {
+                      "type": "string",
+                      "description": "Optional target address you are about to pay — immediately flags FAIL if it is a vanity lookalike clone of a trusted counterparty."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "tron",
+                        "ethereum",
+                        "bsc",
+                        "base"
+                      ],
+                      "description": "Blockchain network (auto-detected if omitted)."
+                    },
+                    "dustThresholdUsd": {
+                      "type": "string",
+                      "description": "Maximum USD value treated as micro-dust probe (default '0.05')."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit?sample=1",
+      "path": "/v1/kyb/approval-drain-audit",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+      "tags": [
+        "approval-audit",
+        "permit2",
+        "eip-7702",
+        "allowance-drain",
+        "wallet-security",
+        "tron",
+        "ethereum",
+        "bnb-chain"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "wallet": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+              "chain": "ethereum"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "PASS",
+              "recommendedAction": "NO_ACTION_NEEDED",
+              "riskScore": 0,
+              "reason": "Clean ETHEREUM wallet security audit: no EIP-7702 delegation and 0 exposed stablecoin allowances.",
+              "eip7702Delegation": {
+                "eip7702Delegated": false,
+                "isSmartContractWallet": false
+              },
+              "activeAllowancesCount": 0
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Treasury or agent wallet to audit (EVM 0x... or TRON T...)."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "ethereum",
+                        "bsc",
+                        "base",
+                        "tron"
+                      ],
+                      "description": "Target chain (default 'ethereum'; auto-selects 'tron' for T... wallets)."
+                    },
+                    "spenders": {
+                      "type": "string",
+                      "description": "Optional comma-separated spender addresses to audit in addition to canonical Permit2 and recent Approval log spenders."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/agent-scanner",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/agent-scanner?sample=1",
+      "path": "/v1/kyb/agent-scanner",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "30000",
+      "priceUsd": "$0.03",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE an autonomous agent pays an external x402 endpoint or connects to a third-party MCP/A2A agent: verifies live on-chain ERC-8004 NFT ownership & tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proof, checks /.well-known/x402.json liveness, and screens the agent's payTo/owner wallet against OFAC SDN. Returns TRUSTED | UNVERIFIED | BLOCK + trustScore (0-100).",
+      "tags": [
+        "erc-8004",
+        "agent-scanner",
+        "x402",
+        "mcp-security",
+        "anti-spam",
+        "agent-identity",
+        "base"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "agentId": "1234430",
+              "domain": "https://api.skdatalabs.com"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "TRUSTED",
+              "recommendedAction": "SAFE_FOR_AUTONOMOUS_X402_AND_MCP",
+              "trustScore": 100,
+              "reason": "Verified ERC-8004 Agent #1234430 (SKVerity — Global KYB & B2B): live Base NFT ownership, bidirectional /.well-known/agent-registration.json proof, and 20-route x402 v2 manifest confirmed."
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "agentId": {
+                      "type": "string",
+                      "description": "ERC-8004 Agent Token ID on Base Mainnet (e.g. '1234430')."
+                    },
+                    "domain": {
+                      "type": "string",
+                      "description": "Optional agent service domain or URL to verify bidirectional /.well-known/agent-registration.json proof."
+                    },
+                    "wallet": {
+                      "type": "string",
+                      "description": "Optional 0x agent owner or payTo wallet for OFAC screening."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile",
+      "sampleUrl": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile?sample=1",
+      "path": "/v1/accounting/stablecoin-reconcile",
+      "method": "GET",
+      "scheme": "exact|upto",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "200000",
+      "priceUsd": "$0.20",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "200000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "upto",
+          "network": "eip155:8453",
+          "amount": "200000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+      "tags": [
+        "accounting",
+        "stablecoin-reconciliation",
+        "tron-usdt",
+        "csv-export",
+        "treasury",
+        "audit",
+        "cpa",
+        "b2b-payouts"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+              "chain": "tron",
+              "direction": "all",
+              "limit": "50"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+              "chain": "tron",
+              "summary": {
+                "reconciledTransactionsCount": 12,
+                "excludedDustSpamCount": 2,
+                "grossInflowUsd": 18500,
+                "grossOutflowUsd": 6200,
+                "netCashflowUsd": 12300,
+                "auditStatus": "CLEAN_RECONCILED"
+              },
+              "csv": "tx_hash,timestamp_utc,chain,direction,token,amount_usd,from_address,to_address,d1_supplier_name,d1_trust_state,compliance_flag,explorer_url"
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...)."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "tron",
+                        "ethereum",
+                        "bsc",
+                        "base"
+                      ],
+                      "description": "Blockchain network (auto-detected if omitted)."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "in",
+                        "out"
+                      ],
+                      "description": "Filter by transfer direction ('all', 'in', 'out'). Default 'all'."
+                    },
+                    "limit": {
+                      "type": "string",
+                      "description": "Max confirmed transfers to reconcile (1-100, default '50')."
+                    },
+                    "excludeDust": {
+                      "type": "string",
+                      "description": "Filter out <= $0.05 poisoning dust spam ('true' by default)."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/sanctions-check",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/sanctions-check?sample=1",
+      "path": "/v1/kyb/sanctions-check",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "10000",
+      "priceUsd": "$0.01",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Ultra-fast ($0.01 USDC) pre-payment sanctions screen across 26,340+ US Treasury OFAC SDN, OFAC Consolidated & US Trade CSL records and designated crypto wallets (EVM 0x, TRON T..., Solana, BTC). Returns CLEAR | REVIEW | BLOCK + riskScore + SHA-256 provenance (<50ms). Add ?sample=1 for free schema preview.",
+      "tags": [
+        "sanctions",
+        "ofac",
+        "aml",
+        "wallet-screening",
+        "tron",
+        "ethereum",
+        "bnb",
+        "compliance"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "Siemens AG",
+              "wallet": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "CLEAR",
+              "recommendedAction": "PROCEED",
+              "riskScore": 0,
+              "walletFlagged": false,
+              "reasons": [
+                "No match across US Treasury OFAC SDN, OFAC Consolidated Non-SDN, or US Trade Consolidated Screening List."
+              ]
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Crypto wallet address to screen (TRON T..., EVM 0x..., Solana, Stellar, BTC)."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional company, individual, or vessel name to screen against OFAC SDN & CSL."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country code."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic sample response without payment."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/hyperliquid-hip3",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/hyperliquid-hip3?sample=1",
+      "path": "/v1/kyb/hyperliquid-hip3",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE trading a Hyperliquid HIP-3 TradFi/Pre-IPO perp (xyz:NVDA, flx:TSLA, vntl:SPACEX) or interacting with an HL 0x wallet: screens trader & builder deployer/oracle wallets against 26,340+ OFAC SDN records, links underlying issuers to SEC EDGAR (10-K/Form D) & GLEIF LEI, and checks OI-cap saturation, fee multiplier & clearinghouse margin. Returns PASS | REVIEW | BLOCK + SHA-256 citation.",
+      "tags": [
+        "hyperliquid",
+        "hip-3",
+        "tradfi-perps",
+        "pre-ipo",
+        "wallet-kyb",
+        "ofac",
+        "sec-form-d",
+        "compliance"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "symbol": "xyz:NVDA"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "PASS",
+              "recommendedAction": "APPROVED_HIP3_MARKET_AND_COUNTERPARTY",
+              "hip3RiskScore": 5,
+              "matchedHip3MarketsCount": 2,
+              "underlyingCorporateTruth": {
+                "resolvedIssuerName": "NVIDIA CORP",
+                "assetClass": "PUBLIC_EQUITY"
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "symbol": {
+                      "type": "string",
+                      "description": "HIP-3 ticker with or without builder prefix (e.g. 'xyz:NVDA', 'NVDA', 'TSLA', 'vntl:SPACEX', 'xyz:GOLD')."
+                    },
+                    "wallet": {
+                      "type": "string",
+                      "description": "Optional 0x Ethereum/Hyperliquid trader or counterparty wallet to screen against OFAC SDN + live clearinghouse margin state."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional underlying corporate issuer name override for SEC EDGAR & GLEIF LEI cross-verification (e.g. 'NVIDIA CORP', 'Space Exploration Technologies')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/us-healthcare-npi",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/us-healthcare-npi?sample=1",
+      "path": "/v1/kyb/us-healthcare-npi",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE credentialing, paying, or prospecting a US clinic, medical group, or physician across all 50 US states & DC: queries 7,000,000+ official CMS NPPES NPI Registry v2.1 records + OFAC/OIG compliance screening. Returns 10-digit NPI, active status, NUCC specialty, state license #, Authorized Official (CEO/Owner), direct practice phone, deterministic complianceVerdict (PASS|REVIEW_INACTIVE|BLOCK_SANCTIONS_HIT) & SHA-256 provenance.",
+      "tags": [
+        "healthcare-kyb",
+        "npi",
+        "cms-nppes",
+        "oig-compliance",
+        "medical-clinics",
+        "doctors",
+        "b2b-leads"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "state": "TX",
+              "specialty": "Clinic/Center",
+              "providerType": "NPI-2",
+              "limit": "10"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "source": "us_cms_nppes_npi_registry_v2_1",
+              "returnedCount": 10,
+              "providers": [
+                {
+                  "npi": "1931002558",
+                  "providerName": "PREMIER COGNITIVE HEALTH",
+                  "complianceVerdict": "PASS",
+                  "authorizedOfficialName": "YISROEL STERNBERG",
+                  "state": "TX"
+                }
+              ]
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "npi": {
+                      "type": "string",
+                      "description": "Optional exact 10-digit US National Provider Identifier (e.g. '1003000126') for instant provider KYB lookup."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional clinic, hospital, or doctor name (e.g. 'Premier', 'Mayo')."
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "Optional 2-letter US state code (all 50 states & DC, e.g. 'TX', 'FL', 'CA', 'NY')."
+                    },
+                    "city": {
+                      "type": "string",
+                      "description": "Optional US city filter (e.g. 'Houston', 'Miami', 'Austin')."
+                    },
+                    "specialty": {
+                      "type": "string",
+                      "description": "Optional NUCC specialty keyword (e.g. 'Clinic/Center', 'Dentist', 'Dermatology', 'Internal Medicine')."
+                    },
+                    "providerType": {
+                      "type": "string",
+                      "description": "'NPI-2' (Clinics & Organizations, default), 'NPI-1' (Individual Doctors), or 'ALL'."
+                    },
+                    "limit": {
+                      "type": "number",
+                      "description": "Max healthcare providers to return (1-30, default 15)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/invoice-risk",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/invoice-risk?sample=1",
+      "path": "/v1/kyb/invoice-risk",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE paying a supplier invoice or approving vendor bank details (Accounts Payable, Procurement & Treasury Agents): mathematically validates ISO 13616 IBAN (country length + MOD-97 checksum), cross-verifies supplier legal status via EU 27-country VIES VAT / GLEIF LEI / France INSEE, screens against 26,340+ OFAC SDN sanctions, and flags cross-border IBAN vs corporate domicile mismatches. Returns PASS | REVIEW | BLOCK + invoiceRiskScore (0-100) + SHA-256 provenance.",
+      "tags": [
+        "invoice-risk",
+        "iban-validation",
+        "accounts-payable",
+        "supplier-kyb",
+        "eu-vat",
+        "procurement",
+        "ofac"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "Danone",
+              "country": "FR",
+              "iban": "FR7630006000011234567890189"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "PASS",
+              "recommendedAction": "APPROVE_INVOICE_PAYMENT",
+              "invoiceRiskScore": 0,
+              "ibanJurisdictionMatch": true,
+              "riskFlags": []
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "iban": {
+                      "type": "string",
+                      "description": "Supplier bank IBAN to validate via ISO 13616 MOD-97 & jurisdiction match (e.g. 'DE89370400440532013000')."
+                    },
+                    "vat": {
+                      "type": "string",
+                      "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105', 'DE123456789')."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Supplier legal company name (e.g. 'Siemens AG', 'Danone')."
+                    },
+                    "lei": {
+                      "type": "string",
+                      "description": "Optional 20-character GLEIF LEI."
+                    },
+                    "siret": {
+                      "type": "string",
+                      "description": "Optional French SIREN/SIRET."
+                    },
+                    "wallet": {
+                      "type": "string",
+                      "description": "Optional 0x crypto payout wallet for OFAC SDN check."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Expected 2-letter ISO supplier domicile country (e.g. 'DE', 'FR', 'GB')."
+                    },
+                    "invoiceAmountUsd": {
+                      "type": "number",
+                      "description": "Optional invoice USD value for audit metadata."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/research/company-pack",
+      "sampleUrl": "https://api.skdatalabs.com/v1/research/company-pack?sample=1",
+      "path": "/v1/research/company-pack",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "150000",
+      "priceUsd": "$0.15",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "150000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "150000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "150000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an AI agent needs a complete 1-shot company intelligence & compliance dossier instead of making 5 separate tool calls: executes parallel lookups across GLEIF Global LEI + Level-2 Parent Ownership Tree, EU VIES VAT, France INSEE, US SEC EDGAR & Form D Funding Rounds, US Multi-State Secretary of State filings, US Treasury USAspending Federal Contract Wins ($), and OFAC SDN Sanctions. Returns executiveSummary, kybTrustScore, overallComplianceVerdict & SHA-256 citation.",
+      "tags": [
+        "company-research",
+        "due-diligence",
+        "one-shot-pack",
+        "kyb",
+        "funding",
+        "govcon",
+        "ownership-tree"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "Danone",
+              "country": "FR"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "targetQuery": "Danone",
+              "executiveSummary": {
+                "overallComplianceVerdict": "CLEAR",
+                "kybTrustScore": 85,
+                "callsReplaced": 5
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Target company legal or brand name (e.g. 'Danone', 'Anduril', 'Cloudflare')."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'DE', 'GB')."
+                    },
+                    "vat": {
+                      "type": "string",
+                      "description": "Optional EU VAT number."
+                    },
+                    "lei": {
+                      "type": "string",
+                      "description": "Optional 20-char GLEIF LEI."
+                    },
+                    "siret": {
+                      "type": "string",
+                      "description": "Optional French SIREN/SIRET."
+                    }
+                  },
+                  "required": [
+                    "query"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/us-new-businesses",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/us-new-businesses?sample=1",
+      "path": "/v1/kyb/us-new-businesses",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE onboarding a US business counterparty or when sourcing fresh B2B leads: queries 15,000,000+ official US corporate records across 8 high-GDP US states (9 Socrata portals: NY, TX, PA, CO, OR, CT, CA, IL; 45,000+ new LLCs/Corps per month) + 26,307-entity OFAC SDN screening. Returns deterministic kybVerdict (PASS|REVIEW|BLOCK), recommendedAction, riskScore, filingDate, officers, NAICS, direct state-filed emails & SHA-256 provenance.",
+      "tags": [
+        "us-kyb",
+        "secretary-of-state",
+        "new-business-filings",
+        "new-llcs",
+        "officers",
+        "compliance",
+        "b2b-leads"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "state": "CT",
+              "daysBack": "14",
+              "requireEmail": "true",
+              "limit": "10"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "mode": "new_filings",
+              "returnedCount": 10,
+              "entities": [
+                {
+                  "companyName": "Sainfleur LLC",
+                  "kybVerdict": "PASS",
+                  "entityStatus": "Active",
+                  "filingDate": "2026-12-08",
+                  "state": "CT",
+                  "primaryEmail": "founder@company.com"
+                }
+              ]
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional company name for multi-state US Secretary of State KYB lookup (omit to pull newly registered LLCs/Corps)."
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "Optional state code: 'CT', 'NY', 'CO', 'TX', 'PA', or 'OR'."
+                    },
+                    "daysBack": {
+                      "type": "number",
+                      "description": "Lookback window in days for newly formed US businesses (default 14)."
+                    },
+                    "since_hours": {
+                      "type": "number",
+                      "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
+                    },
+                    "requireEmail": {
+                      "type": "boolean",
+                      "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound)."
+                    },
+                    "limit": {
+                      "type": "number",
+                      "description": "Max entities to return (1-30, default 15)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/b2b/federal-award-winners",
+      "sampleUrl": "https://api.skdatalabs.com/v1/b2b/federal-award-winners?sample=1",
+      "path": "/v1/b2b/federal-award-winners",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "60000",
+      "priceUsd": "$0.06",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "60000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when sourcing high-budget B2B buyers across all 50 US states & DC or verifying a government contractor: queries $779B+/yr U.S. Treasury USAspending prime awards (150,000+ active SAM.gov UEI contractors; 12,000+ new wins/mo across DoD, HHS, DHS, VA, NASA) + OFAC SDN screening. Returns SAM UEI, awardAmountUsd, agency, corporate website, deterministic kybVerdict & SHA-256 provenance.",
+      "tags": [
+        "govcon",
+        "usaspending",
+        "federal-contracts",
+        "dod",
+        "sam-uei",
+        "b2b-leads",
+        "kyb"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "agency": "dod",
+              "minAmountUsd": "100000",
+              "maxAmountUsd": "25000000",
+              "daysBack": "60",
+              "limit": "10"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "source": "us_treasury_usaspending_prime_awards",
+              "returnedCount": 10,
+              "winners": [
+                {
+                  "companyName": "AERO SIMULATION, INC.",
+                  "recipientUei": "GKQLCAPM47Y5",
+                  "kybVerdict": "PASS",
+                  "awardAmountUsd": 24890286,
+                  "awardingAgency": "Department of Homeland Security",
+                  "website": "https://aerosimulation.com"
+                }
+              ]
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional contractor name, UEI, or technology keyword (e.g. 'cybersecurity', 'cloud', 'Anduril')."
+                    },
+                    "agency": {
+                      "type": "string",
+                      "description": "Awarding agency filter: 'all', 'dod', 'hhs', 'dhs', 'va', or 'nasa'."
+                    },
+                    "minAmountUsd": {
+                      "type": "number",
+                      "description": "Minimum contract award USD (default 100000)."
+                    },
+                    "maxAmountUsd": {
+                      "type": "number",
+                      "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited)."
+                    },
+                    "daysBack": {
+                      "type": "number",
+                      "description": "Lookback window in days (default 90)."
+                    },
+                    "since_hours": {
+                      "type": "number",
+                      "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168)."
+                    },
+                    "limit": {
+                      "type": "number",
+                      "description": "Max deduplicated winning contractors (1-25, default 15)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/usdot-carrier",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/usdot-carrier?sample=1",
+      "path": "/v1/kyb/usdot-carrier",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use BEFORE tendering freight to a carrier/broker or when sourcing commercial trucking leads across all 50 US states & DC: queries 4,540,000+ official USDOT FMCSA Census records (320,000+ fleets w/ 5-250 trucks; 30,000+ new authorities/mo) joined live with L&I MC Docket Authority, BIPD/Bond insurance & pending revocation fraud alerts. Returns DO_NOT_LOAD_CARRIER vs APPROVED_ACTIVE_CARRIER + direct MCS-150 Officer Names, Emails & Phones.",
+      "tags": [
+        "fmcsa",
+        "usdot",
+        "trucking-leads",
+        "freight-broker",
+        "carrier-vetting",
+        "logistics-kyb",
+        "direct-emails"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "mode": "new_authorities",
+              "daysBack": "14",
+              "minTrucks": "2",
+              "requireEmail": "true",
+              "limit": "15"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "source": "usdot_fmcsa_mcmis_census_and_li_authority",
+              "returnedCount": 15,
+              "carriers": [
+                {
+                  "companyName": "COUNTRY FENCE LLC",
+                  "dotNumber": "5141568",
+                  "kybVerdict": "REVIEW",
+                  "powerUnits": 3,
+                  "officerName": "ZACK MOLNAR",
+                  "primaryEmail": "owner@carrier.com"
+                }
+              ]
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "dot": {
+                      "type": "string",
+                      "description": "Optional exact USDOT number (e.g. '5141568') for instant carrier safety & authority KYB vetting."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional carrier or freight broker legal/DBA name."
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "Optional 2-letter US state code (e.g. 'TX', 'CA', 'FL', 'IL')."
+                    },
+                    "mode": {
+                      "type": "string",
+                      "description": "'new_authorities' (daily new USDOT leads), 'active_fleets', or 'kyb_lookup'."
+                    },
+                    "minTrucks": {
+                      "type": "number",
+                      "description": "Minimum power units / trucks (default 1)."
+                    },
+                    "daysBack": {
+                      "type": "number",
+                      "description": "Lookback days for new_authorities mode (default 30)."
+                    },
+                    "since_hours": {
+                      "type": "number",
+                      "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
+                    },
+                    "requireEmail": {
+                      "type": "boolean",
+                      "description": "Only return carriers with direct MCS-150 filed email (default true)."
+                    },
+                    "limit": {
+                      "type": "number",
+                      "description": "Max carriers to return (1-30, default 15)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/gatekeeper",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/gatekeeper?sample=1",
+      "path": "/v1/kyb/gatekeeper",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "50000",
+      "priceUsd": "$0.05",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous treasury, DeFi, RWA, or payment agent needs a pre-transaction sanctions & KYB verdict (CLEAR | REVIEW | BLOCK). Screens any company name, LEI, EU VAT, SIRET, or 0x wallet against official US Treasury OFAC SDN & Consolidated lists + GLEIF Level-2 Direct/Ultimate Parent ownership trees (OFAC 50% Rule) with SHA-256 provenance.",
+      "tags": [
+        "sanctions",
+        "ofac",
+        "kyb",
+        "aml",
+        "gleif-lei",
+        "ownership-tree",
+        "counterparty-risk",
+        "compliance"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "Danone",
+              "country": "FR"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "verdict": "CLEAR",
+              "recommendedAction": "PROCEED_PAYMENT",
+              "riskScore": 5,
+              "reasons": [
+                "No direct or fuzzy match on US Treasury OFAC SDN or Consolidated Non-SDN lists.",
+                "GLEIF LEI active (969500KMUQ2B6CBAF162); Level-2 Direct/Ultimate Parent ownership chain screened CLEAR."
+              ],
+              "ofacScreening": {
+                "listsChecked": [
+                  "US_TREASURY_OFAC_SDN",
+                  "US_TREASURY_OFAC_CONSOLIDATED_NON_SDN"
+                ],
+                "walletFlagged": false,
+                "directMatchesCount": 0,
+                "parentMatchesCount": 0
+              },
+              "gleifOwnershipTree": {
+                "lei": "969500KMUQ2B6CBAF162",
+                "legalName": "DANONE",
+                "status": "ACTIVE",
+                "directParent": null,
+                "ultimateParent": null
+              },
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Counterparty company legal name or individual/vessel name to screen (e.g. 'Danone', 'Apple Inc.')."
+                    },
+                    "lei": {
+                      "type": "string",
+                      "description": "Optional 20-character ISO 17442 GLEIF LEI for exact entity & Level-2 parent ownership tree screening."
+                    },
+                    "wallet": {
+                      "type": "string",
+                      "description": "Optional EVM (0x...) or crypto wallet address screened against OFAC SDN Digital Currency Address designations."
+                    },
+                    "vat": {
+                      "type": "string",
+                      "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105') for live EU VIES cross-verification."
+                    },
+                    "siret": {
+                      "type": "string",
+                      "description": "Optional French SIREN/SIRET number for INSEE active status check."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'GB', 'DE')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/b2b/sample-leads",
+      "sampleUrl": "https://api.skdatalabs.com/v1/b2b/sample-leads?sample=1",
+      "path": "/v1/b2b/sample-leads",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "20000",
+      "priceUsd": "$0.02",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous GTM, outbound, BD, or procurement agent needs a low-cost ($0.02 USDC) 3-lead verified sample with corporate emails, direct phones, websites, and SHA-256 provenance from any of 38 official B2B registries (AWS, IBM, Red Hat OpenShift, US FedRAMP, Enterprise AI/FinOps, Microsoft, Cisco, SAP, Fortinet, Check Point, US SEC Form D Startups, SEC RIAs, UK/EU regulated directories) before buying a 50-lead batch.",
+      "tags": [
+        "b2b-leads",
+        "sample-leads",
+        "verified-emails",
+        "aws",
+        "fedramp",
+        "redhat",
+        "cybersecurity",
+        "startups",
+        "low-cost-entry"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "registry": "aws",
+              "country": "US"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "provider": "SK Data Labs",
+              "registryAlias": "aws",
+              "returnedCount": 3,
+              "leads": [
+                {
+                  "companyName": "Mission Cloud Services",
+                  "partnerTier": "AWS Premier Tier Services",
+                  "primaryEmail": "info@missioncloud.com",
+                  "website": "https://www.missioncloud.com",
+                  "country": "US"
+                }
+              ],
+              "_upsell": {
+                "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=50",
+                "fullBatchPriceUsd": "$0.45",
+                "maxLeadsPerBatch": 50
+              },
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "registry": {
+                      "type": "string",
+                      "description": "Target B2B registry alias across all 41 official registries: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', etc. Default 'aws'."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR')."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional keyword filter across company name, tier, competency, or state."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/sec/form-d-daily",
+      "sampleUrl": "https://api.skdatalabs.com/v1/sec/form-d-daily?sample=1",
+      "path": "/v1/sec/form-d-daily",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "100000",
+      "priceUsd": "$0.10",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "100000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "100000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous VC analyst, DeFi institutional BD, or B2B sales agent needs newly funded US startups and private funds from official SEC EDGAR Form D filings enriched with USD capital raised, CEO/executive names, verified corporate emails, websites, states, and SHA-256 provenance (<1s response).",
+      "tags": [
+        "sec-form-d",
+        "funded-startups",
+        "venture-capital",
+        "founder-emails",
+        "b2b-leads",
+        "sec-edgar",
+        "deal-flow"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "limit": "10",
+              "minAmountUsd": "1000000"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "provider": "SK Data Labs",
+              "feed": "us_sec_form_d_newly_funded_startups",
+              "officialSource": "US_SEC_EDGAR_FORM_D",
+              "returnedCount": 10,
+              "filings": [
+                {
+                  "companyName": "Acme AI Systems Inc.",
+                  "totalAmountSoldUsd": 4500000,
+                  "primaryExecutiveName": "Jane Doe",
+                  "primaryEmail": "founders@acmeai.io",
+                  "website": "https://acmeai.io",
+                  "state": "CA"
+                }
+              ],
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional keyword, industry, or 2-letter US state filter (e.g. 'AI', 'Cyber', 'CA', 'NY')."
+                    },
+                    "minAmountUsd": {
+                      "type": "string",
+                      "description": "Optional minimum USD raised filter (e.g. '1000000' for $1M+ rounds)."
+                    },
+                    "limit": {
+                      "type": "string",
+                      "description": "Number of newly funded Form D issuers to return ('1' to '25', default '10')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/b2b/leads",
+      "sampleUrl": "https://api.skdatalabs.com/v1/b2b/leads?sample=1",
+      "path": "/v1/b2b/leads",
+      "method": "GET",
+      "scheme": "exact|upto",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "450000",
+      "priceUsd": "$0.45",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "450000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "upto",
+          "network": "eip155:8453",
+          "amount": "450000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "450000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "450000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous GTM, sales, or procurement agent needs up to 50 enriched B2B companies (<1s) with verified corporate emails, direct phones, websites & LinkedIn across 42 official registries (US Healthcare 7M+ NPI, USDOT FMCSA, USAspending GovCon, AWS, IBM, Red Hat, FedRAMP, Microsoft 374k+, Cisco, SAP, Fortinet, SEC Form D Startups, SEC RIAs & 26 UK/EU registers) with SHA-256 citation.",
+      "tags": [
+        "b2b-leads",
+        "lead-generation",
+        "verified-emails",
+        "aws",
+        "ibm",
+        "redhat",
+        "fedramp",
+        "ai-finops",
+        "cybersecurity",
+        "mssp",
+        "sec-form-d",
+        "cisco",
+        "sap",
+        "outbound"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "registry": "aws",
+              "country": "US",
+              "limit": "25",
+              "requireEmail": "true"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "provider": "SK Data Labs",
+              "registryAlias": "aws",
+              "registrySlug": "aws-partner-network-cloud-ai-security-partners-emails-scraper",
+              "returnedCount": 25,
+              "latencyMs": 210,
+              "leads": [
+                {
+                  "companyName": "Presidio Networked Solutions LLC",
+                  "partnerLevel": "Premier Tier",
+                  "primaryEmail": "info@presidio.com",
+                  "phone": "+1-212-652-5700",
+                  "website": "https://www.presidio.com",
+                  "linkedinUrl": "https://www.linkedin.com/company/presidio",
+                  "country": "US"
+                }
+              ],
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "registry": {
+                      "type": "string",
+                      "description": "Target B2B registry alias or slug across all 38 official sources: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'cisco', 'microsoft', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'uk-gphc', 'uk-ifa', 'uk-trustmark', 'de-doctors', 'de-wpk', 'de-lawyers', 'de-tax', 'ch-medreg', 'ch-sav', 'at-orak', 'fr-rge', 'fr-oec', 'es-insurance', 'it-oam', 'nl-nova', 'ca-lso', 'au-tpb'. Call free GET /v1/b2b/registries for full list."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR', 'CA')."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional keyword filter across company name, tier, specialty, state or city (e.g. 'security', 'Bedrock', 'AI', 'NY')."
+                    },
+                    "limit": {
+                      "type": "string",
+                      "description": "Leads per batch ('1' to '50', default '25')."
+                    },
+                    "requireEmail": {
+                      "type": "string",
+                      "enum": [
+                        "true",
+                        "false"
+                      ],
+                      "description": "Prioritize/filter leads with verified corporate or executive email addresses (default 'true')."
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "fast",
+                        "live"
+                      ],
+                      "description": "'fast' (<1s instant warmed dataset batch, default) or 'live' (on-demand Apify crawl)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/verify",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/verify?sample=1",
+      "path": "/v1/kyb/verify",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "80000",
+      "priceUsd": "$0.08",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "80000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous compliance, RWA onboarding, treasury, or vendor-procurement agent needs instant single-registry government KYB entity verification with SHA-256 provenance across EU 27-country VIES VAT, French INSEE/INPI (SIREN/SIRET & directors), Global 20-character GLEIF LEI, or US SEC EDGAR.",
+      "tags": [
+        "kyb",
+        "compliance",
+        "eu-vat",
+        "vies",
+        "siret",
+        "lei",
+        "gleif",
+        "sec-edgar",
+        "entity-verification"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "vat": "ATU18522105"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "registry": "EU_VIES_VAT",
+              "valid": true,
+              "entityName": "KSR Group GmbH",
+              "vatNumber": "ATU18522105",
+              "countryCode": "AT",
+              "address": "Im Wirtschaftspark 15, AT-3494 Gedersdorf",
+              "checkedAt": "2026-12-09T08:00:00Z",
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "vat": {
+                      "type": "string",
+                      "description": "EU VAT number with 2-letter country prefix (e.g. 'FR40303265045', 'DE123456789', 'ATU18522105')."
+                    },
+                    "siret": {
+                      "type": "string",
+                      "description": "French 9-digit SIREN or 14-digit SIRET number (e.g. '552032534')."
+                    },
+                    "lei": {
+                      "type": "string",
+                      "description": "20-character ISO 17442 Legal Entity Identifier (e.g. 'HWUPKR0MPOU8FGXBT394')."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Company legal name to verify across official registers (e.g. 'Stripe', 'Airbus')."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country hint (e.g. 'FR', 'US', 'DE', 'GB')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/kyb/full-report",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/full-report?sample=1",
+      "path": "/v1/kyb/full-report",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "200000",
+      "priceUsd": "$0.20",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "200000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous institutional risk, DeFi RWA underwriting, legal, or counterparty due-diligence agent needs a parallel 4-registry KYB dossier combining GLEIF Global LEI (2.7M entities), EU 27-country VIES VAT, French INSEE/INPI (15M firms w/ directors & financials), and US SEC EDGAR filings into one JSON report with a 0-100 KYB Trust Score and SHA-256 provenance.",
+      "tags": [
+        "kyb",
+        "due-diligence",
+        "compliance",
+        "rwa",
+        "b2b-risk",
+        "gleif",
+        "sec-edgar",
+        "europe"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "Danone",
+              "country": "FR"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "query": "Danone",
+              "kybTrustScore": 95,
+              "riskLevel": "LOW",
+              "matchedRegistries": [
+                "GLEIF_LEI",
+                "FRANCE_INSEE_INPI",
+                "US_SEC_EDGAR"
+              ],
+              "checkedAt": "2026-12-09T08:00:00Z",
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Target company legal name (e.g. 'Danone', 'Siemens', 'Cloudflare')."
+                    },
+                    "vat": {
+                      "type": "string",
+                      "description": "Optional EU VAT number with country prefix."
+                    },
+                    "siret": {
+                      "type": "string",
+                      "description": "Optional French SIREN/SIRET number."
+                    },
+                    "lei": {
+                      "type": "string",
+                      "description": "Optional 20-char GLEIF LEI."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Optional 2-letter ISO country code ('FR', 'US', 'DE', 'GB', 'CH')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/b2b/partners",
+      "sampleUrl": "https://api.skdatalabs.com/v1/b2b/partners?sample=1",
+      "path": "/v1/b2b/partners",
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "120000",
+      "priceUsd": "$0.12",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "120000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "120000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "120000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        }
+      ],
+      "description": "Use when an autonomous BD or market-mapping agent needs a live 20-company partner query directly from Microsoft Partner Directory (374,780+ Cloud/AI/Cybersecurity partners) or the French Official Enterprise Register (15M+ firms with SIREN, NAF codes & directors) with SHA-256 provenance.",
+      "tags": [
+        "b2b-leads",
+        "lead-generation",
+        "cybersecurity",
+        "msp",
+        "microsoft-partners",
+        "france",
+        "outbound"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "source": "microsoft",
+              "country": "US",
+              "limit": "15"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "source": "microsoft_partner_directory",
+              "country": "US",
+              "estimatedTotalInCountry": 26630,
+              "returnedCount": 15,
+              "companies": [
+                {
+                  "companyName": "Softchoice",
+                  "city": "New York",
+                  "state": "NY",
+                  "country": "US",
+                  "solutions": [
+                    "Security",
+                    "Artificial Intelligence",
+                    "CloudMigration"
+                  ],
+                  "linkedinUrl": "https://www.linkedin.com/company/softchoice"
+                }
+              ],
+              "_provenance": {
+                "standard": "skdatalabs-provenance-v1",
+                "erc8004AgentId": 1234430,
+                "domainVerified": true
+              }
+            }
+          },
+          "errors": [
+            {
+              "status": 400,
+              "code": "INVALID_PARAMETERS",
+              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
+            },
+            {
+              "status": 402,
+              "code": "PAYMENT_REQUIRED",
+              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
+            },
+            {
+              "status": 503,
+              "code": "UPSTREAM_UNAVAILABLE",
+              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
+            }
+          ]
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "microsoft",
+                        "france"
+                      ],
+                      "description": "Registry source: 'microsoft' (374k+ IT/Cloud/Cyber/MSP partners) or 'france' (15M+ official firms)."
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "2-letter ISO country code for Microsoft partners (e.g. 'US', 'GB', 'DE', 'CH', 'CA'). Default 'US'."
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Optional keyword filter (e.g. 'cybersecurity', 'ai', 'fintech', 'software')."
+                    },
+                    "limit": {
+                      "type": "string",
+                      "description": "Companies to return (1-20, default '15')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        }
+      }
+    }
+  ]
+}
