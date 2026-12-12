@@ -1,73 +1,35 @@
-# SKVerity — Multi-Chain Stablecoin Wire-Preflight, Global KYB & x402 v2 Agent Gateway
+# SKVerity v3.5.0 — Multi-Chain `x402 v2` Compliance, TRON/EVM Wire-Preflight & 46-Registry B2B API
 
-[![ERC-8004 Agent #1234430](https://img.shields.io/badge/ERC--8004-Agent%20%231234430-0052FF)](https://www.8004scan.io/agents/8453/1234430)
-[![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20%7C%20BNB%20%7C%20Solana%20%7C%20Stellar-10B981)](https://api.skdatalabs.com/.well-known/x402.json)
-[![Remote MCP](https://img.shields.io/badge/MCP-35%20Tools%20Streamable%20HTTP-8B5CF6)](https://api.skdatalabs.com/mcp)
+**Base Mainnet ERC-8004 Verified Agent `#1234430`** · **20 Live `x402 v2` Endpoints** · **35-Tool Remote MCP** · **Clay 1-Click Hub**
 
-**SKVerity (`v3.4.2`)** by **SK Data Labs** is an institutional pre-send compliance gatekeeper for B2B stablecoin treasuries, OTC desks, payment processors, and autonomous AI agents.
+- **Production API & x402 Gateway:** `https://api.skdatalabs.com`
+- **Complete Interactive 20-Endpoint Docs:** [https://api.skdatalabs.com/docs](https://api.skdatalabs.com/docs)
+- **Clay HTTP API & Inbound Webhook Hub (25 Free Calls/mo):** [https://skdatalabs.com/clay](https://skdatalabs.com/clay)
+- **OpenAPI 3.1 Specification (`x402scan` 0-Warning Certified):** [https://api.skdatalabs.com/openapi.json](https://api.skdatalabs.com/openapi.json)
+- **Remote MCP Server (`35` Tools):** `POST https://api.skdatalabs.com/mcp` (`npx -y skdatalabs-b2b-mcp`)
+- **Apify Storefront (`46` Public Actors):** [https://apify.com/skdatalabs](https://apify.com/skdatalabs)
 
-- **Production Gateway:** `https://api.skdatalabs.com` (Web UI & Checkout: `https://skdatalabs.com`)
-- **Zero-Cost Schema Preview (`$0.00`):** Append `?sample=1` to any `/v1/*` endpoint
-- **Verify-Then-Fetch-Then-Settle Guarantee:** `$0` charged on HTTP `4xx` / `5xx` responses
-- **Cryptographic Lineage:** Every response carries WebCrypto `SHA-256` `_provenance` + `ERC-8004 #1234430` attestation
+## Complete 20-Endpoint `x402 v2` & Bearer API Key Catalog (`?sample=1` Free on Every Route)
 
----
-
-## Flagship Web3 Treasury & Agent Endpoints
-
-| Endpoint | Price | Purpose & Verdict |
-| :--- | :--- | :--- |
-| `GET\|POST /v1/kyb/wire-preflight` | **$0.08** | **TRON First-Class TRC-20 USDT** (`getBlackListStatus` bypassing `java-tron #6523` + `POST_FREEZE_INCOMING_TRAP`), **Ethereum L1** (`USDT/USDC/RLUSD/PYUSD`), **BNB Chain** (cross-chain ETH L1 propagation + `BEP-702 CAS20`), Stellar/XRPL trustlines, OFAC SDN & **Cloudflare D1 supplier wallet continuity** -> `PASS \| REVIEW \| FAIL` |
-| `GET\|POST /v1/kyb/sanctions-check` | **$0.01** | `<50ms` screen across 26,340+ US Treasury OFAC SDN, Non-SDN & US CSL entities + crypto addresses (`T...`, `0x...`, Solana, BTC) |
-| `GET\|POST /v1/kyb/address-poisoning-guard` | **$0.05** | Detects zero-value transfer spoofs & `<= $0.05` micro-dust vanity prefix/suffix lookalike clones on TRON & EVM |
-| `GET\|POST /v1/kyb/approval-drain-audit` | **$0.05** | Audits **EIP-7702** (`0xef0100`) EOA code delegations, `Permit2` & unlimited `ERC-20/TRC-20` spender allowances + `revokeCalldataHex` |
-| `GET\|POST /v1/kyb/agent-scanner` | **$0.03** | Verifies counterparty **ERC-8004** Base NFT ownership + bidirectional `/.well-known/agent-registration.json` domain proof -> `TRUSTED \| UNVERIFIED \| BLOCK` |
-| `GET\|POST /v1/accounting/stablecoin-reconcile` | **$0.20** | Audit-ready TRON / ETH L1 / BNB / Base stablecoin ledger reconciliation (dust stripped, D1 supplier names attached, JSON + RFC-4180 `csv`) |
-| `GET\|POST /v1/kyb/invoice-risk` | **$0.05** | Fiat ISO 13616 IBAN MOD-97 + EU VIES VAT / GLEIF LEI / INSEE + D1 IBAN BEC swap memory |
-| `GET\|POST /v1/research/company-pack` | **$0.15** | 1-shot parallel 5-source corporate KYB, ownership, SEC Form D & USAspending dossier |
-| `GET\|POST /v1/b2b/leads` | **$0.45** | Up to 50 verified decision-maker B2B leads w/ emails across 44 official registries (`upto` supported; `$0.02` sample at `/v1/b2b/sample-leads`) |
-
----
-
-## 3 Ways Autonomous Agents & B2B Backends Authenticate
-
-### 1. Multi-Chain `x402 v2` Micropayments (Zero Account / Zero Key)
-Send any unauthenticated request to receive a standard `HTTP 402` challenge (`PAYMENT-REQUIRED` header) accepting:
-- **Base Mainnet (`eip155:8453`):** `USDC` (`6` decimals, Coinbase CDP + PayAI) -> `0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`
-- **BNB Smart Chain (`eip155:56`):** `USDC` (`Permit2`, `18` decimals) & `USD1` (`EIP-3009`, `18` decimals, PayAI / B402) -> `0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`
-
-### 2. 100% Headless On-Chain `txHash` API Key Purchase (TRON, Ethereum L1, BNB, Base — Zero UI / Zero Email)
-Because `TRC-20 USDT` on TRON lacks gasless `EIP-3009/permit` signatures, agents holding funds on **TRON** or **Ethereum L1** can buy a prepaid `skv_live_...` key directly via code in **1 transaction** (saving 95%+ in L1/TVM gas, completely bypassing card checkouts and requiring **no email**):
-
-- **TRON Treasury (`TRC-20 USDT`):** `TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`
-- **EVM Treasury (`ETH L1 USDT/USDC/RLUSD/PYUSD/ETH`, `BNB Chain`, `Base`):** `0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`
-- **Tiers:** `$5` (**Micro** — 60 calls) · `$29` (**Starter** — 500 calls) · `$99` (**Growth** — 2,500 calls) · `$299` (**Scale** — 10,000 calls)
-
-```bash
-# Redeem confirmed on-chain txHash directly for a live skv_live_... API key (no email required):
-curl -s -X POST "https://api.skdatalabs.com/v1/billing/verify-tx" \
-  -H "Content-Type: application/json" \
-  -d '{"chain":"tron","txHash":"YOUR_64_HEX_TRON_TX_HASH"}'
-```
-
-### 3. Remote & Local MCP (`35` Tools)
-```json
-{
-  "mcpServers": {
-    "skverity": {
-      "url": "https://api.skdatalabs.com/mcp"
-    }
-  }
-}
-```
-Or via local stdio npm package: `npx -y skdatalabs-b2b-mcp@1.7.0`
-
----
-
-## Discovery Manifests
-- **Interactive & Agent Docs:** https://api.skdatalabs.com/docs
-- **x402 v2 Manifest & Bazaar Schemas:** https://api.skdatalabs.com/.well-known/x402.json
-- **ERC-8004 On-Chain Passport (`#1234430`):** https://api.skdatalabs.com/.well-known/agent-registration.json
-- **OpenAPI 3.1.0 Spec:** https://api.skdatalabs.com/openapi.json
-- **LLM Routing Guide:** https://api.skdatalabs.com/llms.txt
-- **Web2 Batch Apify Actor (CSV / Accounting Teams):** https://apify.com/skdatalabs/tron-usdt-freeze-wire-preflight-kyb
+| # | Endpoint (`GET` / `POST`) | Price (USDC) | Live Official Registries, On-Chain State & Output |
+| :--- | :--- | :--- | :--- |
+| 1 | **`/v1/kyb/wire-preflight`** | **$0.08** | **TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL)** — Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance. |
+| 2 | **`/v1/kyb/address-poisoning-guard`** | **$0.05** | **TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard** — Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance. |
+| 3 | **`/v1/kyb/approval-drain-audit`** | **$0.05** | **Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit** — Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex. |
+| 4 | **`/v1/kyb/agent-scanner`** | **$0.03** | **ERC-8004 & x402 Counterparty Agent Identity & Trust Scanner** — Verifies live on-chain ERC-8004 agent NFT ownership and tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proofs, checks /.well-known/x402.json liveness, and screens the counterparty payTo/owner wallet against US Treasury OFAC SDN. Returns TRUSTED/UNVERIFIED/BLOCK and 0-100 trustScore. |
+| 5 | **`/v1/accounting/stablecoin-reconcile`** | **$0.20** | **Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON)** — Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV. |
+| 6 | **`/v1/kyb/sanctions-check`** | **$0.01** | **Instant OFAC, EU & US CSL Sanctions Wallet & Entity Screen** — Ultra-fast ($0.01 USDC) pre-payment sanctions screen across 26,340+ US Treasury OFAC SDN, OFAC Consolidated & US Trade CSL records and designated crypto wallets (EVM 0x, TRON T..., Solana, BTC). Returns CLEAR | REVIEW | BLOCK + riskScore + SHA-256 provenance (<50ms). Add ?sample=1 for free schema preview. |
+| 7 | **`/v1/kyb/hyperliquid-hip3`** | **$0.05** | **Hyperliquid HIP-3 Perp, Builder & Wallet OFAC/SEC/GLEIF KYB Gate** — Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON. |
+| 8 | **`/v1/kyb/us-healthcare-npi`** | **$0.05** | **US Healthcare CMS NPPES NPI (7M+ Clinics & Doctors) KYB & Lead Lookup** — Queries 7,000,000+ official US CMS NPPES NPI Registry v2.1 healthcare providers across all 50 US states & DC with OFAC sanctions screening. Returns 10-digit NPI, active status, NUCC specialty taxonomy, state medical license, Authorized Official (CEO/Medical Director), practice phone, address, and complianceVerdict. |
+| 9 | **`/v1/kyb/invoice-risk`** | **$0.05** | **Supplier Invoice ISO-13616 IBAN, EU VIES VAT, GLEIF & BEC Swap Gatekeeper** — Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON. |
+| 10 | **`/v1/research/company-pack`** | **$0.15** | **One-Shot 6-Registry Company Intelligence, Ownership & Compliance Dossier** — Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance. |
+| 11 | **`/v1/kyb/us-new-businesses`** | **$0.05** | **US Secretary of State Corporate KYB & New LLC/Corp Filings (15M+ Entities)** — Queries 15,000,000+ official US Secretary of State and municipal corporate records across NY, TX, PA, CO, OR, CT, CA, and IL Socrata portals with live US Treasury OFAC SDN screening. Returns entityStatus, filingDate, registryId, registered officers/agents, direct state-filed emails, riskScore, and kybVerdict (PASS/REVIEW/BLOCK). |
+| 12 | **`/v1/b2b/federal-award-winners`** | **$0.06** | **US Federal Prime Contract Award Winners (USAspending SAM UEI + KYB)** — Queries official U.S. Treasury USAspending prime contract awards ($779B+/yr across DoD, HHS, DHS, VA, NASA, and civilian agencies) screened against US Treasury OFAC SDN. Returns recipient companyName, SAM UEI, awardAmountUsd, awardingAgency, NAICS code, corporate website, and kybVerdict with SHA-256 provenance. |
+| 13 | **`/v1/kyb/usdot-carrier`** | **$0.05** | **USDOT FMCSA Trucking Carrier & Freight Broker Authority KYB + Fleet Leads** — Queries 4,540,000+ official USDOT FMCSA MCMIS Census records joined live with L&I MC Docket operating authority, BIPD insurance filings, pending revocation alerts, and OFAC SDN screening. Returns APPROVED_ACTIVE_CARRIER vs. DO_NOT_LOAD_CARRIER verdict, fleet powerUnits, officerName, direct MCS-150 email, and phone. |
+| 14 | **`/v1/kyb/gatekeeper`** | **$0.05** | **Counterparty OFAC SDN Sanctions & GLEIF Level-2 Parent Ownership Gatekeeper** — Screens any company name, 20-char GLEIF LEI, EU VAT ID, French SIRET, or crypto wallet against 26,340+ US Treasury OFAC SDN, Consolidated Non-SDN, and US Trade CSL records plus GLEIF Level-2 Direct and Ultimate Parent ownership trees (OFAC 50% Rule). Returns CLEAR/REVIEW/BLOCK verdict, riskScore, and SHA-256 provenance. |
+| 15 | **`/v1/b2b/sample-leads`** | **$0.02** | **3-Lead Verified B2B Decision-Maker Sample Across 46 Official Registries** — Returns a 3-company verified B2B lead sample ($0.02) with corporate emails, direct phones, websites, and SHA-256 provenance from any of 46 official government, medical, cloud, and cybersecurity registries (AWS, IBM, Red Hat, FedRAMP, FDA 510k, Building Permits, SAP, Microsoft, Cisco, SEC Form D, SEC RIAs, UK/EU registers). |
+| 16 | **`/v1/sec/form-d-daily`** | **$0.10** | **US SEC EDGAR Form D Newly Funded Startups & Private Funds Feed** — Retrieves newly funded US startups, AI/SaaS companies, and private investment funds from official SEC EDGAR Form D filings enriched with USD capital raised, executive/founder names, corporate domains, verified decision-maker emails, state jurisdiction, and WebCrypto SHA-256 provenance. |
+| 17 | **`/v1/b2b/leads`** | **$0.45** | **50-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries** — Delivers up to 50 enriched B2B companies per call with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance. |
+| 18 | **`/v1/kyb/verify`** | **$0.08** | **Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC)** — Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance. |
+| 19 | **`/v1/kyb/full-report`** | **$0.20** | **4-Registry Parallel Institutional KYB Due-Diligence Report** — Executes parallel corporate due-diligence lookups across Global GLEIF LEI (2.7M+ entities), EU 27-state VIES VAT, French INSEE/SIRENE (15M+ enterprises with directors and financial bands), and US SEC EDGAR filings, synthesizing a unified 0-100 KYB Trust Score, cross-registry entity profile, and SHA-256 provenance. |
+| 20 | **`/v1/b2b/partners`** | **$0.12** | **Live Cloud & Enterprise Partner Directory Query (Microsoft 374k+ & France INSEE)** — Queries up to 20 active B2B technology partners or registered enterprises live from the official Microsoft Solutions Partner Directory (374,780+ Cloud, AI, and Cybersecurity MSPs) or the French Official Enterprise Register (15M+ companies with SIREN, NAF codes, and executive directors) with SHA-256 provenance. |
