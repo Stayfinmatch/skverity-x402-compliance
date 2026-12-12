@@ -1,0 +1,142 @@
+{
+  "name": "SKVerity — Global KYB, TRON/EVM Wire-Preflight & B2B",
+  "description": "Institutional TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper (live blacklist check bypassing java-tron #6523, post-freeze trap, cross-chain BSC-USD/CAS20 blacklists, 26,340+ OFAC SDN & Cloudflare D1 supplier wallet continuity), treasury defense (address-poisoning vanity dust guard, Permit2/EIP-7702 approval-drain audit, ERC-8004 agent scanner, multi-chain CSV accounting reconciliation), ISO 13616 IBAN invoice risk, 1-shot 5-source Company Dossiers, and 44-registry verified B2B leads. Settled via multi-chain x402 v2 (Base, BNB Chain, Solana, Stellar; $0.01–$0.45, ?sample=1 free) or skv_live_... keys + 35-tool Remote MCP.",
+  "url": "https://api.skdatalabs.com/a2a",
+  "version": "3.4.2",
+  "documentationUrl": "https://api.skdatalabs.com/llms.txt",
+  "provider": {
+    "organization": "SK Data Labs",
+    "url": "https://skdatalabs.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "tron-evm-stablecoin-wire-preflight",
+      "name": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight ($0.08)",
+      "description": "Pre-send check for TRON TRC-20 USDT, Ethereum L1 USDT/USDC/RLUSD/PYUSD, BNB Chain USDT/USDC/USD1/CAS20, Base, Stellar & XRPL: live contract freeze (bypassing java-tron #6523), post-freeze incoming trap, cross-chain ETH->BSC blacklist propagation, OFAC SDN & D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
+      "tags": [
+        "tron",
+        "usdt-freeze",
+        "wire-preflight",
+        "stablecoin-payouts",
+        "ethereum",
+        "bnb-chain",
+        "ofac",
+        "treasury"
+      ],
+      "examples": [
+        "Run wire-preflight on TRON USDT payout wallet TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P for supplier Apex Trading",
+        "Check if BNB Chain payout address 0x... is blacklisted on Ethereum L1 Tether/Circle before sending BSC-USD"
+      ]
+    },
+    {
+      "id": "treasury-poisoning-approval-security",
+      "name": "Address-Poisoning Vanity Dust Guard & Permit2/EIP-7702 Drain Audit ($0.05)",
+      "description": "Detect zero-value and <= $0.05 micro-dust vanity lookalike address-poisoning clones on TRON/EVM, and audit wallets for active EIP-7702 (0xef0100) EOA code delegations, Permit2 & unlimited ERC-20/TRC-20 allowances with ready-to-sign revoke calldata.",
+      "tags": [
+        "address-poisoning",
+        "approval-audit",
+        "permit2",
+        "eip-7702",
+        "wallet-security",
+        "tron",
+        "ethereum"
+      ],
+      "examples": [
+        "Check my TRON treasury wallet for vanity dust address-poisoning clones before paying candidate recipient T...",
+        "Audit wallet 0x... on Ethereum for EIP-7702 delegations and unlimited Permit2 or USDT allowances"
+      ]
+    },
+    {
+      "id": "stablecoin-accounting-reconciliation-csv",
+      "name": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack ($0.20)",
+      "description": "Reconcile confirmed TRC-20/ERC-20/BEP-20 stablecoin inflows & outflows across TRON, Ethereum L1, BNB Chain & Base with poisoning dust stripped, D1 supplier names attached, OFAC counterparty flags & RFC-4180 CSV output.",
+      "tags": [
+        "accounting",
+        "stablecoin-reconciliation",
+        "csv",
+        "tron-usdt",
+        "cpa",
+        "treasury"
+      ],
+      "examples": [
+        "Export clean reconciled TRON USDT accounting CSV with dust spam removed for wallet T..."
+      ]
+    },
+    {
+      "id": "erc8004-x402-agent-trust-scanner",
+      "name": "ERC-8004 & x402 Counterparty Agent Anti-Spam Trust Scanner ($0.03)",
+      "description": "Verify live Base Mainnet ERC-8004 NFT ownership, bidirectional /.well-known/agent-registration.json domain proof, /.well-known/x402.json manifest & OFAC status before paying an external AI agent.",
+      "tags": [
+        "erc-8004",
+        "x402",
+        "agent-scanner",
+        "mcp-security",
+        "base"
+      ],
+      "examples": [
+        "Scan ERC-8004 Agent #1234430 and verify bidirectional domain ownership"
+      ]
+    },
+    {
+      "id": "supplier-invoice-iban-risk",
+      "name": "Supplier Invoice & IBAN MOD-97 Risk Gate ($0.05)",
+      "description": "Validate supplier bank IBAN (ISO 13616 MOD-97), verify EU VIES VAT / GLEIF LEI / INSEE active status, screen OFAC SDN sanctions, and detect BEC IBAN swaps via D1 continuity.",
+      "tags": [
+        "invoice-risk",
+        "iban",
+        "accounts-payable",
+        "eu-vat",
+        "ofac",
+        "procurement"
+      ],
+      "examples": [
+        "Check invoice risk for supplier Danone (FR) with IBAN FR7630006000011234567890189"
+      ]
+    },
+    {
+      "id": "counterparty-ofac-gleif-gatekeeper",
+      "name": "Fast OFAC Sanctions ($0.01) & GLEIF Level-2 Ownership Gatekeeper ($0.05)",
+      "description": "Screen wallets (TRON T..., EVM 0x..., Solana) and entities against 26,340+ US Treasury OFAC SDN/CSL records + GLEIF Level-2 Parent ownership trees.",
+      "tags": [
+        "ofac",
+        "sanctions",
+        "kyb",
+        "gleif-lei",
+        "gatekeeper",
+        "aml"
+      ],
+      "examples": [
+        "Screen Siemens AG and wallet 0x... for OFAC sanctions"
+      ]
+    },
+    {
+      "id": "one-shot-company-research-and-44-b2b-registries",
+      "name": "5-Source Company Research Dossier ($0.15) & 44 Official B2B Lead Registries ($0.02 / $0.45)",
+      "description": "Build 1-shot parallel KYB/SEC/USAspending company dossiers or pull verified B2B decision-maker leads w/ emails across 44 registries (AWS, Microsoft, Cisco, SAP, FDA 510k MedTech, US Commercial Building Permits, Healthcare NPI, etc.).",
+      "tags": [
+        "company-research",
+        "b2b-leads",
+        "verified-emails",
+        "fda-510k",
+        "building-permits",
+        "kyb"
+      ],
+      "examples": [
+        "Build a 1-shot research dossier for Cloudflare",
+        "Pull 50 FDA 510(k) MedTech or AWS partner leads with verified emails"
+      ]
+    }
+  ]
+}
