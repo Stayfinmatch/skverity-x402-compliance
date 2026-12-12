@@ -2,7 +2,7 @@
   "x402Version": 2,
   "service": "SKVerity \u2014 Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
@@ -12,7 +12,7 @@
   "agentDecisionGuide": {
     "agentBrand": "SKVerity \u2014 Global KYB, Multi-Chain Wire-Preflight & B2B Intelligence",
     "parentCompany": "SK Data Labs",
-    "version": "3.5.0",
+    "version": "3.5.1",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
@@ -230,12 +230,7 @@
         "treasury"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -270,24 +265,7 @@
                 "seenCount": 4
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -373,163 +351,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "riskFlags": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "freezeStatus": {
-                      "type": "object",
-                      "properties": {
-                        "chain": {
-                          "type": "string"
-                        },
-                        "token": {
-                          "type": "string"
-                        },
-                        "contract": {
-                          "type": "string"
-                        },
-                        "javaTron6523Bypassed": {
-                          "type": "boolean"
-                        },
-                        "isFrozen": {
-                          "type": "boolean"
-                        },
-                        "postFreezeIncomingTrap": {
-                          "type": "boolean"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "supplierContinuity": {
-                      "type": "object",
-                      "properties": {
-                        "enabled": {
-                          "type": "boolean"
-                        },
-                        "status": {
-                          "type": "string"
-                        },
-                        "matchedBaseline": {
-                          "type": "boolean"
-                        },
-                        "walletChanged": {
-                          "type": "boolean"
-                        },
-                        "seenCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "riskFlags": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "freezeStatus": {
-                      "type": "object",
-                      "properties": {
-                        "chain": {
-                          "type": "string"
-                        },
-                        "token": {
-                          "type": "string"
-                        },
-                        "contract": {
-                          "type": "string"
-                        },
-                        "javaTron6523Bypassed": {
-                          "type": "boolean"
-                        },
-                        "isFrozen": {
-                          "type": "boolean"
-                        },
-                        "postFreezeIncomingTrap": {
-                          "type": "boolean"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "supplierContinuity": {
-                      "type": "object",
-                      "properties": {
-                        "enabled": {
-                          "type": "boolean"
-                        },
-                        "status": {
-                          "type": "string"
-                        },
-                        "matchedBaseline": {
-                          "type": "boolean"
-                        },
-                        "walletChanged": {
-                          "type": "boolean"
-                        },
-                        "seenCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -597,12 +434,7 @@
         "anti-spoofing"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -625,24 +457,7 @@
                 "vanityLookalikeClonesCount": 0
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -713,89 +528,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "stats": {
-                      "type": "object",
-                      "properties": {
-                        "inspectedTransfersCount": {
-                          "type": "integer"
-                        },
-                        "zeroValueSpoofsCount": {
-                          "type": "integer"
-                        },
-                        "microDustCount": {
-                          "type": "integer"
-                        },
-                        "vanityLookalikeClonesCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "stats": {
-                      "type": "object",
-                      "properties": {
-                        "inspectedTransfersCount": {
-                          "type": "integer"
-                        },
-                        "zeroValueSpoofsCount": {
-                          "type": "integer"
-                        },
-                        "microDustCount": {
-                          "type": "integer"
-                        },
-                        "vanityLookalikeClonesCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -864,12 +612,7 @@
         "bnb-chain"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -891,24 +634,7 @@
               },
               "activeAllowancesCount": 0
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -975,89 +701,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "eip7702Delegation": {
-                      "type": "object",
-                      "properties": {
-                        "eip7702Delegated": {
-                          "type": "boolean"
-                        },
-                        "isSmartContractWallet": {
-                          "type": "boolean"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "activeAllowancesCount": {
-                      "type": "integer"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "eip7702Delegation": {
-                      "type": "object",
-                      "properties": {
-                        "eip7702Delegated": {
-                          "type": "boolean"
-                        },
-                        "isSmartContractWallet": {
-                          "type": "boolean"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "activeAllowancesCount": {
-                      "type": "integer"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1125,12 +784,7 @@
         "base"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -1147,24 +801,7 @@
               "trustScore": 100,
               "reason": "Verified ERC-8004 Agent #1234430 (SKVerity \u2014 Global KYB & B2B): live Base NFT ownership, bidirectional /.well-known/agent-registration.json proof, and 20-route x402 v2 manifest confirmed."
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1222,59 +859,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "trustScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "trustScore": {
-                      "type": "integer"
-                    },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1355,12 +955,7 @@
         "b2b-payouts"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -1386,24 +981,7 @@
               },
               "csv": "tx_hash,timestamp_utc,chain,direction,token,amount_usd,from_address,to_address,d1_supplier_name,d1_trust_state,compliance_flag,explorer_url"
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1483,101 +1061,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "wallet": {
-                      "type": "string"
-                    },
-                    "chain": {
-                      "type": "string"
-                    },
-                    "summary": {
-                      "type": "object",
-                      "properties": {
-                        "reconciledTransactionsCount": {
-                          "type": "integer"
-                        },
-                        "excludedDustSpamCount": {
-                          "type": "integer"
-                        },
-                        "grossInflowUsd": {
-                          "type": "integer"
-                        },
-                        "grossOutflowUsd": {
-                          "type": "integer"
-                        },
-                        "netCashflowUsd": {
-                          "type": "integer"
-                        },
-                        "auditStatus": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "csv": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "wallet": {
-                      "type": "string"
-                    },
-                    "chain": {
-                      "type": "string"
-                    },
-                    "summary": {
-                      "type": "object",
-                      "properties": {
-                        "reconciledTransactionsCount": {
-                          "type": "integer"
-                        },
-                        "excludedDustSpamCount": {
-                          "type": "integer"
-                        },
-                        "grossInflowUsd": {
-                          "type": "integer"
-                        },
-                        "grossOutflowUsd": {
-                          "type": "integer"
-                        },
-                        "netCashflowUsd": {
-                          "type": "integer"
-                        },
-                        "auditStatus": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "csv": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1646,12 +1145,7 @@
         "compliance"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -1671,24 +1165,7 @@
                 "No match across US Treasury OFAC SDN, OFAC Consolidated Non-SDN, or US Trade Consolidated Screening List."
               ]
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1746,71 +1223,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "walletFlagged": {
-                      "type": "boolean"
-                    },
-                    "reasons": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "walletFlagged": {
-                      "type": "boolean"
-                    },
-                    "reasons": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1879,12 +1307,7 @@
         "compliance"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -1904,24 +1327,7 @@
                 "assetClass": "PUBLIC_EQUITY"
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1975,83 +1381,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "hip3RiskScore": {
-                      "type": "integer"
-                    },
-                    "matchedHip3MarketsCount": {
-                      "type": "integer"
-                    },
-                    "underlyingCorporateTruth": {
-                      "type": "object",
-                      "properties": {
-                        "resolvedIssuerName": {
-                          "type": "string"
-                        },
-                        "assetClass": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "hip3RiskScore": {
-                      "type": "integer"
-                    },
-                    "matchedHip3MarketsCount": {
-                      "type": "integer"
-                    },
-                    "underlyingCorporateTruth": {
-                      "type": "object",
-                      "properties": {
-                        "resolvedIssuerName": {
-                          "type": "string"
-                        },
-                        "assetClass": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2119,12 +1464,7 @@
         "b2b-leads"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -2150,24 +1490,7 @@
                 }
               ]
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2216,7 +1539,7 @@
                       "description": "'NPI-2' (Clinics & Organizations, default), 'NPI-1' (Individual Doctors), or 'ALL'."
                     },
                     "limit": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Max healthcare providers to return (1-30, default 15)."
                     }
                   },
@@ -2237,95 +1560,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "providers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "npi": {
-                            "type": "string"
-                          },
-                          "providerName": {
-                            "type": "string"
-                          },
-                          "complianceVerdict": {
-                            "type": "string"
-                          },
-                          "authorizedOfficialName": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "providers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "npi": {
-                            "type": "string"
-                          },
-                          "providerName": {
-                            "type": "string"
-                          },
-                          "complianceVerdict": {
-                            "type": "string"
-                          },
-                          "authorizedOfficialName": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2393,12 +1643,7 @@
         "ofac"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -2417,24 +1662,7 @@
               "ibanJurisdictionMatch": true,
               "riskFlags": []
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2487,7 +1715,7 @@
                       "description": "Expected 2-letter ISO supplier domicile country (e.g. 'DE', 'FR', 'GB')."
                     },
                     "invoiceAmountUsd": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Optional invoice USD value for audit metadata."
                     }
                   },
@@ -2508,73 +1736,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "invoiceRiskScore": {
-                      "type": "integer"
-                    },
-                    "ibanJurisdictionMatch": {
-                      "type": "boolean"
-                    },
-                    "riskFlags": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "invoiceRiskScore": {
-                      "type": "integer"
-                    },
-                    "ibanJurisdictionMatch": {
-                      "type": "boolean"
-                    },
-                    "riskFlags": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2642,12 +1819,7 @@
         "ownership-tree"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -2666,24 +1838,7 @@
                 "callsReplaced": 5
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2748,71 +1903,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "targetQuery": {
-                      "type": "string"
-                    },
-                    "executiveSummary": {
-                      "type": "object",
-                      "properties": {
-                        "overallComplianceVerdict": {
-                          "type": "string"
-                        },
-                        "kybTrustScore": {
-                          "type": "integer"
-                        },
-                        "callsReplaced": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "targetQuery": {
-                      "type": "string"
-                    },
-                    "executiveSummary": {
-                      "type": "object",
-                      "properties": {
-                        "overallComplianceVerdict": {
-                          "type": "string"
-                        },
-                        "kybTrustScore": {
-                          "type": "integer"
-                        },
-                        "callsReplaced": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2880,12 +1986,7 @@
         "b2b-leads"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -2912,24 +2013,7 @@
                 }
               ]
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2962,19 +2046,19 @@
                       "description": "Optional state code: 'CT', 'NY', 'CO', 'TX', 'PA', or 'OR'."
                     },
                     "daysBack": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Lookback window in days for newly formed US businesses (default 14)."
                     },
                     "since_hours": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
                     },
                     "requireEmail": {
-                      "type": "boolean",
+                      "type": "string",
                       "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound)."
                     },
                     "limit": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Max entities to return (1-30, default 15)."
                     }
                   },
@@ -2995,101 +2079,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "mode": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "entities": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "entityStatus": {
-                            "type": "string"
-                          },
-                          "filingDate": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "mode": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "entities": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "entityStatus": {
-                            "type": "string"
-                          },
-                          "filingDate": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3157,12 +2162,7 @@
         "kyb"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -3190,24 +2190,7 @@
                 }
               ]
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3240,23 +2223,23 @@
                       "description": "Awarding agency filter: 'all', 'dod', 'hhs', 'dhs', 'va', or 'nasa'."
                     },
                     "minAmountUsd": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Minimum contract award USD (default 100000)."
                     },
                     "maxAmountUsd": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited)."
                     },
                     "daysBack": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Lookback window in days (default 90)."
                     },
                     "since_hours": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168)."
                     },
                     "limit": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Max deduplicated winning contractors (1-25, default 15)."
                     }
                   },
@@ -3277,101 +2260,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "winners": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "recipientUei": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "awardAmountUsd": {
-                            "type": "integer"
-                          },
-                          "awardingAgency": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "winners": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "recipientUei": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "awardAmountUsd": {
-                            "type": "integer"
-                          },
-                          "awardingAgency": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3439,12 +2343,7 @@
         "direct-emails"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -3472,24 +2371,7 @@
                 }
               ]
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3530,23 +2412,23 @@
                       "description": "'new_authorities' (daily new USDOT leads), 'active_fleets', or 'kyb_lookup'."
                     },
                     "minTrucks": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Minimum power units / trucks (default 1)."
                     },
                     "daysBack": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Lookback days for new_authorities mode (default 30)."
                     },
                     "since_hours": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
                     },
                     "requireEmail": {
-                      "type": "boolean",
+                      "type": "string",
                       "description": "Only return carriers with direct MCS-150 filed email (default true)."
                     },
                     "limit": {
-                      "type": "number",
+                      "type": "string",
                       "description": "Max carriers to return (1-30, default 15)."
                     }
                   },
@@ -3567,101 +2449,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "carriers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "dotNumber": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "powerUnits": {
-                            "type": "integer"
-                          },
-                          "officerName": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "carriers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "dotNumber": {
-                            "type": "string"
-                          },
-                          "kybVerdict": {
-                            "type": "string"
-                          },
-                          "powerUnits": {
-                            "type": "integer"
-                          },
-                          "officerName": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3730,12 +2533,7 @@
         "compliance"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -3776,24 +2574,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3859,161 +2640,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reasons": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "ofacScreening": {
-                      "type": "object",
-                      "properties": {
-                        "listsChecked": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "walletFlagged": {
-                          "type": "boolean"
-                        },
-                        "directMatchesCount": {
-                          "type": "integer"
-                        },
-                        "parentMatchesCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "gleifOwnershipTree": {
-                      "type": "object",
-                      "properties": {
-                        "lei": {
-                          "type": "string"
-                        },
-                        "legalName": {
-                          "type": "string"
-                        },
-                        "status": {
-                          "type": "string"
-                        },
-                        "directParent": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ultimateParent": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "verdict": {
-                      "type": "string"
-                    },
-                    "recommendedAction": {
-                      "type": "string"
-                    },
-                    "riskScore": {
-                      "type": "integer"
-                    },
-                    "reasons": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "ofacScreening": {
-                      "type": "object",
-                      "properties": {
-                        "listsChecked": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "walletFlagged": {
-                          "type": "boolean"
-                        },
-                        "directMatchesCount": {
-                          "type": "integer"
-                        },
-                        "parentMatchesCount": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "gleifOwnershipTree": {
-                      "type": "object",
-                      "properties": {
-                        "lei": {
-                          "type": "string"
-                        },
-                        "legalName": {
-                          "type": "string"
-                        },
-                        "status": {
-                          "type": "string"
-                        },
-                        "directParent": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "ultimateParent": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -4083,12 +2725,7 @@
         "low-cost-entry"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -4123,24 +2760,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4242,131 +2862,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "registryAlias": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "leads": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "partnerTier": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_upsell": {
-                      "type": "object",
-                      "properties": {
-                        "fullBatchEndpoint": {
-                          "type": "string"
-                        },
-                        "fullBatchPriceUsd": {
-                          "type": "string"
-                        },
-                        "maxLeadsPerBatch": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "registryAlias": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "leads": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "partnerTier": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_upsell": {
-                      "type": "object",
-                      "properties": {
-                        "fullBatchEndpoint": {
-                          "type": "string"
-                        },
-                        "fullBatchPriceUsd": {
-                          "type": "string"
-                        },
-                        "maxLeadsPerBatch": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": true
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -4434,12 +2945,7 @@
         "deal-flow"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -4471,24 +2977,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4542,113 +3031,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "feed": {
-                      "type": "string"
-                    },
-                    "officialSource": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "filings": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "totalAmountSoldUsd": {
-                            "type": "integer"
-                          },
-                          "primaryExecutiveName": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "feed": {
-                      "type": "string"
-                    },
-                    "officialSource": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "filings": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "totalAmountSoldUsd": {
-                            "type": "integer"
-                          },
-                          "primaryExecutiveName": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -4735,12 +3133,7 @@
         "outbound"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -4776,24 +3169,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4915,125 +3291,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "registryAlias": {
-                      "type": "string"
-                    },
-                    "registrySlug": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "latencyMs": {
-                      "type": "integer"
-                    },
-                    "leads": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "partnerLevel": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "phone": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "linkedinUrl": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "provider": {
-                      "type": "string"
-                    },
-                    "registryAlias": {
-                      "type": "string"
-                    },
-                    "registrySlug": {
-                      "type": "string"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "latencyMs": {
-                      "type": "integer"
-                    },
-                    "leads": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "partnerLevel": {
-                            "type": "string"
-                          },
-                          "primaryEmail": {
-                            "type": "string"
-                          },
-                          "phone": {
-                            "type": "string"
-                          },
-                          "website": {
-                            "type": "string"
-                          },
-                          "linkedinUrl": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -5103,12 +3376,7 @@
         "entity-verification"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -5133,24 +3401,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5212,83 +3463,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "ok": {
-                      "type": "boolean"
-                    },
-                    "registry": {
-                      "type": "string"
-                    },
-                    "valid": {
-                      "type": "boolean"
-                    },
-                    "entityName": {
-                      "type": "string"
-                    },
-                    "vatNumber": {
-                      "type": "string"
-                    },
-                    "countryCode": {
-                      "type": "string"
-                    },
-                    "address": {
-                      "type": "string"
-                    },
-                    "checkedAt": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "ok": {
-                      "type": "boolean"
-                    },
-                    "registry": {
-                      "type": "string"
-                    },
-                    "valid": {
-                      "type": "boolean"
-                    },
-                    "entityName": {
-                      "type": "string"
-                    },
-                    "vatNumber": {
-                      "type": "string"
-                    },
-                    "countryCode": {
-                      "type": "string"
-                    },
-                    "address": {
-                      "type": "string"
-                    },
-                    "checkedAt": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -5357,12 +3547,7 @@
         "europe"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -5389,24 +3574,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5468,71 +3636,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "query": {
-                      "type": "string"
-                    },
-                    "kybTrustScore": {
-                      "type": "integer"
-                    },
-                    "riskLevel": {
-                      "type": "string"
-                    },
-                    "matchedRegistries": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "checkedAt": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "query": {
-                      "type": "string"
-                    },
-                    "kybTrustScore": {
-                      "type": "integer"
-                    },
-                    "riskLevel": {
-                      "type": "string"
-                    },
-                    "matchedRegistries": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "checkedAt": {
-                      "type": "string"
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -5600,12 +3719,7 @@
         "outbound"
       ],
       "bazaar": {
-        "discoverable": true,
         "info": {
-          "discoverable": true,
-          "service": "SKVerity by SK Data Labs",
-          "provider": "SK Data Labs",
-          "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
           "input": {
             "type": "http",
             "method": "GET",
@@ -5642,24 +3756,7 @@
                 "domainVerified": true
               }
             }
-          },
-          "errors": [
-            {
-              "status": 400,
-              "code": "INVALID_PARAMETERS",
-              "description": "Missing or invalid query parameter (validated prior to USDC settlement; $0 charged)."
-            },
-            {
-              "status": 402,
-              "code": "PAYMENT_REQUIRED",
-              "description": "x402 v2 Base Mainnet USDC PAYMENT-REQUIRED challenge header & JSON schema returned."
-            },
-            {
-              "status": 503,
-              "code": "UPSTREAM_UNAVAILABLE",
-              "description": "Upstream official registry temporarily unreachable; USDC payment is NOT settled."
-            }
-          ]
+          }
         },
         "schema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5721,119 +3818,22 @@
                   "type": "string",
                   "const": "json"
                 },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "estimatedTotalInCountry": {
-                      "type": "integer"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "companies": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "city": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          },
-                          "solutions": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          },
-                          "linkedinUrl": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
-                },
                 "example": {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "estimatedTotalInCountry": {
-                      "type": "integer"
-                    },
-                    "returnedCount": {
-                      "type": "integer"
-                    },
-                    "companies": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "companyName": {
-                            "type": "string"
-                          },
-                          "city": {
-                            "type": "string"
-                          },
-                          "state": {
-                            "type": "string"
-                          },
-                          "country": {
-                            "type": "string"
-                          },
-                          "solutions": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          },
-                          "linkedinUrl": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": true
-                      }
-                    },
-                    "_provenance": {
-                      "$ref": "#/components/schemas/ProvenanceAttestation"
-                    }
-                  },
-                  "additionalProperties": true
+                  "type": "object"
                 }
               },
               "required": [
                 "type",
                 "example"
-              ]
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
             "input",
             "output"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     }
