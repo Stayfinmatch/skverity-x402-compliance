@@ -33,3 +33,22 @@
 | 18 | **`/v1/kyb/verify`** | **$0.08** | **Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC)** — Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance. |
 | 19 | **`/v1/kyb/full-report`** | **$0.20** | **4-Registry Parallel Institutional KYB Due-Diligence Report** — Executes parallel corporate due-diligence lookups across Global GLEIF LEI (2.7M+ entities), EU 27-state VIES VAT, French INSEE/SIRENE (15M+ enterprises with directors and financial bands), and US SEC EDGAR filings, synthesizing a unified 0-100 KYB Trust Score, cross-registry entity profile, and SHA-256 provenance. |
 | 20 | **`/v1/b2b/partners`** | **$0.12** | **Live Cloud & Enterprise Partner Directory Query (Microsoft 374k+ & France INSEE)** — Queries up to 20 active B2B technology partners or registered enterprises live from the official Microsoft Solutions Partner Directory (374,780+ Cloud, AI, and Cybersecurity MSPs) or the French Official Enterprise Register (15M+ companies with SIREN, NAF codes, and executive directors) with SHA-256 provenance. |
+
+<!-- SK_CLAY_10_START -->
+## Clay Inbound Webhook & Enrichment Templates (10 Public Shared Workbooks)
+
+Clone any pre-built Clay table in 1 click (works on Clay Free plan via native `Pull in data from a Webhook` + HTTP API):
+
+1. **CFO Supplier Invoice IBAN, EU VIES VAT & OFAC Gatekeeper (Actor #46 Webhook)** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpy4ba7t4h5nJAbywo)
+2. **TRON & EVM Stablecoin Freeze & OTC Payout Preflight (Actor #45 v1.1 Webhook)** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpy5xd5JJfXdGNTQgk)
+3. **Enterprise Cloud & AI Partners (AWS, IBM, Red Hat) -> Emails & AI Openers** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpsgz9V4wsqKNXDhxS)
+4. **US FedRAMP Cloud Vendors, 3PAO Auditors & Advisors -> Federal POC Emails** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpsh89jUEGJ2jm7x7s)
+5. **Funded Enterprise AI, GenAI, MLOps & FinOps Vendors ($1M+ Raised) -> Emails** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpshobpxYF8rVM9YEb)
+6. **UK & Germany Regulated High-Ticket B2B (Law, Finance, Audit) -> Direct Emails** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpsip6poMgYVBDeS4m)
+7. **US Newly Funded Startups (SEC Form D) -> $ Raised + CEO Emails** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpq3zrRxpzJ4ReMEdu)
+8. **US SEC RIAs & Family Offices ($100M+ AUM) -> Decision Makers** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpq4s5ciyCEkJU5QED)
+9. **420K+ Cybersecurity & IT MSP Partners (Cisco, Check Point, Fortinet, Microsoft)** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpqerepePazJkJdWNP)
+10. **SAP PartnerEdge Cloud, ERP & AI Partners (15K+ Global Offices)** — [Clone Clay Workbook](https://app.clay.com/shared-workbook/share_0tpqf483AAYrhb8Wmc9)
+
+Full interactive hub & `POST /v1/integrations/clay/push` streamer docs: **https://skdatalabs.com/clay**
+<!-- SK_CLAY_10_END -->
