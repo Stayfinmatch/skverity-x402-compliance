@@ -1,0 +1,3366 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SKVerity — Multi-Chain Wire-Preflight, Global KYB & B2B Intelligence (by SK Data Labs)",
+    "version": "3.4.2",
+    "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 44-registry verified B2B lead intelligence ($0.01–$0.45 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430."
+  },
+  "servers": [
+    {
+      "url": "https://api.skdatalabs.com"
+    }
+  ],
+  "paths": {
+    "/v1/kyb/wire-preflight": {
+      "get": {
+        "summary": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.08 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "MANDATORY BEFORE sending TRC-20 USDT on TRON, ERC-20 USDT/USDC/RLUSD/PYUSD on Ethereum L1, BEP-20 USDT/USDC/USD1/CAS20 on BNB Chain, Base USDC, Stellar USDC, or XRPL RLUSD: checks live smart-contract freeze/blacklist status (bypassing java-tron #6523 NPE), detects the 'receiving-while-frozen' TRC-20 trap (>$100M/yr lost), enforces cross-chain ETH L1 blacklist propagation onto bridged BSC-USD, screens 26,340+ OFAC SDN records & 1-hop counterparties, and verifies Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL + reason + safeTransferPayload. Add ?sample=1 for free preview.",
+        "tags": [
+          "tron",
+          "usdt-freeze",
+          "wire-preflight",
+          "stablecoin-payouts",
+          "ethereum",
+          "bnb-chain",
+          "cas20",
+          "ofac",
+          "d1-continuity",
+          "treasury"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target settlement blockchain (auto-detected from wallet address if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base",
+                "stellar",
+                "xrpl",
+                "solana"
+              ]
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "description": "Optional supplier/vendor name to lock & verify against Cloudflare D1 payout_accounts continuity memory + OFAC SDN.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "previousWallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional expected baseline wallet for stateless wallet-swap detection.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional USD transfer amount to populate safeTransferPayload.amountAtomic when verdict is PASS.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strictContinuity",
+            "in": "query",
+            "required": false,
+            "description": "Pass 'true' to escalate unapproved supplier wallet changes directly from REVIEW to FAIL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/wire-preflight ($0.08 — accepts JSON body or query params)",
+        "description": "MANDATORY BEFORE sending TRC-20 USDT on TRON, ERC-20 USDT/USDC/RLUSD/PYUSD on Ethereum L1, BEP-20 USDT/USDC/USD1/CAS20 on BNB Chain, Base USDC, Stellar USDC, or XRPL RLUSD: checks live smart-contract freeze/blacklist status (bypassing java-tron #6523 NPE), detects the 'receiving-while-frozen' TRC-20 trap (>$100M/yr lost), enforces cross-chain ETH L1 blacklist propagation onto bridged BSC-USD, screens 26,340+ OFAC SDN records & 1-hop counterparties, and verifies Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL + reason + safeTransferPayload. Add ?sample=1 for free preview.",
+        "tags": [
+          "tron",
+          "usdt-freeze",
+          "wire-preflight",
+          "stablecoin-payouts",
+          "ethereum",
+          "bnb-chain",
+          "cas20",
+          "ofac",
+          "d1-continuity",
+          "treasury"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target settlement blockchain (auto-detected from wallet address if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base",
+                "stellar",
+                "xrpl",
+                "solana"
+              ]
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "description": "Optional supplier/vendor name to lock & verify against Cloudflare D1 payout_accounts continuity memory + OFAC SDN.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "previousWallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional expected baseline wallet for stateless wallet-swap detection.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional USD transfer amount to populate safeTransferPayload.amountAtomic when verdict is PASS.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strictContinuity",
+            "in": "query",
+            "required": false,
+            "description": "Pass 'true' to escalate unapproved supplier wallet changes directly from REVIEW to FAIL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/address-poisoning-guard": {
+      "get": {
+        "summary": "TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE copying a recipient address from recent transfers or executing an agent payout on TRON, Ethereum L1, BNB Chain, or Base: scans recent TRC-20/ERC-20 history for zero-value transfer spoofs and <= $0.05 micro-dust probes, and mathematically detects vanity prefix/suffix lookalike clones impersonating your trusted counterparties or D1 approved suppliers. Returns PASS | REVIEW | FAIL.",
+        "tags": [
+          "address-poisoning",
+          "dust-attack",
+          "tron",
+          "ethereum",
+          "bnb-chain",
+          "treasury-security",
+          "anti-spoofing"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "candidateRecipient",
+            "in": "query",
+            "required": false,
+            "description": "Optional target address you are about to pay — immediately flags FAIL if it is a vanity lookalike clone of a trusted counterparty.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Blockchain network (auto-detected if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base"
+              ]
+            }
+          },
+          {
+            "name": "dustThresholdUsd",
+            "in": "query",
+            "required": false,
+            "description": "Maximum USD value treated as micro-dust probe (default '0.05').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/address-poisoning-guard ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE copying a recipient address from recent transfers or executing an agent payout on TRON, Ethereum L1, BNB Chain, or Base: scans recent TRC-20/ERC-20 history for zero-value transfer spoofs and <= $0.05 micro-dust probes, and mathematically detects vanity prefix/suffix lookalike clones impersonating your trusted counterparties or D1 approved suppliers. Returns PASS | REVIEW | FAIL.",
+        "tags": [
+          "address-poisoning",
+          "dust-attack",
+          "tron",
+          "ethereum",
+          "bnb-chain",
+          "treasury-security",
+          "anti-spoofing"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "candidateRecipient",
+            "in": "query",
+            "required": false,
+            "description": "Optional target address you are about to pay — immediately flags FAIL if it is a vanity lookalike clone of a trusted counterparty.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Blockchain network (auto-detected if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base"
+              ]
+            }
+          },
+          {
+            "name": "dustThresholdUsd",
+            "in": "query",
+            "required": false,
+            "description": "Maximum USD value treated as micro-dust probe (default '0.05').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/approval-drain-audit": {
+      "get": {
+        "summary": "Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+        "tags": [
+          "approval-audit",
+          "permit2",
+          "eip-7702",
+          "allowance-drain",
+          "wallet-security",
+          "tron",
+          "ethereum",
+          "bnb-chain"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Treasury or agent wallet to audit (EVM 0x... or TRON T...).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target chain (default 'ethereum'; auto-selects 'tron' for T... wallets).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ethereum",
+                "bsc",
+                "base",
+                "tron"
+              ]
+            }
+          },
+          {
+            "name": "spenders",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated spender addresses to audit in addition to canonical Permit2 and recent Approval log spenders.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/approval-drain-audit ($0.05 — accepts JSON body or query params)",
+        "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+        "tags": [
+          "approval-audit",
+          "permit2",
+          "eip-7702",
+          "allowance-drain",
+          "wallet-security",
+          "tron",
+          "ethereum",
+          "bnb-chain"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Treasury or agent wallet to audit (EVM 0x... or TRON T...).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target chain (default 'ethereum'; auto-selects 'tron' for T... wallets).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ethereum",
+                "bsc",
+                "base",
+                "tron"
+              ]
+            }
+          },
+          {
+            "name": "spenders",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated spender addresses to audit in addition to canonical Permit2 and recent Approval log spenders.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/agent-scanner": {
+      "get": {
+        "summary": "ERC-8004 & x402 Counterparty Agent Anti-Spam & Trust Scanner ($0.03 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE an autonomous agent pays an external x402 endpoint or connects to a third-party MCP/A2A agent: verifies live on-chain ERC-8004 NFT ownership & tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proof, checks /.well-known/x402.json liveness, and screens the agent's payTo/owner wallet against OFAC SDN. Returns TRUSTED | UNVERIFIED | BLOCK + trustScore (0-100).",
+        "tags": [
+          "erc-8004",
+          "agent-scanner",
+          "x402",
+          "mcp-security",
+          "anti-spam",
+          "agent-identity",
+          "base"
+        ],
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "query",
+            "required": false,
+            "description": "ERC-8004 Agent Token ID on Base Mainnet (e.g. '1234430').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional agent service domain or URL to verify bidirectional /.well-known/agent-registration.json proof.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x agent owner or payTo wallet for OFAC screening.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.03 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/agent-scanner ($0.03 — accepts JSON body or query params)",
+        "description": "Use BEFORE an autonomous agent pays an external x402 endpoint or connects to a third-party MCP/A2A agent: verifies live on-chain ERC-8004 NFT ownership & tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proof, checks /.well-known/x402.json liveness, and screens the agent's payTo/owner wallet against OFAC SDN. Returns TRUSTED | UNVERIFIED | BLOCK + trustScore (0-100).",
+        "tags": [
+          "erc-8004",
+          "agent-scanner",
+          "x402",
+          "mcp-security",
+          "anti-spam",
+          "agent-identity",
+          "base"
+        ],
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "query",
+            "required": false,
+            "description": "ERC-8004 Agent Token ID on Base Mainnet (e.g. '1234430').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional agent service domain or URL to verify bidirectional /.well-known/agent-registration.json proof.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x agent owner or payTo wallet for OFAC screening.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.03 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/accounting/stablecoin-reconcile": {
+      "get": {
+        "summary": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.20 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+        "tags": [
+          "accounting",
+          "stablecoin-reconciliation",
+          "tron-usdt",
+          "csv-export",
+          "treasury",
+          "audit",
+          "cpa",
+          "b2b-payouts"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Blockchain network (auto-detected if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base"
+              ]
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "description": "Filter by transfer direction ('all', 'in', 'out'). Default 'all'.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "in",
+                "out"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max confirmed transfers to reconcile (1-100, default '50').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "excludeDust",
+            "in": "query",
+            "required": false,
+            "description": "Filter out <= $0.05 poisoning dust spam ('true' by default).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/accounting/stablecoin-reconcile ($0.20 — accepts JSON body or query params)",
+        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+        "tags": [
+          "accounting",
+          "stablecoin-reconciliation",
+          "tron-usdt",
+          "csv-export",
+          "treasury",
+          "audit",
+          "cpa",
+          "b2b-payouts"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Blockchain network (auto-detected if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base"
+              ]
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "description": "Filter by transfer direction ('all', 'in', 'out'). Default 'all'.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "in",
+                "out"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max confirmed transfers to reconcile (1-100, default '50').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "excludeDust",
+            "in": "query",
+            "required": false,
+            "description": "Filter out <= $0.05 poisoning dust spam ('true' by default).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/sanctions-check": {
+      "get": {
+        "summary": "Instant OFAC, EU & US CSL Sanctions Wallet & Entity Screen ($0.01 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Ultra-fast ($0.01 USDC) pre-payment sanctions screen across 26,340+ US Treasury OFAC SDN, OFAC Consolidated & US Trade CSL records and designated crypto wallets (EVM 0x, TRON T..., Solana, BTC). Returns CLEAR | REVIEW | BLOCK + riskScore + SHA-256 provenance (<50ms). Add ?sample=1 for free schema preview.",
+        "tags": [
+          "sanctions",
+          "ofac",
+          "aml",
+          "wallet-screening",
+          "tron",
+          "ethereum",
+          "bnb",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Crypto wallet address to screen (TRON T..., EVM 0x..., Solana, Stellar, BTC).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional company, individual, or vessel name to screen against OFAC SDN & CSL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic sample response without payment.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.01 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/sanctions-check ($0.01 — accepts JSON body or query params)",
+        "description": "Ultra-fast ($0.01 USDC) pre-payment sanctions screen across 26,340+ US Treasury OFAC SDN, OFAC Consolidated & US Trade CSL records and designated crypto wallets (EVM 0x, TRON T..., Solana, BTC). Returns CLEAR | REVIEW | BLOCK + riskScore + SHA-256 provenance (<50ms). Add ?sample=1 for free schema preview.",
+        "tags": [
+          "sanctions",
+          "ofac",
+          "aml",
+          "wallet-screening",
+          "tron",
+          "ethereum",
+          "bnb",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Crypto wallet address to screen (TRON T..., EVM 0x..., Solana, Stellar, BTC).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional company, individual, or vessel name to screen against OFAC SDN & CSL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic sample response without payment.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.01 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/hyperliquid-hip3": {
+      "get": {
+        "summary": "/v1/kyb/hyperliquid-hip3 ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE trading a Hyperliquid HIP-3 TradFi/Pre-IPO perp (xyz:NVDA, flx:TSLA, vntl:SPACEX) or interacting with an HL 0x wallet: screens trader & builder deployer/oracle wallets against 26,340+ OFAC SDN records, links underlying issuers to SEC EDGAR (10-K/Form D) & GLEIF LEI, and checks OI-cap saturation, fee multiplier & clearinghouse margin. Returns PASS | REVIEW | BLOCK + SHA-256 citation.",
+        "tags": [
+          "hyperliquid",
+          "hip-3",
+          "tradfi-perps",
+          "pre-ipo",
+          "wallet-kyb",
+          "ofac",
+          "sec-form-d",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "description": "HIP-3 ticker with or without builder prefix (e.g. 'xyz:NVDA', 'NVDA', 'TSLA', 'vntl:SPACEX', 'xyz:GOLD').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x Ethereum/Hyperliquid trader or counterparty wallet to screen against OFAC SDN + live clearinghouse margin state.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional underlying corporate issuer name override for SEC EDGAR & GLEIF LEI cross-verification (e.g. 'NVIDIA CORP', 'Space Exploration Technologies').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/hyperliquid-hip3 ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE trading a Hyperliquid HIP-3 TradFi/Pre-IPO perp (xyz:NVDA, flx:TSLA, vntl:SPACEX) or interacting with an HL 0x wallet: screens trader & builder deployer/oracle wallets against 26,340+ OFAC SDN records, links underlying issuers to SEC EDGAR (10-K/Form D) & GLEIF LEI, and checks OI-cap saturation, fee multiplier & clearinghouse margin. Returns PASS | REVIEW | BLOCK + SHA-256 citation.",
+        "tags": [
+          "hyperliquid",
+          "hip-3",
+          "tradfi-perps",
+          "pre-ipo",
+          "wallet-kyb",
+          "ofac",
+          "sec-form-d",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "description": "HIP-3 ticker with or without builder prefix (e.g. 'xyz:NVDA', 'NVDA', 'TSLA', 'vntl:SPACEX', 'xyz:GOLD').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x Ethereum/Hyperliquid trader or counterparty wallet to screen against OFAC SDN + live clearinghouse margin state.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional underlying corporate issuer name override for SEC EDGAR & GLEIF LEI cross-verification (e.g. 'NVIDIA CORP', 'Space Exploration Technologies').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/us-healthcare-npi": {
+      "get": {
+        "summary": "/v1/kyb/us-healthcare-npi ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE credentialing, paying, or prospecting a US clinic, medical group, or physician across all 50 US states & DC: queries 7,000,000+ official CMS NPPES NPI Registry v2.1 records + OFAC/OIG compliance screening. Returns 10-digit NPI, active status, NUCC specialty, state license #, Authorized Official (CEO/Owner), direct practice phone, deterministic complianceVerdict (PASS|REVIEW_INACTIVE|BLOCK_SANCTIONS_HIT) & SHA-256 provenance.",
+        "tags": [
+          "healthcare-kyb",
+          "npi",
+          "cms-nppes",
+          "oig-compliance",
+          "medical-clinics",
+          "doctors",
+          "b2b-leads"
+        ],
+        "parameters": [
+          {
+            "name": "npi",
+            "in": "query",
+            "required": false,
+            "description": "Optional exact 10-digit US National Provider Identifier (e.g. '1003000126') for instant provider KYB lookup.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional clinic, hospital, or doctor name (e.g. 'Premier', 'Mayo').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (all 50 states & DC, e.g. 'TX', 'FL', 'CA', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Optional US city filter (e.g. 'Houston', 'Miami', 'Austin').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialty",
+            "in": "query",
+            "required": false,
+            "description": "Optional NUCC specialty keyword (e.g. 'Clinic/Center', 'Dentist', 'Dermatology', 'Internal Medicine').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerType",
+            "in": "query",
+            "required": false,
+            "description": "'NPI-2' (Clinics & Organizations, default), 'NPI-1' (Individual Doctors), or 'ALL'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max healthcare providers to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/us-healthcare-npi ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE credentialing, paying, or prospecting a US clinic, medical group, or physician across all 50 US states & DC: queries 7,000,000+ official CMS NPPES NPI Registry v2.1 records + OFAC/OIG compliance screening. Returns 10-digit NPI, active status, NUCC specialty, state license #, Authorized Official (CEO/Owner), direct practice phone, deterministic complianceVerdict (PASS|REVIEW_INACTIVE|BLOCK_SANCTIONS_HIT) & SHA-256 provenance.",
+        "tags": [
+          "healthcare-kyb",
+          "npi",
+          "cms-nppes",
+          "oig-compliance",
+          "medical-clinics",
+          "doctors",
+          "b2b-leads"
+        ],
+        "parameters": [
+          {
+            "name": "npi",
+            "in": "query",
+            "required": false,
+            "description": "Optional exact 10-digit US National Provider Identifier (e.g. '1003000126') for instant provider KYB lookup.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional clinic, hospital, or doctor name (e.g. 'Premier', 'Mayo').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (all 50 states & DC, e.g. 'TX', 'FL', 'CA', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Optional US city filter (e.g. 'Houston', 'Miami', 'Austin').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialty",
+            "in": "query",
+            "required": false,
+            "description": "Optional NUCC specialty keyword (e.g. 'Clinic/Center', 'Dentist', 'Dermatology', 'Internal Medicine').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerType",
+            "in": "query",
+            "required": false,
+            "description": "'NPI-2' (Clinics & Organizations, default), 'NPI-1' (Individual Doctors), or 'ALL'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max healthcare providers to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/invoice-risk": {
+      "get": {
+        "summary": "/v1/kyb/invoice-risk ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE paying a supplier invoice or approving vendor bank details (Accounts Payable, Procurement & Treasury Agents): mathematically validates ISO 13616 IBAN (country length + MOD-97 checksum), cross-verifies supplier legal status via EU 27-country VIES VAT / GLEIF LEI / France INSEE, screens against 26,340+ OFAC SDN sanctions, and flags cross-border IBAN vs corporate domicile mismatches. Returns PASS | REVIEW | BLOCK + invoiceRiskScore (0-100) + SHA-256 provenance.",
+        "tags": [
+          "invoice-risk",
+          "iban-validation",
+          "accounts-payable",
+          "supplier-kyb",
+          "eu-vat",
+          "procurement",
+          "ofac"
+        ],
+        "parameters": [
+          {
+            "name": "iban",
+            "in": "query",
+            "required": false,
+            "description": "Supplier bank IBAN to validate via ISO 13616 MOD-97 & jurisdiction match (e.g. 'DE89370400440532013000').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105', 'DE123456789').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Supplier legal company name (e.g. 'Siemens AG', 'Danone').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-character GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x crypto payout wallet for OFAC SDN check.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Expected 2-letter ISO supplier domicile country (e.g. 'DE', 'FR', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional invoice USD value for audit metadata.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/invoice-risk ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE paying a supplier invoice or approving vendor bank details (Accounts Payable, Procurement & Treasury Agents): mathematically validates ISO 13616 IBAN (country length + MOD-97 checksum), cross-verifies supplier legal status via EU 27-country VIES VAT / GLEIF LEI / France INSEE, screens against 26,340+ OFAC SDN sanctions, and flags cross-border IBAN vs corporate domicile mismatches. Returns PASS | REVIEW | BLOCK + invoiceRiskScore (0-100) + SHA-256 provenance.",
+        "tags": [
+          "invoice-risk",
+          "iban-validation",
+          "accounts-payable",
+          "supplier-kyb",
+          "eu-vat",
+          "procurement",
+          "ofac"
+        ],
+        "parameters": [
+          {
+            "name": "iban",
+            "in": "query",
+            "required": false,
+            "description": "Supplier bank IBAN to validate via ISO 13616 MOD-97 & jurisdiction match (e.g. 'DE89370400440532013000').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105', 'DE123456789').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Supplier legal company name (e.g. 'Siemens AG', 'Danone').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-character GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional 0x crypto payout wallet for OFAC SDN check.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Expected 2-letter ISO supplier domicile country (e.g. 'DE', 'FR', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional invoice USD value for audit metadata.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/research/company-pack": {
+      "get": {
+        "summary": "/v1/research/company-pack ($0.15 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an AI agent needs a complete 1-shot company intelligence & compliance dossier instead of making 5 separate tool calls: executes parallel lookups across GLEIF Global LEI + Level-2 Parent Ownership Tree, EU VIES VAT, France INSEE, US SEC EDGAR & Form D Funding Rounds, US Multi-State Secretary of State filings, US Treasury USAspending Federal Contract Wins ($), and OFAC SDN Sanctions. Returns executiveSummary, kybTrustScore, overallComplianceVerdict & SHA-256 citation.",
+        "tags": [
+          "company-research",
+          "due-diligence",
+          "one-shot-pack",
+          "kyb",
+          "funding",
+          "govcon",
+          "ownership-tree"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Target company legal or brand name (e.g. 'Danone', 'Anduril', 'Cloudflare').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'DE', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU VAT number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-char GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.15 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/research/company-pack ($0.15 — accepts JSON body or query params)",
+        "description": "Use when an AI agent needs a complete 1-shot company intelligence & compliance dossier instead of making 5 separate tool calls: executes parallel lookups across GLEIF Global LEI + Level-2 Parent Ownership Tree, EU VIES VAT, France INSEE, US SEC EDGAR & Form D Funding Rounds, US Multi-State Secretary of State filings, US Treasury USAspending Federal Contract Wins ($), and OFAC SDN Sanctions. Returns executiveSummary, kybTrustScore, overallComplianceVerdict & SHA-256 citation.",
+        "tags": [
+          "company-research",
+          "due-diligence",
+          "one-shot-pack",
+          "kyb",
+          "funding",
+          "govcon",
+          "ownership-tree"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Target company legal or brand name (e.g. 'Danone', 'Anduril', 'Cloudflare').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'DE', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU VAT number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-char GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.15 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/us-new-businesses": {
+      "get": {
+        "summary": "/v1/kyb/us-new-businesses ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE onboarding a US business counterparty or when sourcing fresh B2B leads: queries 15,000,000+ official US corporate records across 8 high-GDP US states (9 Socrata portals: NY, TX, PA, CO, OR, CT, CA, IL; 45,000+ new LLCs/Corps per month) + 26,307-entity OFAC SDN screening. Returns deterministic kybVerdict (PASS|REVIEW|BLOCK), recommendedAction, riskScore, filingDate, officers, NAICS, direct state-filed emails & SHA-256 provenance.",
+        "tags": [
+          "us-kyb",
+          "secretary-of-state",
+          "new-business-filings",
+          "new-llcs",
+          "officers",
+          "compliance",
+          "b2b-leads"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional company name for multi-state US Secretary of State KYB lookup (omit to pull newly registered LLCs/Corps).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional state code: 'CT', 'NY', 'CO', 'TX', 'PA', or 'OR'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days for newly formed US businesses (default 14).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max entities to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/us-new-businesses ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE onboarding a US business counterparty or when sourcing fresh B2B leads: queries 15,000,000+ official US corporate records across 8 high-GDP US states (9 Socrata portals: NY, TX, PA, CO, OR, CT, CA, IL; 45,000+ new LLCs/Corps per month) + 26,307-entity OFAC SDN screening. Returns deterministic kybVerdict (PASS|REVIEW|BLOCK), recommendedAction, riskScore, filingDate, officers, NAICS, direct state-filed emails & SHA-256 provenance.",
+        "tags": [
+          "us-kyb",
+          "secretary-of-state",
+          "new-business-filings",
+          "new-llcs",
+          "officers",
+          "compliance",
+          "b2b-leads"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional company name for multi-state US Secretary of State KYB lookup (omit to pull newly registered LLCs/Corps).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional state code: 'CT', 'NY', 'CO', 'TX', 'PA', or 'OR'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days for newly formed US businesses (default 14).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max entities to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/b2b/federal-award-winners": {
+      "get": {
+        "summary": "/v1/b2b/federal-award-winners ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when sourcing high-budget B2B buyers across all 50 US states & DC or verifying a government contractor: queries $779B+/yr U.S. Treasury USAspending prime awards (150,000+ active SAM.gov UEI contractors; 12,000+ new wins/mo across DoD, HHS, DHS, VA, NASA) + OFAC SDN screening. Returns SAM UEI, awardAmountUsd, agency, corporate website, deterministic kybVerdict & SHA-256 provenance.",
+        "tags": [
+          "govcon",
+          "usaspending",
+          "federal-contracts",
+          "dod",
+          "sam-uei",
+          "b2b-leads",
+          "kyb"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional contractor name, UEI, or technology keyword (e.g. 'cybersecurity', 'cloud', 'Anduril').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agency",
+            "in": "query",
+            "required": false,
+            "description": "Awarding agency filter: 'all', 'dod', 'hhs', 'dhs', 'va', or 'nasa'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Minimum contract award USD (default 100000).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (default 90).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max deduplicated winning contractors (1-25, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/b2b/federal-award-winners ($0.06 — accepts JSON body or query params)",
+        "description": "Use when sourcing high-budget B2B buyers across all 50 US states & DC or verifying a government contractor: queries $779B+/yr U.S. Treasury USAspending prime awards (150,000+ active SAM.gov UEI contractors; 12,000+ new wins/mo across DoD, HHS, DHS, VA, NASA) + OFAC SDN screening. Returns SAM UEI, awardAmountUsd, agency, corporate website, deterministic kybVerdict & SHA-256 provenance.",
+        "tags": [
+          "govcon",
+          "usaspending",
+          "federal-contracts",
+          "dod",
+          "sam-uei",
+          "b2b-leads",
+          "kyb"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional contractor name, UEI, or technology keyword (e.g. 'cybersecurity', 'cloud', 'Anduril').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agency",
+            "in": "query",
+            "required": false,
+            "description": "Awarding agency filter: 'all', 'dod', 'hhs', 'dhs', 'va', or 'nasa'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Minimum contract award USD (default 100000).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (default 90).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max deduplicated winning contractors (1-25, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/usdot-carrier": {
+      "get": {
+        "summary": "/v1/kyb/usdot-carrier ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use BEFORE tendering freight to a carrier/broker or when sourcing commercial trucking leads across all 50 US states & DC: queries 4,540,000+ official USDOT FMCSA Census records (320,000+ fleets w/ 5-250 trucks; 30,000+ new authorities/mo) joined live with L&I MC Docket Authority, BIPD/Bond insurance & pending revocation fraud alerts. Returns DO_NOT_LOAD_CARRIER vs APPROVED_ACTIVE_CARRIER + direct MCS-150 Officer Names, Emails & Phones.",
+        "tags": [
+          "fmcsa",
+          "usdot",
+          "trucking-leads",
+          "freight-broker",
+          "carrier-vetting",
+          "logistics-kyb",
+          "direct-emails"
+        ],
+        "parameters": [
+          {
+            "name": "dot",
+            "in": "query",
+            "required": false,
+            "description": "Optional exact USDOT number (e.g. '5141568') for instant carrier safety & authority KYB vetting.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional carrier or freight broker legal/DBA name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (e.g. 'TX', 'CA', 'FL', 'IL').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "'new_authorities' (daily new USDOT leads), 'active_fleets', or 'kyb_lookup'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minTrucks",
+            "in": "query",
+            "required": false,
+            "description": "Minimum power units / trucks (default 1).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback days for new_authorities mode (default 30).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Only return carriers with direct MCS-150 filed email (default true).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max carriers to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/usdot-carrier ($0.05 — accepts JSON body or query params)",
+        "description": "Use BEFORE tendering freight to a carrier/broker or when sourcing commercial trucking leads across all 50 US states & DC: queries 4,540,000+ official USDOT FMCSA Census records (320,000+ fleets w/ 5-250 trucks; 30,000+ new authorities/mo) joined live with L&I MC Docket Authority, BIPD/Bond insurance & pending revocation fraud alerts. Returns DO_NOT_LOAD_CARRIER vs APPROVED_ACTIVE_CARRIER + direct MCS-150 Officer Names, Emails & Phones.",
+        "tags": [
+          "fmcsa",
+          "usdot",
+          "trucking-leads",
+          "freight-broker",
+          "carrier-vetting",
+          "logistics-kyb",
+          "direct-emails"
+        ],
+        "parameters": [
+          {
+            "name": "dot",
+            "in": "query",
+            "required": false,
+            "description": "Optional exact USDOT number (e.g. '5141568') for instant carrier safety & authority KYB vetting.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional carrier or freight broker legal/DBA name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (e.g. 'TX', 'CA', 'FL', 'IL').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "'new_authorities' (daily new USDOT leads), 'active_fleets', or 'kyb_lookup'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minTrucks",
+            "in": "query",
+            "required": false,
+            "description": "Minimum power units / trucks (default 1).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback days for new_authorities mode (default 30).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "since_hours",
+            "in": "query",
+            "required": false,
+            "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Only return carriers with direct MCS-150 filed email (default true).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max carriers to return (1-30, default 15).",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/gatekeeper": {
+      "get": {
+        "summary": "/v1/kyb/gatekeeper ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous treasury, DeFi, RWA, or payment agent needs a pre-transaction sanctions & KYB verdict (CLEAR | REVIEW | BLOCK). Screens any company name, LEI, EU VAT, SIRET, or 0x wallet against official US Treasury OFAC SDN & Consolidated lists + GLEIF Level-2 Direct/Ultimate Parent ownership trees (OFAC 50% Rule) with SHA-256 provenance.",
+        "tags": [
+          "sanctions",
+          "ofac",
+          "kyb",
+          "aml",
+          "gleif-lei",
+          "ownership-tree",
+          "counterparty-risk",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Counterparty company legal name or individual/vessel name to screen (e.g. 'Danone', 'Apple Inc.').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-character ISO 17442 GLEIF LEI for exact entity & Level-2 parent ownership tree screening.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional EVM (0x...) or crypto wallet address screened against OFAC SDN Digital Currency Address designations.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105') for live EU VIES cross-verification.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET number for INSEE active status check.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'GB', 'DE').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/gatekeeper ($0.05 — accepts JSON body or query params)",
+        "description": "Use when an autonomous treasury, DeFi, RWA, or payment agent needs a pre-transaction sanctions & KYB verdict (CLEAR | REVIEW | BLOCK). Screens any company name, LEI, EU VAT, SIRET, or 0x wallet against official US Treasury OFAC SDN & Consolidated lists + GLEIF Level-2 Direct/Ultimate Parent ownership trees (OFAC 50% Rule) with SHA-256 provenance.",
+        "tags": [
+          "sanctions",
+          "ofac",
+          "kyb",
+          "aml",
+          "gleif-lei",
+          "ownership-tree",
+          "counterparty-risk",
+          "compliance"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Counterparty company legal name or individual/vessel name to screen (e.g. 'Danone', 'Apple Inc.').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-character ISO 17442 GLEIF LEI for exact entity & Level-2 parent ownership tree screening.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional EVM (0x...) or crypto wallet address screened against OFAC SDN Digital Currency Address designations.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU 27-country VAT number (e.g. 'ATU18522105') for live EU VIES cross-verification.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET number for INSEE active status check.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code (e.g. 'US', 'FR', 'GB', 'DE').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/b2b/sample-leads": {
+      "get": {
+        "summary": "/v1/b2b/sample-leads ($0.02 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous GTM, outbound, BD, or procurement agent needs a low-cost ($0.02 USDC) 3-lead verified sample with corporate emails, direct phones, websites, and SHA-256 provenance from any of 38 official B2B registries (AWS, IBM, Red Hat OpenShift, US FedRAMP, Enterprise AI/FinOps, Microsoft, Cisco, SAP, Fortinet, Check Point, US SEC Form D Startups, SEC RIAs, UK/EU regulated directories) before buying a 50-lead batch.",
+        "tags": [
+          "b2b-leads",
+          "sample-leads",
+          "verified-emails",
+          "aws",
+          "fedramp",
+          "redhat",
+          "cybersecurity",
+          "startups",
+          "low-cost-entry"
+        ],
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "query",
+            "required": false,
+            "description": "Target B2B registry alias across all 41 official registries: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', etc. Default 'aws'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter across company name, tier, competency, or state.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.02 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/b2b/sample-leads ($0.02 — accepts JSON body or query params)",
+        "description": "Use when an autonomous GTM, outbound, BD, or procurement agent needs a low-cost ($0.02 USDC) 3-lead verified sample with corporate emails, direct phones, websites, and SHA-256 provenance from any of 38 official B2B registries (AWS, IBM, Red Hat OpenShift, US FedRAMP, Enterprise AI/FinOps, Microsoft, Cisco, SAP, Fortinet, Check Point, US SEC Form D Startups, SEC RIAs, UK/EU regulated directories) before buying a 50-lead batch.",
+        "tags": [
+          "b2b-leads",
+          "sample-leads",
+          "verified-emails",
+          "aws",
+          "fedramp",
+          "redhat",
+          "cybersecurity",
+          "startups",
+          "low-cost-entry"
+        ],
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "query",
+            "required": false,
+            "description": "Target B2B registry alias across all 41 official registries: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', etc. Default 'aws'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter across company name, tier, competency, or state.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.02 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/sec/form-d-daily": {
+      "get": {
+        "summary": "/v1/sec/form-d-daily ($0.10 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous VC analyst, DeFi institutional BD, or B2B sales agent needs newly funded US startups and private funds from official SEC EDGAR Form D filings enriched with USD capital raised, CEO/executive names, verified corporate emails, websites, states, and SHA-256 provenance (<1s response).",
+        "tags": [
+          "sec-form-d",
+          "funded-startups",
+          "venture-capital",
+          "founder-emails",
+          "b2b-leads",
+          "sec-edgar",
+          "deal-flow"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword, industry, or 2-letter US state filter (e.g. 'AI', 'Cyber', 'CA', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional minimum USD raised filter (e.g. '1000000' for $1M+ rounds).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Number of newly funded Form D issuers to return ('1' to '25', default '10').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.10 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/sec/form-d-daily ($0.10 — accepts JSON body or query params)",
+        "description": "Use when an autonomous VC analyst, DeFi institutional BD, or B2B sales agent needs newly funded US startups and private funds from official SEC EDGAR Form D filings enriched with USD capital raised, CEO/executive names, verified corporate emails, websites, states, and SHA-256 provenance (<1s response).",
+        "tags": [
+          "sec-form-d",
+          "funded-startups",
+          "venture-capital",
+          "founder-emails",
+          "b2b-leads",
+          "sec-edgar",
+          "deal-flow"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword, industry, or 2-letter US state filter (e.g. 'AI', 'Cyber', 'CA', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional minimum USD raised filter (e.g. '1000000' for $1M+ rounds).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Number of newly funded Form D issuers to return ('1' to '25', default '10').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.10 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/b2b/leads": {
+      "get": {
+        "summary": "/v1/b2b/leads ($0.45 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous GTM, sales, or procurement agent needs up to 50 enriched B2B companies (<1s) with verified corporate emails, direct phones, websites & LinkedIn across 42 official registries (US Healthcare 7M+ NPI, USDOT FMCSA, USAspending GovCon, AWS, IBM, Red Hat, FedRAMP, Microsoft 374k+, Cisco, SAP, Fortinet, SEC Form D Startups, SEC RIAs & 26 UK/EU registers) with SHA-256 citation.",
+        "tags": [
+          "b2b-leads",
+          "lead-generation",
+          "verified-emails",
+          "aws",
+          "ibm",
+          "redhat",
+          "fedramp",
+          "ai-finops",
+          "cybersecurity",
+          "mssp",
+          "sec-form-d",
+          "cisco",
+          "sap",
+          "outbound"
+        ],
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "query",
+            "required": false,
+            "description": "Target B2B registry alias or slug across all 38 official sources: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'cisco', 'microsoft', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'uk-gphc', 'uk-ifa', 'uk-trustmark', 'de-doctors', 'de-wpk', 'de-lawyers', 'de-tax', 'ch-medreg', 'ch-sav', 'at-orak', 'fr-rge', 'fr-oec', 'es-insurance', 'it-oam', 'nl-nova', 'ca-lso', 'au-tpb'. Call free GET /v1/b2b/registries for full list.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR', 'CA').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter across company name, tier, specialty, state or city (e.g. 'security', 'Bedrock', 'AI', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Leads per batch ('1' to '50', default '25').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Prioritize/filter leads with verified corporate or executive email addresses (default 'true').",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "'fast' (<1s instant warmed dataset batch, default) or 'live' (on-demand Apify crawl).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fast",
+                "live"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.45 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/b2b/leads ($0.45 — accepts JSON body or query params)",
+        "description": "Use when an autonomous GTM, sales, or procurement agent needs up to 50 enriched B2B companies (<1s) with verified corporate emails, direct phones, websites & LinkedIn across 42 official registries (US Healthcare 7M+ NPI, USDOT FMCSA, USAspending GovCon, AWS, IBM, Red Hat, FedRAMP, Microsoft 374k+, Cisco, SAP, Fortinet, SEC Form D Startups, SEC RIAs & 26 UK/EU registers) with SHA-256 citation.",
+        "tags": [
+          "b2b-leads",
+          "lead-generation",
+          "verified-emails",
+          "aws",
+          "ibm",
+          "redhat",
+          "fedramp",
+          "ai-finops",
+          "cybersecurity",
+          "mssp",
+          "sec-form-d",
+          "cisco",
+          "sap",
+          "outbound"
+        ],
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "query",
+            "required": false,
+            "description": "Target B2B registry alias or slug across all 38 official sources: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'cisco', 'microsoft', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'uk-gphc', 'uk-ifa', 'uk-trustmark', 'de-doctors', 'de-wpk', 'de-lawyers', 'de-tax', 'ch-medreg', 'ch-sav', 'at-orak', 'fr-rge', 'fr-oec', 'es-insurance', 'it-oam', 'nl-nova', 'ca-lso', 'au-tpb'. Call free GET /v1/b2b/registries for full list.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country filter (e.g. 'US', 'GB', 'DE', 'CH', 'FR', 'CA').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter across company name, tier, specialty, state or city (e.g. 'security', 'Bedrock', 'AI', 'NY').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Leads per batch ('1' to '50', default '25').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requireEmail",
+            "in": "query",
+            "required": false,
+            "description": "Prioritize/filter leads with verified corporate or executive email addresses (default 'true').",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "'fast' (<1s instant warmed dataset batch, default) or 'live' (on-demand Apify crawl).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fast",
+                "live"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.45 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/verify": {
+      "get": {
+        "summary": "/v1/kyb/verify ($0.08 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous compliance, RWA onboarding, treasury, or vendor-procurement agent needs instant single-registry government KYB entity verification with SHA-256 provenance across EU 27-country VIES VAT, French INSEE/INPI (SIREN/SIRET & directors), Global 20-character GLEIF LEI, or US SEC EDGAR.",
+        "tags": [
+          "kyb",
+          "compliance",
+          "eu-vat",
+          "vies",
+          "siret",
+          "lei",
+          "gleif",
+          "sec-edgar",
+          "entity-verification"
+        ],
+        "parameters": [
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "EU VAT number with 2-letter country prefix (e.g. 'FR40303265045', 'DE123456789', 'ATU18522105').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "French 9-digit SIREN or 14-digit SIRET number (e.g. '552032534').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "20-character ISO 17442 Legal Entity Identifier (e.g. 'HWUPKR0MPOU8FGXBT394').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Company legal name to verify across official registers (e.g. 'Stripe', 'Airbus').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country hint (e.g. 'FR', 'US', 'DE', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/verify ($0.08 — accepts JSON body or query params)",
+        "description": "Use when an autonomous compliance, RWA onboarding, treasury, or vendor-procurement agent needs instant single-registry government KYB entity verification with SHA-256 provenance across EU 27-country VIES VAT, French INSEE/INPI (SIREN/SIRET & directors), Global 20-character GLEIF LEI, or US SEC EDGAR.",
+        "tags": [
+          "kyb",
+          "compliance",
+          "eu-vat",
+          "vies",
+          "siret",
+          "lei",
+          "gleif",
+          "sec-edgar",
+          "entity-verification"
+        ],
+        "parameters": [
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "EU VAT number with 2-letter country prefix (e.g. 'FR40303265045', 'DE123456789', 'ATU18522105').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "French 9-digit SIREN or 14-digit SIRET number (e.g. '552032534').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "20-character ISO 17442 Legal Entity Identifier (e.g. 'HWUPKR0MPOU8FGXBT394').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Company legal name to verify across official registers (e.g. 'Stripe', 'Airbus').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country hint (e.g. 'FR', 'US', 'DE', 'GB').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/kyb/full-report": {
+      "get": {
+        "summary": "/v1/kyb/full-report ($0.20 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous institutional risk, DeFi RWA underwriting, legal, or counterparty due-diligence agent needs a parallel 4-registry KYB dossier combining GLEIF Global LEI (2.7M entities), EU 27-country VIES VAT, French INSEE/INPI (15M firms w/ directors & financials), and US SEC EDGAR filings into one JSON report with a 0-100 KYB Trust Score and SHA-256 provenance.",
+        "tags": [
+          "kyb",
+          "due-diligence",
+          "compliance",
+          "rwa",
+          "b2b-risk",
+          "gleif",
+          "sec-edgar",
+          "europe"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Target company legal name (e.g. 'Danone', 'Siemens', 'Cloudflare').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU VAT number with country prefix.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-char GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code ('FR', 'US', 'DE', 'GB', 'CH').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/kyb/full-report ($0.20 — accepts JSON body or query params)",
+        "description": "Use when an autonomous institutional risk, DeFi RWA underwriting, legal, or counterparty due-diligence agent needs a parallel 4-registry KYB dossier combining GLEIF Global LEI (2.7M entities), EU 27-country VIES VAT, French INSEE/INPI (15M firms w/ directors & financials), and US SEC EDGAR filings into one JSON report with a 0-100 KYB Trust Score and SHA-256 provenance.",
+        "tags": [
+          "kyb",
+          "due-diligence",
+          "compliance",
+          "rwa",
+          "b2b-risk",
+          "gleif",
+          "sec-edgar",
+          "europe"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Target company legal name (e.g. 'Danone', 'Siemens', 'Cloudflare').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "description": "Optional EU VAT number with country prefix.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siret",
+            "in": "query",
+            "required": false,
+            "description": "Optional French SIREN/SIRET number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "description": "Optional 20-char GLEIF LEI.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter ISO country code ('FR', 'US', 'DE', 'GB', 'CH').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/v1/b2b/partners": {
+      "get": {
+        "summary": "/v1/b2b/partners ($0.12 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Use when an autonomous BD or market-mapping agent needs a live 20-company partner query directly from Microsoft Partner Directory (374,780+ Cloud/AI/Cybersecurity partners) or the French Official Enterprise Register (15M+ firms with SIREN, NAF codes & directors) with SHA-256 provenance.",
+        "tags": [
+          "b2b-leads",
+          "lead-generation",
+          "cybersecurity",
+          "msp",
+          "microsoft-partners",
+          "france",
+          "outbound"
+        ],
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "description": "Registry source: 'microsoft' (374k+ IT/Cloud/Cyber/MSP partners) or 'france' (15M+ official firms).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "microsoft",
+                "france"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "2-letter ISO country code for Microsoft partners (e.g. 'US', 'GB', 'DE', 'CH', 'CA'). Default 'US'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter (e.g. 'cybersecurity', 'ai', 'fintech', 'software').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Companies to return (1-20, default '15').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.12 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /v1/b2b/partners ($0.12 — accepts JSON body or query params)",
+        "description": "Use when an autonomous BD or market-mapping agent needs a live 20-company partner query directly from Microsoft Partner Directory (374,780+ Cloud/AI/Cybersecurity partners) or the French Official Enterprise Register (15M+ firms with SIREN, NAF codes & directors) with SHA-256 provenance.",
+        "tags": [
+          "b2b-leads",
+          "lead-generation",
+          "cybersecurity",
+          "msp",
+          "microsoft-partners",
+          "france",
+          "outbound"
+        ],
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "description": "Registry source: 'microsoft' (374k+ IT/Cloud/Cyber/MSP partners) or 'france' (15M+ official firms).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "microsoft",
+                "france"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "2-letter ISO country code for Microsoft partners (e.g. 'US', 'GB', 'DE', 'CH', 'CA'). Default 'US'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter (e.g. 'cybersecurity', 'ai', 'fintech', 'software').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Companies to return (1-20, default '15').",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation"
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)"
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.12 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)"
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP Remote MCP Server (35 KYB, TRON/EVM Wire-Preflight, Treasury & B2B Tools)",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC 2.0 response"
+          },
+          "202": {
+            "description": "MCP notification accepted"
+          }
+        }
+      }
+    },
+    "/docs": {
+      "get": {
+        "summary": "Human & Autonomous Agent Quickstart Documentation",
+        "responses": {
+          "200": {
+            "description": "HTML / JSON quickstart"
+          }
+        }
+      }
+    },
+    "/.well-known/x402.json": {
+      "get": {
+        "summary": "x402 v2 Multi-Chain Service, Pricing, Agent Decision Matrix & Bazaar Schema Manifest",
+        "responses": {
+          "200": {
+            "description": "x402 v2 manifest"
+          }
+        }
+      }
+    },
+    "/v1/agent/proof": {
+      "get": {
+        "summary": "ERC-8004 Identity (#1234430), BaseScan Settlement Proofs & SHA-256 Provenance Spec",
+        "responses": {
+          "200": {
+            "description": "Attestation payload"
+          }
+        }
+      }
+    },
+    "/v1/b2b/registries": {
+      "get": {
+        "summary": "Free JSON Catalog of All 44 Official B2B Registries",
+        "responses": {
+          "200": {
+            "description": "Registries list"
+          }
+        }
+      }
+    },
+    "/v1/billing/checkout-info": {
+      "get": {
+        "summary": "100% Non-Custodial Web3 API Key Plans ($29/$99/$299) & Treasury Wallets (TRON, Ethereum L1, BNB, Base) + Lava.top Card",
+        "responses": {
+          "200": {
+            "description": "Checkout wallets and token contracts"
+          }
+        }
+      }
+    },
+    "/v1/billing/verify-tx": {
+      "post": {
+        "summary": "Verify On-Chain Stablecoin/ETH Transaction Hash (TRON, ETH L1, BNB, Base) & Instantly Issue skv_live_... API Key",
+        "responses": {
+          "200": {
+            "description": "Verified receipt and live API key"
+          },
+          "402": {
+            "description": "Amount below plan threshold or unconfirmed"
+          },
+          "409": {
+            "description": "Transaction hash already redeemed"
+          }
+        }
+      }
+    }
+  }
+}
