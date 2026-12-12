@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SKVerity \u2014 Multi-Chain Wire-Preflight, Global KYB & B2B Intelligence (by SK Data Labs)",
-    "version": "3.5.0",
+    "version": "3.5.1",
     "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 46-registry verified B2B lead intelligence ($0.01\u2013$0.45 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430.",
     "termsOfService": "https://api.skdatalabs.com/terms",
     "contact": {
@@ -3290,7 +3290,7 @@
             "required": false,
             "description": "Max healthcare providers to return (1-30, default 15).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "10"
               ]
@@ -3492,7 +3492,7 @@
             "required": false,
             "description": "Max healthcare providers to return (1-30, default 15). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -3538,7 +3538,7 @@
                     ]
                   },
                   "limit": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Max healthcare providers to return (1-30, default 15).",
                     "examples": [
                       "10"
@@ -3772,7 +3772,7 @@
             "required": false,
             "description": "Optional invoice USD value for audit metadata.",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -3962,7 +3962,7 @@
             "required": false,
             "description": "Optional invoice USD value for audit metadata. (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -4012,7 +4012,7 @@
                     ]
                   },
                   "invoiceAmountUsd": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Optional invoice USD value for audit metadata."
                   }
                 },
@@ -4586,7 +4586,7 @@
             "required": false,
             "description": "Lookback window in days for newly formed US businesses (default 14).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "14"
               ]
@@ -4599,7 +4599,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -4608,7 +4608,7 @@
             "required": false,
             "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound).",
             "schema": {
-              "type": "boolean",
+              "type": "string",
               "examples": [
                 "true"
               ]
@@ -4621,7 +4621,7 @@
             "required": false,
             "description": "Max entities to return (1-30, default 15).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "10"
               ]
@@ -4791,7 +4791,7 @@
             "required": false,
             "description": "Lookback window in days for newly formed US businesses (default 14). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -4800,7 +4800,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -4809,7 +4809,7 @@
             "required": false,
             "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "boolean"
+              "type": "string"
             }
           },
           {
@@ -4818,7 +4818,7 @@
             "required": false,
             "description": "Max entities to return (1-30, default 15). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -4842,25 +4842,25 @@
                     ]
                   },
                   "daysBack": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Lookback window in days for newly formed US businesses (default 14).",
                     "examples": [
                       "14"
                     ]
                   },
                   "since_hours": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
                   },
                   "requireEmail": {
-                    "type": "boolean",
+                    "type": "string",
                     "description": "Only return entities with a state-filed business email (default false for KYB, true for outbound).",
                     "examples": [
                       "true"
                     ]
                   },
                   "limit": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Max entities to return (1-30, default 15).",
                     "examples": [
                       "10"
@@ -5045,7 +5045,7 @@
             "required": false,
             "description": "Minimum contract award USD (default 100000).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "100000"
               ]
@@ -5058,7 +5058,7 @@
             "required": false,
             "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "25000000"
               ]
@@ -5071,7 +5071,7 @@
             "required": false,
             "description": "Lookback window in days (default 90).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "60"
               ]
@@ -5084,7 +5084,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168).",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5093,7 +5093,7 @@
             "required": false,
             "description": "Max deduplicated winning contractors (1-25, default 15).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "10"
               ]
@@ -5263,7 +5263,7 @@
             "required": false,
             "description": "Minimum contract award USD (default 100000). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5272,7 +5272,7 @@
             "required": false,
             "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5281,7 +5281,7 @@
             "required": false,
             "description": "Lookback window in days (default 90). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5290,7 +5290,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5299,7 +5299,7 @@
             "required": false,
             "description": "Max deduplicated winning contractors (1-25, default 15). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -5323,32 +5323,32 @@
                     ]
                   },
                   "minAmountUsd": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Minimum contract award USD (default 100000).",
                     "examples": [
                       "100000"
                     ]
                   },
                   "maxAmountUsd": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Maximum contract award USD (default 25000000 for SMB/mid-market winners, 0 for unlimited).",
                     "examples": [
                       "25000000"
                     ]
                   },
                   "daysBack": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Lookback window in days (default 90).",
                     "examples": [
                       "60"
                     ]
                   },
                   "since_hours": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 72, 168)."
                   },
                   "limit": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Max deduplicated winning contractors (1-25, default 15).",
                     "examples": [
                       "10"
@@ -5552,7 +5552,7 @@
             "required": false,
             "description": "Minimum power units / trucks (default 1).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "2"
               ]
@@ -5565,7 +5565,7 @@
             "required": false,
             "description": "Lookback days for new_authorities mode (default 30).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "14"
               ]
@@ -5578,7 +5578,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168).",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5587,7 +5587,7 @@
             "required": false,
             "description": "Only return carriers with direct MCS-150 filed email (default true).",
             "schema": {
-              "type": "boolean",
+              "type": "string",
               "examples": [
                 "true"
               ]
@@ -5600,7 +5600,7 @@
             "required": false,
             "description": "Max carriers to return (1-30, default 15).",
             "schema": {
-              "type": "number",
+              "type": "string",
               "examples": [
                 "15"
               ]
@@ -5788,7 +5788,7 @@
             "required": false,
             "description": "Minimum power units / trucks (default 1). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5797,7 +5797,7 @@
             "required": false,
             "description": "Lookback days for new_authorities mode (default 30). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5806,7 +5806,7 @@
             "required": false,
             "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           },
           {
@@ -5815,7 +5815,7 @@
             "required": false,
             "description": "Only return carriers with direct MCS-150 filed email (default true). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "boolean"
+              "type": "string"
             }
           },
           {
@@ -5824,7 +5824,7 @@
             "required": false,
             "description": "Max carriers to return (1-30, default 15). (Optional URL override when sending JSON requestBody)",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -5856,32 +5856,32 @@
                     ]
                   },
                   "minTrucks": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Minimum power units / trucks (default 1).",
                     "examples": [
                       "2"
                     ]
                   },
                   "daysBack": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Lookback days for new_authorities mode (default 30).",
                     "examples": [
                       "14"
                     ]
                   },
                   "since_hours": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Optional delta monitor window in hours for scheduled cron agents (e.g. 24, 48, 168)."
                   },
                   "requireEmail": {
-                    "type": "boolean",
+                    "type": "string",
                     "description": "Only return carriers with direct MCS-150 filed email (default true).",
                     "examples": [
                       "true"
                     ]
                   },
                   "limit": {
-                    "type": "number",
+                    "type": "string",
                     "description": "Max carriers to return (1-30, default 15).",
                     "examples": [
                       "15"
