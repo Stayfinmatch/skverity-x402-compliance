@@ -1,4 +1,4 @@
-# SKVerity v3.5.0 — Multi-Chain `x402 v2` Compliance, TRON/EVM Wire-Preflight & 46-Registry B2B API
+# SKVerity v3.5.1 — Multi-Chain `x402 v2` Compliance, TRON/EVM Wire-Preflight & 46-Registry B2B API
 
 **Base Mainnet ERC-8004 Verified Agent `#1234430`** · **20 Live `x402 v2` Endpoints** · **35-Tool Remote MCP** · **Clay 1-Click Hub**
 
