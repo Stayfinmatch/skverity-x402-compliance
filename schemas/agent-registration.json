@@ -1,0 +1,101 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "SKVerity — Global KYB, TRON/EVM Wire-Preflight & B2B",
+  "description": "Institutional TRON First-Class TRC-20 USDT & Ethereum/BNB/Base Stablecoin Wire-Preflight Gatekeeper (live contract freeze bypassing java-tron #6523, post-freeze trap, cross-chain BSC-USD/CAS20 blacklists, 26,340+ OFAC SDN & Cloudflare D1 supplier continuity), Treasury Defense (address-poisoning dust guard, Permit2/EIP-7702 drain audit, multi-chain CSV accounting reconciliation, ERC-8004 agent scanner), 4-Registry Corporate KYB (EU VIES, INSEE, GLEIF, SEC EDGAR) + 44-Registry Verified B2B Lead Intelligence by SK Data Labs. Multi-chain x402 v2 (Base, BNB Chain, Solana, Stellar; $0.01–$0.45, ?sample=1 free) + non-custodial Web3/Card API keys & 35-tool Remote MCP (/mcp).",
+  "image": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+  "active": true,
+  "x402Support": true,
+  "x402support": true,
+  "updatedAt": 1797073200,
+  "supportedTrust": [
+    "reputation"
+  ],
+  "supportedTrusts": [
+    "reputation"
+  ],
+  "services": [
+    {
+      "name": "MCP",
+      "endpoint": "https://api.skdatalabs.com/mcp",
+      "version": "2025-11-25",
+      "mcpTools": [
+        "redeem_web3_tx_for_api_key",
+        "preflight_tron_evm_stablecoin_wire",
+        "detect_address_poisoning_dust",
+        "audit_wallet_approvals_and_eip7702",
+        "scan_erc8004_x402_agent_trust",
+        "reconcile_stablecoin_accounting_csv",
+        "verify_hyperliquid_hip3_compliance",
+        "verify_or_search_us_healthcare_npi",
+        "check_supplier_invoice_risk",
+        "get_company_research_pack",
+        "verify_or_discover_us_state_businesses",
+        "search_us_federal_contract_winners",
+        "verify_or_search_usdot_trucking_carriers",
+        "screen_counterparty_sanctions_gatekeeper",
+        "verify_company_kyb",
+        "full_kyb_due_diligence_report",
+        "list_b2b_registries",
+        "preview_b2b_leads_instant",
+        "search_aws_partners",
+        "search_ibm_partners",
+        "search_redhat_openshift_partners",
+        "search_us_fedramp_vendors",
+        "search_enterprise_ai_finops_vendors",
+        "search_microsoft_partners",
+        "search_cisco_partners",
+        "search_sap_partners",
+        "search_fortinet_partners",
+        "search_checkpoint_partners",
+        "search_us_newly_funded_startups_form_d",
+        "search_us_sec_rias",
+        "watch_counterparty_continuous",
+        "list_counterparty_risk_events",
+        "screen_sanctions_fast",
+        "get_web3_billing_checkout_info",
+        "run_b2b_registry_scraper"
+      ]
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://api.skdatalabs.com/.well-known/agent-card.json",
+      "version": "0.3.0",
+      "a2aSkills": [
+        "tron-evm-stablecoin-wire-preflight",
+        "treasury-poisoning-approval-security",
+        "stablecoin-accounting-reconciliation-csv",
+        "erc8004-x402-agent-trust-scanner",
+        "supplier-invoice-iban-risk",
+        "counterparty-ofac-gleif-gatekeeper",
+        "one-shot-company-research-and-44-b2b-registries"
+      ]
+    },
+    {
+      "name": "x402",
+      "endpoint": "https://api.skdatalabs.com/.well-known/x402.json",
+      "version": "2.0"
+    },
+    {
+      "name": "web",
+      "endpoint": "https://api.skdatalabs.com"
+    },
+    {
+      "name": "docs",
+      "endpoint": "https://api.skdatalabs.com/docs"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:8453:0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A"
+    },
+    {
+      "name": "tronTreasuryWallet",
+      "endpoint": "tron:mainnet:TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
+    }
+  ],
+  "registrations": [
+    {
+      "agentId": 1234430,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ]
+}
