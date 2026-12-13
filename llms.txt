@@ -1,4 +1,4 @@
-# SKVerity v3.7.2 — TRON/EVM Wire-Preflight, Global KYB & 46-Registry B2B Intelligence (by SK Data Labs · ERC-8004 Agent #1234430)
+# SKVerity v3.8.0 — TRON/EVM Wire-Preflight, Global KYB & 46-Registry B2B Intelligence (by SK Data Labs · ERC-8004 Agent #1234430)
 > Institutional multi-chain compliance gatekeeper, TRON First-Class TRC-20 USDT & EVM stablecoin wire-preflight engine, treasury security auditor, and 46-registry verified B2B lead intelligence API + Streamable HTTP Remote MCP Server (36 tools).
 > Every response carries WebCrypto SHA-256 _provenance, deterministic verdict, and ERC-8004 #1234430 attestation. Zero funds charged on HTTP 4xx/5xx (Verify-Then-Fetch-Then-Settle). Append `?sample=1` to ANY paid endpoint for an instant $0.00 deterministic schema sample.
 
