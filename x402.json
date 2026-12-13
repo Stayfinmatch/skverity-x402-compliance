@@ -2,7 +2,7 @@
   "x402Version": 2,
   "service": "SKVerity \u2014 Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.8.0",
+  "version": "3.8.1",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
@@ -36,7 +36,7 @@
         ]
       }
     },
-    "version": "3.8.0",
+    "version": "3.8.1",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
