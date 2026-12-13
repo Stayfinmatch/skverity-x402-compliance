@@ -201,7 +201,7 @@
       "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "decimals": 6,
       "facilitator": "PayAI + Coinbase CDP",
-      "active": false
+      "active": true
     },
     {
       "network": "stellar:pubnet",
@@ -359,6 +359,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "140000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -651,6 +663,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "160000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -947,6 +971,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Scans recent TRC-20 (TRON), SPL/Token-2022 (Solana), and ERC-20/BEP-20 (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) transfer history for zero-value transfer spoofs, micro-dust probes (<= $0.05), and case-accurate vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
@@ -1207,6 +1243,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD\u20ae0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
@@ -1463,6 +1511,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "30000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Verifies live on-chain ERC-8004 agent NFT ownership and tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proofs, checks /.well-known/x402.json liveness, and screens the counterparty payTo/owner wallet against US Treasury OFAC SDN. Returns TRUSTED/UNVERIFIED/BLOCK and 0-100 trustScore.",
@@ -1708,6 +1768,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "220000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -1982,6 +2054,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "10000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Ultra-fast ($0.01 USDC) pre-payment sanctions screen across 26,340+ US Treasury OFAC SDN, OFAC Consolidated & US Trade CSL records and designated crypto wallets (EVM 0x, TRON T..., Solana, BTC). Returns CLEAR | REVIEW | BLOCK + riskScore + SHA-256 provenance (<50ms). Add ?sample=1 for free schema preview.",
@@ -2220,6 +2304,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON.",
@@ -2453,6 +2549,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "50000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -2709,6 +2817,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON.",
@@ -2961,6 +3081,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "160000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance.",
@@ -3203,6 +3335,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "50000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -3455,6 +3599,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "80000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -3712,6 +3868,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "50000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -3977,6 +4145,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -4244,6 +4424,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "20000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -4543,6 +4735,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "100000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Retrieves newly funded US startups, AI/SaaS companies, and private investment funds from official SEC EDGAR Form D filings enriched with USD capital raised, executive/founder names, corporate domains, verified decision-maker emails, state jurisdiction, and WebCrypto SHA-256 provenance.",
@@ -4799,6 +5003,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "180000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -5124,6 +5340,18 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "40000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
         }
       ],
       "description": "Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance.",
@@ -5371,6 +5599,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "200000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
@@ -5620,6 +5860,18 @@
             "name": "USD Coin",
             "version": "2",
             "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "120000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
           }
         }
       ],
