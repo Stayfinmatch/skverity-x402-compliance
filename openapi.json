@@ -2,15 +2,15 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SKVerity \u2014 Multi-Chain Wire-Preflight, Global KYB & B2B Intelligence (by SK Data Labs)",
-    "version": "3.5.1",
-    "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 46-registry verified B2B lead intelligence ($0.01\u2013$0.45 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430.",
+    "version": "3.7.2",
+    "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 46-registry verified B2B lead intelligence ($0.01\u2013$0.22 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430.",
     "termsOfService": "https://api.skdatalabs.com/terms",
     "contact": {
       "name": "SK Data Labs \u2014 SKVerity Compliance & API Support",
       "email": "stefan@skdatalabs.com",
       "url": "https://skdatalabs.com"
     },
-    "x-guidance": "SKVerity (ERC-8004 Verified Agent #1234430) \u2014 20 pay-per-call x402 v2 compliance, TRON/EVM stablecoin wire-preflight, treasury defense & B2B intelligence endpoints ($0.01\u2013$0.45 USD on Base eip155:8453 & BNB Chain eip155:56; $0 charged on HTTP 4xx/5xx). Append ?sample=1 to any paid route for a $0.00 deterministic schema sample, pay per request via x402 v2 PAYMENT-SIGNATURE, or redeem a TRON/ETH/BNB/Base transfer txHash ($5/$29/$99/$299) at POST /v1/billing/verify-tx for a prepaid skv_live_... Bearer key. Full 35-tool Remote MCP server available at POST /mcp."
+    "x-guidance": "SKVerity (ERC-8004 Verified Agent #1234430) \u2014 20 pay-per-call x402 v2 compliance, TRON/EVM stablecoin wire-preflight, treasury defense & B2B intelligence endpoints ($0.01\u2013$0.22 USD on Base eip155:8453 & BNB Chain eip155:56; $0 charged on HTTP 4xx/5xx). Append ?sample=1 to any paid route for a $0.00 deterministic schema sample, pay per request via x402 v2 PAYMENT-SIGNATURE, or redeem a TRON/ETH/BNB/Base transfer txHash ($5/$29/$99/$299) at POST /v1/billing/verify-tx for a prepaid skv_live_... Bearer key. Full 35-tool Remote MCP server available at POST /mcp."
   },
   "servers": [
     {
@@ -162,7 +162,7 @@
     "/v1/kyb/wire-preflight": {
       "get": {
         "operationId": "get_v1_kyb_wire_preflight",
-        "summary": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.08 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.14 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "tron",
@@ -193,7 +193,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.08"
+            "amount": "0.14"
           }
         },
         "parameters": [
@@ -409,7 +409,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.14 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -440,7 +440,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_wire_preflight",
-        "summary": "POST /v1/kyb/wire-preflight \u2014 TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.08 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/wire-preflight \u2014 TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.14 via x402 v2 or skv_live_...)",
         "description": "Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "tron",
@@ -471,7 +471,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.08"
+            "amount": "0.14"
           }
         },
         "parameters": [
@@ -746,7 +746,645 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.14 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kyb/payment-firewall": {
+      "get": {
+        "operationId": "get_v1_kyb_payment_firewall",
+        "summary": "1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning) ($0.16 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+        "tags": [
+          "payment-firewall",
+          "agent-firewall",
+          "wire-preflight",
+          "tron",
+          "usdt-freeze",
+          "erc-8004",
+          "supplier-continuity",
+          "treasury"
+        ],
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "BearerApiKey": []
+          }
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.16"
+          }
+        },
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
+              ]
+            },
+            "example": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "description": "Optional supplier/counterparty name for D1 wallet-continuity lock & OFAC screening.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Apex Shenzhen Components Ltd"
+              ]
+            },
+            "example": "Apex Shenzhen Components Ltd"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target settlement chain (auto-detected if omitted).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base",
+                "stellar",
+                "xrpl",
+                "solana"
+              ],
+              "examples": [
+                "tron"
+              ]
+            },
+            "example": "tron"
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "USDT"
+              ]
+            },
+            "example": "USDT"
+          },
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional USD payout amount for audit journal & safeTransferPayload.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "5000"
+              ]
+            },
+            "example": "5000"
+          },
+          {
+            "name": "senderWallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional sending treasury wallet to simultaneously check for vanity dust address-poisoning clones.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "in": "query",
+            "required": false,
+            "description": "Optional counterparty ERC-8004 Agent ID on Base if paying an autonomous AI agent.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional counterparty agent/vendor domain for bidirectional /.well-known proof.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strictContinuity",
+            "in": "query",
+            "required": false,
+            "description": "Pass 'true' to block unapproved supplier wallet changes or cross-chain blacklist contagion.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "firewallDecision": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "recommendedAction": {
+                      "type": "string"
+                    },
+                    "riskScore": {
+                      "type": "integer"
+                    },
+                    "evidenceReceiptId": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "transferCapabilities": {
+                      "type": "object",
+                      "properties": {
+                        "contractVerificationStatus": {
+                          "type": "string"
+                        },
+                        "canReceiveTokens": {
+                          "type": "boolean"
+                        },
+                        "canSendTokens": {
+                          "type": "boolean"
+                        },
+                        "balanceDestroyableByIssuer": {
+                          "type": "boolean"
+                        },
+                        "incomingTransferRisk": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "checksCoverage": {
+                      "type": "object",
+                      "properties": {
+                        "allRequiredChecksCompleted": {
+                          "type": "boolean"
+                        },
+                        "unverifiedChecks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "_provenance": {
+                      "$ref": "#/components/schemas/ProvenanceAttestation"
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "firewallDecision": "ALLOW_PAYMENT",
+                  "verdict": "PASS",
+                  "recommendedAction": "EXECUTE_WIRE",
+                  "riskScore": 0,
+                  "evidenceReceiptId": "evd_1765600000_a1b2c3d4",
+                  "reason": "All required pre-payment checks completed with 0 risk signals; D1 supplier baseline matched.",
+                  "transferCapabilities": {
+                    "contractVerificationStatus": "VERIFIED_LIVE_RPC",
+                    "canReceiveTokens": true,
+                    "canSendTokens": true,
+                    "balanceDestroyableByIssuer": false,
+                    "incomingTransferRisk": "NONE"
+                  },
+                  "checksCoverage": {
+                    "allRequiredChecksCompleted": true,
+                    "unverifiedChecks": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.16 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream official registry or blockchain RPC temporarily unavailable ($0 settled)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_v1_kyb_payment_firewall",
+        "summary": "POST /v1/kyb/payment-firewall \u2014 1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning) ($0.16 via x402 v2 or skv_live_...)",
+        "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+        "tags": [
+          "payment-firewall",
+          "agent-firewall",
+          "wire-preflight",
+          "tron",
+          "usdt-freeze",
+          "erc-8004",
+          "supplier-continuity",
+          "treasury"
+        ],
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "BearerApiKey": []
+          }
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.16"
+          }
+        },
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": false,
+            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana). (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "description": "Optional supplier/counterparty name for D1 wallet-continuity lock & OFAC screening. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Target settlement chain (auto-detected if omitted). (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tron",
+                "ethereum",
+                "bsc",
+                "base",
+                "stellar",
+                "xrpl",
+                "solana"
+              ]
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional USD payout amount for audit journal & safeTransferPayload. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "senderWallet",
+            "in": "query",
+            "required": false,
+            "description": "Optional sending treasury wallet to simultaneously check for vanity dust address-poisoning clones. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "in": "query",
+            "required": false,
+            "description": "Optional counterparty ERC-8004 Agent ID on Base if paying an autonomous AI agent. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional counterparty agent/vendor domain for bidirectional /.well-known proof. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strictContinuity",
+            "in": "query",
+            "required": false,
+            "description": "Pass 'true' to block unapproved supplier wallet changes or cross-chain blacklist contagion. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sample",
+            "in": "query",
+            "required": false,
+            "description": "Pass '1' for a free ($0.00) deterministic schema sample. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "JSON request payload for /v1/kyb/payment-firewall (all fields are also accepted as URL query parameters).",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "wallet": {
+                    "type": "string",
+                    "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+                    "examples": [
+                      "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
+                    ]
+                  },
+                  "supplier": {
+                    "type": "string",
+                    "description": "Optional supplier/counterparty name for D1 wallet-continuity lock & OFAC screening.",
+                    "examples": [
+                      "Apex Shenzhen Components Ltd"
+                    ]
+                  },
+                  "chain": {
+                    "type": "string",
+                    "description": "Target settlement chain (auto-detected if omitted).",
+                    "enum": [
+                      "tron",
+                      "ethereum",
+                      "bsc",
+                      "base",
+                      "stellar",
+                      "xrpl",
+                      "solana"
+                    ],
+                    "examples": [
+                      "tron"
+                    ]
+                  },
+                  "token": {
+                    "type": "string",
+                    "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract.",
+                    "examples": [
+                      "USDT"
+                    ]
+                  },
+                  "amountUsd": {
+                    "type": "string",
+                    "description": "Optional USD payout amount for audit journal & safeTransferPayload.",
+                    "examples": [
+                      "5000"
+                    ]
+                  },
+                  "senderWallet": {
+                    "type": "string",
+                    "description": "Optional sending treasury wallet to simultaneously check for vanity dust address-poisoning clones."
+                  },
+                  "agentId": {
+                    "type": "string",
+                    "description": "Optional counterparty ERC-8004 Agent ID on Base if paying an autonomous AI agent."
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Optional counterparty agent/vendor domain for bidirectional /.well-known proof."
+                  },
+                  "strictContinuity": {
+                    "type": "string",
+                    "description": "Pass 'true' to block unapproved supplier wallet changes or cross-chain blacklist contagion."
+                  },
+                  "sample": {
+                    "type": "string",
+                    "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                  }
+                }
+              },
+              "example": {
+                "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+                "supplier": "Apex Shenzhen Components Ltd",
+                "chain": "tron",
+                "token": "USDT",
+                "amountUsd": "5000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified payload with WebCrypto SHA-256 _provenance & ERC-8004 #1234430 attestation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "firewallDecision": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "recommendedAction": {
+                      "type": "string"
+                    },
+                    "riskScore": {
+                      "type": "integer"
+                    },
+                    "evidenceReceiptId": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "transferCapabilities": {
+                      "type": "object",
+                      "properties": {
+                        "contractVerificationStatus": {
+                          "type": "string"
+                        },
+                        "canReceiveTokens": {
+                          "type": "boolean"
+                        },
+                        "canSendTokens": {
+                          "type": "boolean"
+                        },
+                        "balanceDestroyableByIssuer": {
+                          "type": "boolean"
+                        },
+                        "incomingTransferRisk": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "checksCoverage": {
+                      "type": "object",
+                      "properties": {
+                        "allRequiredChecksCompleted": {
+                          "type": "boolean"
+                        },
+                        "unverifiedChecks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "_provenance": {
+                      "$ref": "#/components/schemas/ProvenanceAttestation"
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "firewallDecision": "ALLOW_PAYMENT",
+                  "verdict": "PASS",
+                  "recommendedAction": "EXECUTE_WIRE",
+                  "riskScore": 0,
+                  "evidenceReceiptId": "evd_1765600000_a1b2c3d4",
+                  "reason": "All required pre-payment checks completed with 0 risk signals; D1 supplier baseline matched.",
+                  "transferCapabilities": {
+                    "contractVerificationStatus": "VERIFIED_LIVE_RPC",
+                    "canReceiveTokens": true,
+                    "canSendTokens": true,
+                    "balanceDestroyableByIssuer": false,
+                    "incomingTransferRisk": "NONE"
+                  },
+                  "checksCoverage": {
+                    "allRequiredChecksCompleted": true,
+                    "unverifiedChecks": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing parameter (validated before settlement; $0 charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "x402 v2 Multi-Chain Payment Required ($0.16 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -779,7 +1417,7 @@
     "/v1/kyb/address-poisoning-guard": {
       "get": {
         "operationId": "get_v1_kyb_address_poisoning_guard",
-        "summary": "TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "address-poisoning",
@@ -807,7 +1445,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -941,7 +1579,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -972,7 +1610,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_address_poisoning_guard",
-        "summary": "POST /v1/kyb/address-poisoning-guard \u2014 TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.05 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/address-poisoning-guard \u2014 TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...)",
         "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "address-poisoning",
@@ -1000,7 +1638,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -1178,7 +1816,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -1211,7 +1849,7 @@
     "/v1/kyb/approval-drain-audit": {
       "get": {
         "operationId": "get_v1_kyb_approval_drain_audit",
-        "summary": "Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
         "tags": [
           "approval-audit",
@@ -1240,7 +1878,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -1361,7 +1999,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -1392,7 +2030,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_approval_drain_audit",
-        "summary": "POST /v1/kyb/approval-drain-audit \u2014 Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.05 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/approval-drain-audit \u2014 Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...)",
         "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
         "tags": [
           "approval-audit",
@@ -1421,7 +2059,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -1582,7 +2220,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -1973,7 +2611,7 @@
     "/v1/accounting/stablecoin-reconcile": {
       "get": {
         "operationId": "get_v1_accounting_stablecoin_reconcile",
-        "summary": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.20 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
         "tags": [
           "accounting",
@@ -2002,7 +2640,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.20"
+            "amount": "0.22"
           }
         },
         "parameters": [
@@ -2162,7 +2800,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.22 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -2193,7 +2831,7 @@
       },
       "post": {
         "operationId": "post_v1_accounting_stablecoin_reconcile",
-        "summary": "POST /v1/accounting/stablecoin-reconcile \u2014 Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.20 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/accounting/stablecoin-reconcile \u2014 Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...)",
         "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
         "tags": [
           "accounting",
@@ -2222,7 +2860,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.20"
+            "amount": "0.22"
           }
         },
         "parameters": [
@@ -2435,7 +3073,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.20 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.22 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -2841,7 +3479,7 @@
     "/v1/kyb/hyperliquid-hip3": {
       "get": {
         "operationId": "get_v1_kyb_hyperliquid_hip3",
-        "summary": "Hyperliquid HIP-3 Perp, Builder & Wallet OFAC/SEC/GLEIF KYB Gate ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Hyperliquid HIP-3 Perp, Builder & Wallet OFAC/SEC/GLEIF KYB Gate ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON.",
         "tags": [
           "hyperliquid",
@@ -2870,7 +3508,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -2968,7 +3606,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -2999,7 +3637,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_hyperliquid_hip3",
-        "summary": "POST /v1/kyb/hyperliquid-hip3 \u2014 Hyperliquid HIP-3 Perp, Builder & Wallet OFAC/SEC/GLEIF KYB Gate ($0.05 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/hyperliquid-hip3 \u2014 Hyperliquid HIP-3 Perp, Builder & Wallet OFAC/SEC/GLEIF KYB Gate ($0.06 via x402 v2 or skv_live_...)",
         "description": "Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON.",
         "tags": [
           "hyperliquid",
@@ -3028,7 +3666,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -3153,7 +3791,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -3659,7 +4297,7 @@
     "/v1/kyb/invoice-risk": {
       "get": {
         "operationId": "get_v1_kyb_invoice_risk",
-        "summary": "Supplier Invoice ISO-13616 IBAN, EU VIES VAT, GLEIF & BEC Swap Gatekeeper ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Supplier Invoice ISO-13616 IBAN, EU VIES VAT, GLEIF & BEC Swap Gatekeeper ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON.",
         "tags": [
           "invoice-risk",
@@ -3687,7 +4325,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -3830,7 +4468,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -3861,7 +4499,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_invoice_risk",
-        "summary": "POST /v1/kyb/invoice-risk \u2014 Supplier Invoice ISO-13616 IBAN, EU VIES VAT, GLEIF & BEC Swap Gatekeeper ($0.05 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/invoice-risk \u2014 Supplier Invoice ISO-13616 IBAN, EU VIES VAT, GLEIF & BEC Swap Gatekeeper ($0.06 via x402 v2 or skv_live_...)",
         "description": "Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON.",
         "tags": [
           "invoice-risk",
@@ -3889,7 +4527,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -4111,7 +4749,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -4144,7 +4782,7 @@
     "/v1/research/company-pack": {
       "get": {
         "operationId": "get_v1_research_company_pack",
-        "summary": "One-Shot 6-Registry Company Intelligence, Ownership & Compliance Dossier ($0.15 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "One-Shot 6-Registry Company Intelligence, Ownership & Compliance Dossier ($0.16 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance.",
         "tags": [
           "company-research",
@@ -4172,7 +4810,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.15"
+            "amount": "0.16"
           }
         },
         "parameters": [
@@ -4284,7 +4922,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.15 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.16 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -4315,7 +4953,7 @@
       },
       "post": {
         "operationId": "post_v1_research_company_pack",
-        "summary": "POST /v1/research/company-pack \u2014 One-Shot 6-Registry Company Intelligence, Ownership & Compliance Dossier ($0.15 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/research/company-pack \u2014 One-Shot 6-Registry Company Intelligence, Ownership & Compliance Dossier ($0.16 via x402 v2 or skv_live_...)",
         "description": "Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance.",
         "tags": [
           "company-research",
@@ -4343,7 +4981,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.15"
+            "amount": "0.16"
           }
         },
         "parameters": [
@@ -4493,7 +5131,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.15 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.16 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -4985,7 +5623,7 @@
     "/v1/b2b/federal-award-winners": {
       "get": {
         "operationId": "get_v1_b2b_federal_award_winners",
-        "summary": "US Federal Prime Contract Award Winners (USAspending SAM UEI + KYB) ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "US Federal Prime Contract Award Winners (USAspending SAM UEI + KYB) ($0.08 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Queries official U.S. Treasury USAspending prime contract awards ($779B+/yr across DoD, HHS, DHS, VA, NASA, and civilian agencies) screened against US Treasury OFAC SDN. Returns recipient companyName, SAM UEI, awardAmountUsd, awardingAgency, NAICS code, corporate website, and kybVerdict with SHA-256 provenance.",
         "tags": [
           "govcon",
@@ -5013,7 +5651,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.06"
+            "amount": "0.08"
           }
         },
         "parameters": [
@@ -5176,7 +5814,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -5207,7 +5845,7 @@
       },
       "post": {
         "operationId": "post_v1_b2b_federal_award_winners",
-        "summary": "POST /v1/b2b/federal-award-winners \u2014 US Federal Prime Contract Award Winners (USAspending SAM UEI + KYB) ($0.06 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/b2b/federal-award-winners \u2014 US Federal Prime Contract Award Winners (USAspending SAM UEI + KYB) ($0.08 via x402 v2 or skv_live_...)",
         "description": "Queries official U.S. Treasury USAspending prime contract awards ($779B+/yr across DoD, HHS, DHS, VA, NASA, and civilian agencies) screened against US Treasury OFAC SDN. Returns recipient companyName, SAM UEI, awardAmountUsd, awardingAgency, NAICS code, corporate website, and kybVerdict with SHA-256 provenance.",
         "tags": [
           "govcon",
@@ -5235,7 +5873,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.06"
+            "amount": "0.08"
           }
         },
         "parameters": [
@@ -5441,7 +6079,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -6007,7 +6645,7 @@
     "/v1/kyb/gatekeeper": {
       "get": {
         "operationId": "get_v1_kyb_gatekeeper",
-        "summary": "Counterparty OFAC SDN Sanctions & GLEIF Level-2 Parent Ownership Gatekeeper ($0.05 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Counterparty OFAC SDN Sanctions & GLEIF Level-2 Parent Ownership Gatekeeper ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Screens any company name, 20-char GLEIF LEI, EU VAT ID, French SIRET, or crypto wallet against 26,340+ US Treasury OFAC SDN, Consolidated Non-SDN, and US Trade CSL records plus GLEIF Level-2 Direct and Ultimate Parent ownership trees (OFAC 50% Rule). Returns CLEAR/REVIEW/BLOCK verdict, riskScore, and SHA-256 provenance.",
         "tags": [
           "sanctions",
@@ -6036,7 +6674,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -6224,7 +6862,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -6255,7 +6893,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_gatekeeper",
-        "summary": "POST /v1/kyb/gatekeeper \u2014 Counterparty OFAC SDN Sanctions & GLEIF Level-2 Parent Ownership Gatekeeper ($0.05 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/gatekeeper \u2014 Counterparty OFAC SDN Sanctions & GLEIF Level-2 Parent Ownership Gatekeeper ($0.06 via x402 v2 or skv_live_...)",
         "description": "Screens any company name, 20-char GLEIF LEI, EU VAT ID, French SIRET, or crypto wallet against 26,340+ US Treasury OFAC SDN, Consolidated Non-SDN, and US Trade CSL records plus GLEIF Level-2 Direct and Ultimate Parent ownership trees (OFAC 50% Rule). Returns CLEAR/REVIEW/BLOCK verdict, riskScore, and SHA-256 provenance.",
         "tags": [
           "sanctions",
@@ -6284,7 +6922,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.06"
           }
         },
         "parameters": [
@@ -6538,7 +7176,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.05 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.06 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -6609,7 +7247,7 @@
             "name": "registry",
             "in": "query",
             "required": false,
-            "description": "Target B2B registry alias across all 44 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'.",
+            "description": "Target B2B registry alias across all 46 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'.",
             "schema": {
               "type": "string",
               "enum": [
@@ -6765,9 +7403,9 @@
                     }
                   ],
                   "_upsell": {
-                    "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=50",
-                    "fullBatchPriceUsd": "$0.45",
-                    "maxLeadsPerBatch": 50
+                    "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=20",
+                    "fullBatchPriceUsd": "$0.18",
+                    "maxLeadsPerBatch": 25
                   },
                   "_provenance": {
                     "standard": "skdatalabs-provenance-v1",
@@ -6858,7 +7496,7 @@
             "name": "registry",
             "in": "query",
             "required": false,
-            "description": "Target B2B registry alias across all 44 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'. (Optional URL override when sending JSON requestBody)",
+            "description": "Target B2B registry alias across all 46 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'. (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string",
               "enum": [
@@ -6940,7 +7578,7 @@
                 "properties": {
                   "registry": {
                     "type": "string",
-                    "description": "Target B2B registry alias across all 44 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'.",
+                    "description": "Target B2B registry alias across all 46 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'.",
                     "enum": [
                       "aws",
                       "ibm",
@@ -7089,9 +7727,9 @@
                     }
                   ],
                   "_upsell": {
-                    "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=50",
-                    "fullBatchPriceUsd": "$0.45",
-                    "maxLeadsPerBatch": 50
+                    "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=20",
+                    "fullBatchPriceUsd": "$0.18",
+                    "maxLeadsPerBatch": 25
                   },
                   "_provenance": {
                     "standard": "skdatalabs-provenance-v1",
@@ -7549,8 +8187,8 @@
     "/v1/b2b/leads": {
       "get": {
         "operationId": "get_v1_b2b_leads",
-        "summary": "50-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries ($0.45 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Delivers up to 50 enriched B2B companies per call with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
+        "summary": "25-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries ($0.18 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Delivers up to 25 enriched B2B companies per x402 call (up to 50 via skv_live_... API key) with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
         "tags": [
           "b2b-leads",
           "lead-generation",
@@ -7584,7 +8222,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.45"
+            "amount": "0.18"
           }
         },
         "parameters": [
@@ -7675,7 +8313,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Leads per batch ('1' to '50', default '25').",
+            "description": "Leads per batch ('1' to '25' via x402, up to '50' via skv_live_... API key; default '20').",
             "schema": {
               "type": "string",
               "examples": [
@@ -7811,7 +8449,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.45 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.18 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -7842,8 +8480,8 @@
       },
       "post": {
         "operationId": "post_v1_b2b_leads",
-        "summary": "POST /v1/b2b/leads \u2014 50-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries ($0.45 via x402 v2 or skv_live_...)",
-        "description": "Delivers up to 50 enriched B2B companies per call with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
+        "summary": "POST /v1/b2b/leads \u2014 25-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries ($0.18 via x402 v2 or skv_live_...)",
+        "description": "Delivers up to 25 enriched B2B companies per x402 call (up to 50 via skv_live_... API key) with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
         "tags": [
           "b2b-leads",
           "lead-generation",
@@ -7877,7 +8515,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.45"
+            "amount": "0.18"
           }
         },
         "parameters": [
@@ -7960,7 +8598,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Leads per batch ('1' to '50', default '25'). (Optional URL override when sending JSON requestBody)",
+            "description": "Leads per batch ('1' to '25' via x402, up to '50' via skv_live_... API key; default '20'). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -8068,7 +8706,7 @@
                   },
                   "limit": {
                     "type": "string",
-                    "description": "Leads per batch ('1' to '50', default '25').",
+                    "description": "Leads per batch ('1' to '25' via x402, up to '50' via skv_live_... API key; default '20').",
                     "examples": [
                       "25"
                     ]
@@ -8199,7 +8837,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.45 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.18 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -8232,7 +8870,7 @@
     "/v1/kyb/verify": {
       "get": {
         "operationId": "get_v1_kyb_verify",
-        "summary": "Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC) ($0.08 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "summary": "Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC) ($0.04 via x402 v2 or skv_live_...; ?sample=1 free)",
         "description": "Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance.",
         "tags": [
           "kyb",
@@ -8262,7 +8900,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.08"
+            "amount": "0.04"
           }
         },
         "parameters": [
@@ -8383,7 +9021,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.04 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -8414,7 +9052,7 @@
       },
       "post": {
         "operationId": "post_v1_kyb_verify",
-        "summary": "POST /v1/kyb/verify \u2014 Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC) ($0.08 via x402 v2 or skv_live_...)",
+        "summary": "POST /v1/kyb/verify \u2014 Single-Registry Official Government KYB Verification (VIES, GLEIF, INSEE, SEC) ($0.04 via x402 v2 or skv_live_...)",
         "description": "Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance.",
         "tags": [
           "kyb",
@@ -8444,7 +9082,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.08"
+            "amount": "0.04"
           }
         },
         "parameters": [
@@ -8622,7 +9260,7 @@
             }
           },
           "402": {
-            "description": "x402 v2 Multi-Chain Payment Required ($0.08 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
+            "description": "x402 v2 Multi-Chain Payment Required ($0.04 on Base eip155:8453, BNB Chain eip155:56, Solana, or Stellar)",
             "headers": {
               "PAYMENT-REQUIRED": {
                 "description": "Base64-encoded x402 v2 PaymentRequired JSON challenge containing multi-chain accepts[] and Bazaar input/output schema",
@@ -9537,7 +10175,7 @@
           "mcp-discovery"
         ],
         "security": [],
-        "summary": "Streamable HTTP Remote MCP Server (35 KYB, TRON/EVM Wire-Preflight, Treasury & B2B Tools)",
+        "summary": "Streamable HTTP Remote MCP Server (36 KYB, TRON/EVM Wire-Preflight, Treasury & B2B Tools)",
         "description": "Stateless Streamable HTTP MCP JSON-RPC 2.0 endpoint exposing 35 zero-install compliance, TRON/EVM wire-preflight, treasury defense, and B2B lead intelligence tools.",
         "requestBody": {
           "required": true,
