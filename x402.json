@@ -2,7 +2,7 @@
   "x402Version": 2,
   "service": "SKVerity \u2014 Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.5.1",
+  "version": "3.7.2",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
@@ -10,15 +10,39 @@
   "settlementPolicy": "verify-then-fetch-then-settle (zero USDC charged on HTTP 4xx/5xx)",
   "provenanceStandard": "skdatalabs-provenance-v1 (WebCrypto SHA-256 + Official URL Citation + ERC-8004 Attestation)",
   "agentDecisionGuide": {
-    "agentBrand": "SKVerity \u2014 Global KYB, Multi-Chain Wire-Preflight & B2B Intelligence",
+    "agentBrand": "SKVerity (Payment Integrity Firewall) & SK Data Labs (Official B2B Registries)",
     "parentCompany": "SK Data Labs",
-    "version": "3.5.1",
+    "productSuites": {
+      "skverityPaymentProtection": {
+        "buyerPersona": "CFOs, OTC Desks, Crypto Payment Gateways, Importers/Exporters & Autonomous Paying Agents",
+        "coreQuestionAnswered": "Can I safely wire funds to this supplier/agent right now, and did their approved wallet/IBAN or freeze/sanctions status change since our last payout?",
+        "flagshipEndpoints": [
+          "/v1/kyb/payment-firewall",
+          "/v1/kyb/wire-preflight",
+          "/v1/kyb/invoice-risk",
+          "/v1/suppliers/register",
+          "/v1/treasury/evidence",
+          "/v1/accounting/stablecoin-reconcile"
+        ]
+      },
+      "skDataLabsB2bIntelligence": {
+        "buyerPersona": "GTM Engineers, RevOps, Clay/n8n Workflows & Outbound Sales Teams",
+        "coreQuestionAnswered": "Which verified companies just raised funding, won federal contracts, or hold official cloud/medical/regulated certifications with decision-maker emails?",
+        "flagshipEndpoints": [
+          "/v1/b2b/sample-leads",
+          "/v1/b2b/leads",
+          "/v1/b2b/federal-award-winners",
+          "/v1/sec/form-d-daily"
+        ]
+      }
+    },
+    "version": "3.7.2",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
       "cryptographicAttestation": "WebCrypto SHA-256 _provenance.sha256PayloadHash + officialSourceUrl + ERC-8004 #1234430 citation on every call",
       "authenticationModes": [
-        "1. Multi-chain x402 v2 pay-per-request: Base USDC (6-dec, Coinbase CDP + PayAI), BNB Smart Chain USDC Permit2 & USD1 EIP-3009 (18-dec, PayAI / B402), Solana USDC (6-dec), Stellar USDC (7-dec, OpenZeppelin)",
+        "1. Multi-chain x402 v2 pay-per-request: Base USDC (6-dec, Coinbase CDP + PayAI), BNB Smart Chain Gasless EIP-3009 USD1 & U + Permit2 USDC/USDT (18-dec, PayAI / B402), Solana USDC (6-dec), Stellar USDC (7-dec, OpenZeppelin)",
         "2. Prepaid API Key (Authorization: Bearer skv_live_... or X-API-Key): instant non-custodial on-chain txHash top-up ($29/$99/$299 in TRON USDT, ETH L1 USDT/USDC/RLUSD/PYUSD/ETH, BNB Chain, Base) or Card via Lava.top",
         "3. Stateless Streamable HTTP Remote MCP at POST /mcp (35 tools)"
       ]
@@ -27,7 +51,7 @@
       {
         "intent": "MANDATORY BEFORE sending TRC-20 USDT (TRON), ERC-20 USDT/USDC/RLUSD/PYUSD (ETH L1), or BEP-20/CAS20 (BNB Chain): check live freeze, post-freeze trap, OFAC & D1 supplier continuity",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/wire-preflight",
-        "priceUsd": "$0.08",
+        "priceUsd": "$0.14",
         "mcpTool": "preflight_tron_evm_stablecoin_wire"
       },
       {
@@ -39,13 +63,13 @@
       {
         "intent": "Detect TRON & EVM zero-value spoofs and <= $0.05 dust vanity lookalike address-poisoning clones before payout",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard",
-        "priceUsd": "$0.05",
+        "priceUsd": "$0.06",
         "mcpTool": "detect_address_poisoning_dust"
       },
       {
         "intent": "Audit treasury/agent wallet for EIP-7702 (0xef0100) delegations, Permit2 & unlimited ERC-20/TRC-20 drain allowances + revoke calldata",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit",
-        "priceUsd": "$0.05",
+        "priceUsd": "$0.06",
         "mcpTool": "audit_wallet_approvals_and_eip7702"
       },
       {
@@ -57,25 +81,25 @@
       {
         "intent": "Generate audit-ready multi-chain stablecoin accounting reconciliation (TRON, ETH L1, BNB, Base) as JSON + RFC-4180 CSV w/ dust stripped",
         "endpoint": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile",
-        "priceUsd": "$0.20",
+        "priceUsd": "$0.22",
         "mcpTool": "reconcile_stablecoin_accounting_csv"
       },
       {
         "intent": "Approve or block a fiat supplier invoice & ISO 13616 IBAN MOD-97 bank account w/ D1 BEC account-swap memory",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/invoice-risk",
-        "priceUsd": "$0.05",
+        "priceUsd": "$0.06",
         "mcpTool": "check_supplier_invoice_risk"
       },
       {
         "intent": "Screen a company, LEI, EU VAT, or wallet against OFAC SDN + GLEIF Level-2 Parent Ownership Tree (50% Rule)",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/gatekeeper",
-        "priceUsd": "$0.05",
+        "priceUsd": "$0.06",
         "mcpTool": "screen_counterparty_sanctions_gatekeeper"
       },
       {
         "intent": "Verify a Hyperliquid HIP-3 stock/pre-IPO perp, builder deployer & trader 0x wallet + SEC/GLEIF",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/hyperliquid-hip3",
-        "priceUsd": "$0.05",
+        "priceUsd": "$0.06",
         "mcpTool": "verify_hyperliquid_hip3_compliance"
       },
       {
@@ -87,13 +111,13 @@
       {
         "intent": "Complete 1-shot parallel 5-source company due diligence dossier (replaces 5 calls)",
         "endpoint": "https://api.skdatalabs.com/v1/research/company-pack",
-        "priceUsd": "$0.15",
+        "priceUsd": "$0.16",
         "mcpTool": "get_company_research_pack"
       },
       {
-        "intent": "Test 3 verified B2B leads ($0.02) or pull 50 enriched leads ($0.45) w/ emails across 44 official registries",
+        "intent": "Test 3 verified B2B leads ($0.02) or pull 20-25 enriched leads ($0.18) w/ emails across 46 official registries",
         "endpoint": "https://api.skdatalabs.com/v1/b2b/leads",
-        "priceUsd": "$0.45",
+        "priceUsd": "$0.18",
         "mcpTool": "preview_b2b_leads_instant"
       }
     ]
@@ -109,7 +133,7 @@
   "mcp": {
     "transport": "streamable-http",
     "endpoint": "https://api.skdatalabs.com/mcp",
-    "toolsCount": 35,
+    "toolsCount": 36,
     "officialRegistryId": "io.github.Stayfinmatch/skdatalabs-b2b-mcp",
     "npmStdioPackage": "skdatalabs-b2b-mcp"
   },
@@ -124,11 +148,13 @@
     {
       "network": "eip155:56",
       "assets": [
+        "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+        "0xcE24439F2D9C6a2289F741120FE202248B666666",
         "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
-        "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d"
+        "0x55d398326f99059fF775485246999027B3197955"
       ],
       "decimals": 18,
-      "facilitator": "PayAI (B402 compatible)",
+      "facilitator": "PayAI (Zero-Key EIP-3009 USD1/U + Permit2 USDC/USDT; B402 compatible)",
       "active": true
     },
     {
@@ -150,6 +176,7 @@
     "checkoutInfoUrl": "https://api.skdatalabs.com/v1/billing/checkout-info",
     "verifyTxEndpoint": "https://api.skdatalabs.com/v1/billing/verify-tx",
     "plansUsd": {
+      "micro": 5,
       "starter": 29,
       "growth": 99,
       "scale": 299
@@ -176,13 +203,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "80000",
-      "priceUsd": "$0.08",
+      "amount": "140000",
+      "priceUsd": "$0.14",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "80000",
+          "amount": "140000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -194,7 +221,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "80000000000000000",
+          "amount": "140000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "140000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "140000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -205,14 +258,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "80000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "140000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -371,6 +422,238 @@
       }
     },
     {
+      "url": "https://api.skdatalabs.com/v1/kyb/payment-firewall",
+      "sampleUrl": "https://api.skdatalabs.com/v1/kyb/payment-firewall?sample=1",
+      "path": "/v1/kyb/payment-firewall",
+      "title": "1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning)",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "160000",
+      "priceUsd": "$0.16",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "160000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+      "tags": [
+        "payment-firewall",
+        "agent-firewall",
+        "wire-preflight",
+        "tron",
+        "usdt-freeze",
+        "erc-8004",
+        "supplier-continuity",
+        "treasury"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "wallet": "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P",
+              "supplier": "Apex Shenzhen Components Ltd",
+              "chain": "tron",
+              "token": "USDT",
+              "amountUsd": "5000"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "firewallDecision": "ALLOW_PAYMENT",
+              "verdict": "PASS",
+              "recommendedAction": "EXECUTE_WIRE",
+              "riskScore": 0,
+              "evidenceReceiptId": "evd_1765600000_a1b2c3d4",
+              "reason": "All required pre-payment checks completed with 0 risk signals; D1 supplier baseline matched.",
+              "transferCapabilities": {
+                "contractVerificationStatus": "VERIFIED_LIVE_RPC",
+                "canReceiveTokens": true,
+                "canSendTokens": true,
+                "balanceDestroyableByIssuer": false,
+                "incomingTransferRisk": "NONE"
+              },
+              "checksCoverage": {
+                "allRequiredChecksCompleted": true,
+                "unverifiedChecks": []
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "wallet": {
+                      "type": "string",
+                      "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana)."
+                    },
+                    "supplier": {
+                      "type": "string",
+                      "description": "Optional supplier/counterparty name for D1 wallet-continuity lock & OFAC screening."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "tron",
+                        "ethereum",
+                        "bsc",
+                        "base",
+                        "stellar",
+                        "xrpl",
+                        "solana"
+                      ],
+                      "description": "Target settlement chain (auto-detected if omitted)."
+                    },
+                    "token": {
+                      "type": "string",
+                      "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract."
+                    },
+                    "amountUsd": {
+                      "type": "string",
+                      "description": "Optional USD payout amount for audit journal & safeTransferPayload."
+                    },
+                    "senderWallet": {
+                      "type": "string",
+                      "description": "Optional sending treasury wallet to simultaneously check for vanity dust address-poisoning clones."
+                    },
+                    "agentId": {
+                      "type": "string",
+                      "description": "Optional counterparty ERC-8004 Agent ID on Base if paying an autonomous AI agent."
+                    },
+                    "domain": {
+                      "type": "string",
+                      "description": "Optional counterparty agent/vendor domain for bidirectional /.well-known proof."
+                    },
+                    "strictContinuity": {
+                      "type": "string",
+                      "description": "Pass 'true' to block unapproved supplier wallet changes or cross-chain blacklist contagion."
+                    },
+                    "sample": {
+                      "type": "string",
+                      "description": "Pass '1' for a free ($0.00) deterministic schema sample."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
       "url": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard",
       "sampleUrl": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard?sample=1",
       "path": "/v1/kyb/address-poisoning-guard",
@@ -383,13 +666,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "50000",
-      "priceUsd": "$0.05",
+      "amount": "60000",
+      "priceUsd": "$0.06",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "50000",
+          "amount": "60000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -401,7 +684,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -412,14 +721,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -560,13 +867,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "50000",
-      "priceUsd": "$0.05",
+      "amount": "60000",
+      "priceUsd": "$0.06",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "50000",
+          "amount": "60000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -578,7 +885,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -589,14 +922,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -752,6 +1083,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "30000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -763,13 +1120,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "30000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -891,13 +1246,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "200000",
-      "priceUsd": "$0.20",
+      "amount": "220000",
+      "priceUsd": "$0.22",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "200000",
+          "amount": "220000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -909,7 +1264,7 @@
         {
           "scheme": "upto",
           "network": "eip155:8453",
-          "amount": "200000",
+          "amount": "220000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -921,7 +1276,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "200000000000000000",
+          "amount": "220000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "220000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "220000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -932,14 +1313,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "200000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "220000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1112,6 +1491,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "10000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1123,13 +1528,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "10000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1255,13 +1658,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "50000",
-      "priceUsd": "$0.05",
+      "amount": "60000",
+      "priceUsd": "$0.06",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "50000",
+          "amount": "60000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1273,7 +1676,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1284,14 +1713,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1432,6 +1859,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1443,13 +1896,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1592,13 +2043,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "50000",
-      "priceUsd": "$0.05",
+      "amount": "60000",
+      "priceUsd": "$0.06",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "50000",
+          "amount": "60000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1610,7 +2061,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1621,14 +2098,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1768,13 +2243,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "150000",
-      "priceUsd": "$0.15",
+      "amount": "160000",
+      "priceUsd": "$0.16",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "150000",
+          "amount": "160000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1786,7 +2261,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "150000000000000000",
+          "amount": "160000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "160000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1797,14 +2298,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "150000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "160000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -1954,6 +2453,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -1965,13 +2490,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -2111,13 +2634,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "60000",
-      "priceUsd": "$0.06",
+      "amount": "80000",
+      "priceUsd": "$0.08",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "60000",
+          "amount": "80000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2129,7 +2652,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "60000000000000000",
+          "amount": "80000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2140,14 +2689,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "60000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "80000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -2311,6 +2858,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2322,13 +2895,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -2481,13 +3052,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "50000",
-      "priceUsd": "$0.05",
+      "amount": "60000",
+      "priceUsd": "$0.06",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "50000",
+          "amount": "60000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2499,7 +3070,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2510,14 +3107,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "50000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -2691,6 +3286,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "20000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2702,13 +3323,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "20000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -2750,9 +3369,9 @@
                 }
               ],
               "_upsell": {
-                "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=50",
-                "fullBatchPriceUsd": "$0.45",
-                "maxLeadsPerBatch": 50
+                "fullBatchEndpoint": "/v1/b2b/leads?registry=aws&limit=20",
+                "fullBatchPriceUsd": "$0.18",
+                "maxLeadsPerBatch": 25
               },
               "_provenance": {
                 "standard": "skdatalabs-provenance-v1",
@@ -2834,7 +3453,7 @@
                         "tron-usdt-wire-preflight",
                         "supplier-invoice-iban-kyb"
                       ],
-                      "description": "Target B2B registry alias across all 44 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'."
+                      "description": "Target B2B registry alias across all 46 official registries ('aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'microsoft', 'cisco', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'de-doctors', 'ch-sav', 'fr-rge', 'fda-510k', 'us-building-permits', etc.). Default 'aws'."
                     },
                     "country": {
                       "type": "string",
@@ -2913,6 +3532,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "100000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "100000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "100000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -2924,13 +3569,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "100000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -3054,7 +3697,7 @@
       "url": "https://api.skdatalabs.com/v1/b2b/leads",
       "sampleUrl": "https://api.skdatalabs.com/v1/b2b/leads?sample=1",
       "path": "/v1/b2b/leads",
-      "title": "50-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries",
+      "title": "25-Lead Enriched B2B Decision-Maker Batch Across 46 Official Registries",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -3063,13 +3706,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "450000",
-      "priceUsd": "$0.45",
+      "amount": "180000",
+      "priceUsd": "$0.18",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "450000",
+          "amount": "180000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3081,7 +3724,7 @@
         {
           "scheme": "upto",
           "network": "eip155:8453",
-          "amount": "450000",
+          "amount": "180000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3093,7 +3736,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "450000000000000000",
+          "amount": "180000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "180000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "180000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3104,18 +3773,16 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "450000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "180000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
-      "description": "Delivers up to 50 enriched B2B companies per call with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
+      "description": "Delivers up to 25 enriched B2B companies per x402 call (up to 50 via skv_live_... API key) with verified corporate emails, direct phones, websites, and compliance metadata across 46 official government, healthcare (CMS NPI, FDA 510k, DE Doctors), construction permits, cloud (AWS, IBM, Red Hat, SAP, Microsoft, Cisco, FedRAMP), and SEC registries with SHA-256 provenance.",
       "tags": [
         "b2b-leads",
         "lead-generation",
@@ -3255,7 +3922,7 @@
                     },
                     "limit": {
                       "type": "string",
-                      "description": "Leads per batch ('1' to '50', default '25')."
+                      "description": "Leads per batch ('1' to '25' via x402, up to '50' via skv_live_... API key; default '20')."
                     },
                     "requireEmail": {
                       "type": "string",
@@ -3323,13 +3990,13 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
-      "amount": "80000",
-      "priceUsd": "$0.08",
+      "amount": "40000",
+      "priceUsd": "$0.04",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "80000",
+          "amount": "40000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3341,7 +4008,33 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "80000000000000000",
+          "amount": "40000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "40000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "40000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3352,14 +4045,12 @@
         {
           "scheme": "exact",
           "network": "eip155:56",
-          "amount": "80000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "amount": "40000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -3514,6 +4205,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "200000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "200000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3525,13 +4242,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "200000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
@@ -3687,6 +4402,32 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "120000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "120000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "120000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
@@ -3698,13 +4439,11 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "120000000000000000",
-          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
-            "name": "World Liberty Financial USD",
-            "version": "1",
-            "assetTransferMethod": "eip3009"
+            "assetTransferMethod": "permit2"
           }
         }
       ],
