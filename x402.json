@@ -2,7 +2,7 @@
   "x402Version": 2,
   "service": "SKVerity \u2014 Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.8.1",
+  "version": "3.9.0",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
@@ -36,20 +36,31 @@
         ]
       }
     },
-    "version": "3.8.1",
+    "version": "3.9.0",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
       "cryptographicAttestation": "WebCrypto SHA-256 _provenance.sha256PayloadHash + officialSourceUrl + ERC-8004 #1234430 citation on every call",
       "authenticationModes": [
-        "1. Multi-chain x402 v2 pay-per-request: Base USDC (6-dec, Coinbase CDP + PayAI), BNB Smart Chain Gasless EIP-3009 USD1 & U + Permit2 USDC/USDT (18-dec, PayAI / B402), Solana USDC (6-dec), Stellar USDC (7-dec, OpenZeppelin)",
-        "2. Prepaid API Key (Authorization: Bearer skv_live_... or X-API-Key): instant non-custodial on-chain txHash top-up ($29/$99/$299 in TRON USDT, ETH L1 USDT/USDC/RLUSD/PYUSD/ETH, BNB Chain, Base) or Card via Lava.top",
-        "3. Stateless Streamable HTTP Remote MCP at POST /mcp (35 tools)"
-      ]
+        "1. Multi-chain x402 v2 pay-per-request ($0.01-$0.22): Base USDC (Coinbase CDP + PayAI), BNB Chain Gasless EIP-3009 USD1 & U + Permit2 USDC/USDT (PayAI/B402), Arbitrum USDC (PayAI), Polygon USDC (PayAI), Avalanche USDC (PayAI), OP Mainnet USDC (Dexter/PayAI), Solana USDC (PayAI/Dexter/CDP), Stellar USDC (OpenZeppelin)",
+        "2. Prepaid API Key (Authorization: Bearer skv_live_... or X-API-Key): instant headless on-chain txHash top-up ($5/$29/$99/$299 on TRON + 7 EVM chains: Ethereum, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche) or Card via Lava.top",
+        "3. Stateless Streamable HTTP Remote MCP at POST /mcp (36 tools) + full Chain-by-Chain Playbook at https://api.skdatalabs.com/llms-full.txt"
+      ],
+      "addressDisambiguationRules": {
+        "tron": "T... (34-char Base58Check, 25 decoded bytes) -> auto-routed to chain='tron'",
+        "solana": "Base58 pubkey (32-44 chars, 32 decoded bytes; supports both Owner Wallet & direct SPL/Token-2022 ATA) -> auto-routed to chain='solana'",
+        "evm": "0x... (40 hex chars) -> shared across 7 EVM chains (ethereum, base, bsc, arbitrum, polygon, optimism, avalanche); ALWAYS pass explicit chain='<network>' or multi-chain sweep chains='all_evm'"
+      }
     },
     "quickRoutingMatrix": [
       {
-        "intent": "MANDATORY BEFORE sending TRC-20 USDT (TRON), ERC-20 USDT/USDC/RLUSD/PYUSD (ETH L1), or BEP-20/CAS20 (BNB Chain): check live freeze, post-freeze trap, OFAC & D1 supplier continuity",
+        "intent": "MANDATORY 1-call pre-payment firewall across TRON, Solana (SPL/Token-2022) & 7 EVM chains (ETH, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche): identity + live freeze/isBlocked + OFAC + D1 continuity + evidence receipt",
+        "endpoint": "https://api.skdatalabs.com/v1/kyb/payment-firewall",
+        "priceUsd": "$0.16",
+        "mcpTool": "run_agent_payment_firewall"
+      },
+      {
+        "intent": "Pre-send smart-contract & ATA freeze gate across TRON, Solana, Ethereum, Base, BNB, Arbitrum, Polygon, OP Mainnet, Avalanche, Stellar & XRPL (PASS/REVIEW/FAIL + safeTransferPayload)",
         "endpoint": "https://api.skdatalabs.com/v1/kyb/wire-preflight",
         "priceUsd": "$0.14",
         "mcpTool": "preflight_tron_evm_stablecoin_wire"
@@ -161,21 +172,28 @@
       "network": "eip155:42161",
       "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
       "decimals": 6,
-      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
+      "facilitator": "PayAI + Dexter (Gasless EIP-3009 Native USDC)",
       "active": true
     },
     {
       "network": "eip155:137",
       "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
       "decimals": 6,
-      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
+      "facilitator": "PayAI + Dexter (Gasless EIP-3009 Native USDC)",
       "active": true
     },
     {
       "network": "eip155:43114",
       "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
       "decimals": 6,
-      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
+      "facilitator": "PayAI + Dexter (Gasless EIP-3009 Native USDC)",
+      "active": true
+    },
+    {
+      "network": "eip155:10",
+      "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "decimals": 6,
+      "facilitator": "Dexter + PayAI (Gasless EIP-3009 Native USDC)",
       "active": true
     },
     {
@@ -219,7 +237,7 @@
       "url": "https://api.skdatalabs.com/v1/kyb/wire-preflight",
       "sampleUrl": "https://api.skdatalabs.com/v1/kyb/wire-preflight?sample=1",
       "path": "/v1/kyb/wire-preflight",
-      "title": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL)",
+      "title": "Multi-Chain Stablecoin Wire-Preflight Gate (TRON, Solana, ETH, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche)",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -329,20 +347,34 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "140000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
-      "description": "Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+      "description": "Pre-payment smart-contract freeze & compliance gate across 9 primary networks + Stellar/XRPL: TRON (TRC-20 USDT bypassing java-tron #6523 + post-freeze trap), Solana (SPL USDC/USDT ATA frozen state + Token-2022 PYUSD PermanentDelegate), Arbitrum/Polygon/OP Mainnet (Circle Native USDC + Omnichain USD\u20ae0 via isBlocked 0xfbac3951 + deprecated USDC.e/legacy-USDT trap guard), Avalanche (Native USDC/USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (USDT/USDC/USD1/U/CAS20), Base, Stellar & XRPL, plus Pending Tether MultiSig proposals, 26,340+ OFAC SDN/CSL records & Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
       "tags": [
         "tron",
+        "solana",
+        "arbitrum",
+        "polygon",
+        "optimism",
+        "avalanche",
+        "usdt0",
         "usdt-freeze",
         "wire-preflight",
-        "stablecoin-payouts",
-        "ethereum",
-        "bnb-chain",
-        "cas20",
         "ofac",
-        "d1-continuity",
-        "treasury"
+        "d1-continuity"
       ],
       "bazaar": {
         "info": {
@@ -406,27 +438,32 @@
                   "properties": {
                     "wallet": {
                       "type": "string",
-                      "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana)."
+                      "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...)."
                     },
                     "chain": {
                       "type": "string",
                       "enum": [
                         "tron",
+                        "solana",
                         "ethereum",
                         "bsc",
                         "base",
-                        "polygon",
                         "arbitrum",
+                        "polygon",
+                        "optimism",
                         "avalanche",
                         "stellar",
-                        "xrpl",
-                        "solana"
+                        "xrpl"
                       ],
-                      "description": "Target settlement blockchain (auto-detected from wallet address if omitted)."
+                      "description": "Target settlement blockchain (auto-detected for TRON T... and Solana Base58; pass explicit EVM chain for 0x... addresses, or use chains='all_evm')."
+                    },
+                    "chains": {
+                      "type": "string",
+                      "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm') evaluated in parallel 1-HTTP JSON-RPC batches."
                     },
                     "token": {
                       "type": "string",
-                      "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract."
+                      "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Base58 Mint."
                     },
                     "supplier": {
                       "type": "string",
@@ -492,7 +529,7 @@
       "url": "https://api.skdatalabs.com/v1/kyb/payment-firewall",
       "sampleUrl": "https://api.skdatalabs.com/v1/kyb/payment-firewall?sample=1",
       "path": "/v1/kyb/payment-firewall",
-      "title": "1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning)",
+      "title": "1-Call Multi-Chain Agent & Supplier Pre-Payment Firewall (TRON, Solana, Arbitrum, Polygon, Optimism, Avalanche, Base, BNB, ETH)",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -602,18 +639,34 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "160000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
-      "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+      "description": "Composite 1-call pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche (Native USDC, USD\u20ae0 isBlocked & deprecated USDC.e guard), Stellar & XRPL: verifies ERC-8004/domain agent identity, live contract/ATA freeze & Pending Tether MultiSig, direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
       "tags": [
         "payment-firewall",
         "agent-firewall",
         "wire-preflight",
         "tron",
-        "usdt-freeze",
-        "erc-8004",
-        "supplier-continuity",
-        "treasury"
+        "solana",
+        "arbitrum",
+        "polygon",
+        "optimism",
+        "avalanche",
+        "usdt0",
+        "erc-8004"
       ],
       "bazaar": {
         "info": {
@@ -675,7 +728,7 @@
                   "properties": {
                     "wallet": {
                       "type": "string",
-                      "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana)."
+                      "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...)."
                     },
                     "supplier": {
                       "type": "string",
@@ -685,21 +738,26 @@
                       "type": "string",
                       "enum": [
                         "tron",
+                        "solana",
                         "ethereum",
                         "bsc",
                         "base",
-                        "polygon",
                         "arbitrum",
+                        "polygon",
+                        "optimism",
                         "avalanche",
                         "stellar",
-                        "xrpl",
-                        "solana"
+                        "xrpl"
                       ],
-                      "description": "Target settlement chain (auto-detected if omitted)."
+                      "description": "Target settlement chain (auto-detected for TRON/Solana; specify target EVM chain for 0x... wallets)."
+                    },
+                    "chains": {
+                      "type": "string",
+                      "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm')."
                     },
                     "token": {
                       "type": "string",
-                      "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract."
+                      "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Mint."
                     },
                     "amountUsd": {
                       "type": "string",
@@ -766,7 +824,7 @@
       "url": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard",
       "sampleUrl": "https://api.skdatalabs.com/v1/kyb/address-poisoning-guard?sample=1",
       "path": "/v1/kyb/address-poisoning-guard",
-      "title": "TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard",
+      "title": "TRON, Solana & 7-Chain EVM Address-Poisoning & Vanity Dust Lookalike Guard",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -876,17 +934,32 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
-      "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+      "description": "Scans recent TRC-20 (TRON), SPL/Token-2022 (Solana), and ERC-20/BEP-20 (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) transfer history for zero-value transfer spoofs, micro-dust probes (<= $0.05), and case-accurate vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
       "tags": [
         "address-poisoning",
         "dust-attack",
         "tron",
-        "ethereum",
-        "bnb-chain",
-        "treasury-security",
-        "anti-spoofing"
+        "solana",
+        "arbitrum",
+        "polygon",
+        "optimism",
+        "avalanche",
+        "treasury-security"
       ],
       "bazaar": {
         "info": {
@@ -938,7 +1011,7 @@
                   "properties": {
                     "wallet": {
                       "type": "string",
-                      "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected."
+                      "description": "Your treasury wallet address (TRON T..., Solana Base58, or EVM 0x...) whose recent history & trusted counterparties are protected."
                     },
                     "candidateRecipient": {
                       "type": "string",
@@ -948,14 +1021,16 @@
                       "type": "string",
                       "enum": [
                         "tron",
+                        "solana",
                         "ethereum",
                         "bsc",
                         "base",
-                        "polygon",
                         "arbitrum",
+                        "polygon",
+                        "optimism",
                         "avalanche"
                       ],
-                      "description": "Blockchain network (auto-detected if omitted)."
+                      "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...)."
                     },
                     "dustThresholdUsd": {
                       "type": "string",
@@ -1009,7 +1084,7 @@
       "url": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit",
       "sampleUrl": "https://api.skdatalabs.com/v1/kyb/approval-drain-audit?sample=1",
       "path": "/v1/kyb/approval-drain-audit",
-      "title": "Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit",
+      "title": "7-Chain EVM & TRON Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -1119,9 +1194,22 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
-      "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+      "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD\u20ae0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
       "tags": [
         "approval-audit",
         "permit2",
@@ -1130,7 +1218,10 @@
         "wallet-security",
         "tron",
         "ethereum",
-        "bnb-chain"
+        "arbitrum",
+        "polygon",
+        "optimism",
+        "avalanche"
       ],
       "bazaar": {
         "info": {
@@ -1189,8 +1280,9 @@
                         "ethereum",
                         "bsc",
                         "base",
-                        "polygon",
                         "arbitrum",
+                        "polygon",
+                        "optimism",
                         "avalanche",
                         "tron"
                       ],
@@ -1358,6 +1450,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "30000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Verifies live on-chain ERC-8004 agent NFT ownership and tokenURI on Base Mainnet (0x8004A169...), validates bidirectional /.well-known/agent-registration.json domain proofs, checks /.well-known/x402.json liveness, and screens the counterparty payTo/owner wallet against US Treasury OFAC SDN. Returns TRUSTED/UNVERIFIED/BLOCK and 0-100 trustScore.",
@@ -1469,7 +1574,7 @@
       "url": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile",
       "sampleUrl": "https://api.skdatalabs.com/v1/accounting/stablecoin-reconcile?sample=1",
       "path": "/v1/accounting/stablecoin-reconcile",
-      "title": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON)",
+      "title": "9-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, Solana & 7 EVM -> CSV + JSON)",
       "service": "SKVerity by SK Data Labs",
       "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
       "discoverable": true,
@@ -1591,18 +1696,33 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "220000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
-      "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+      "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, and Avalanche (USDC, USDT, USD\u20ae0, RLUSD, PYUSD, USD1), strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
       "tags": [
         "accounting",
         "stablecoin-reconciliation",
         "tron-usdt",
+        "solana-usdc",
+        "arbitrum",
+        "polygon",
+        "optimism",
+        "avalanche",
         "csv-export",
-        "treasury",
-        "audit",
-        "cpa",
-        "b2b-payouts"
+        "audit"
       ],
       "bazaar": {
         "info": {
@@ -1657,20 +1777,22 @@
                   "properties": {
                     "wallet": {
                       "type": "string",
-                      "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...)."
+                      "description": "Treasury wallet address to reconcile (TRON T..., Solana Base58, or EVM 0x...)."
                     },
                     "chain": {
                       "type": "string",
                       "enum": [
                         "tron",
+                        "solana",
                         "ethereum",
                         "bsc",
                         "base",
-                        "polygon",
                         "arbitrum",
+                        "polygon",
+                        "optimism",
                         "avalanche"
                       ],
-                      "description": "Blockchain network (auto-detected if omitted)."
+                      "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...)."
                     },
                     "direction": {
                       "type": "string",
@@ -1840,6 +1962,19 @@
           "network": "eip155:43114",
           "amount": "10000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "10000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -2072,6 +2207,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON.",
@@ -2286,6 +2434,19 @@
           "network": "eip155:43114",
           "amount": "50000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "50000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -2535,6 +2696,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON.",
@@ -2774,6 +2948,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "160000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance.",
@@ -2997,6 +3184,19 @@
           "network": "eip155:43114",
           "amount": "50000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "50000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -3243,6 +3443,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "80000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Queries official U.S. Treasury USAspending prime contract awards ($779B+/yr across DoD, HHS, DHS, VA, NASA, and civilian agencies) screened against US Treasury OFAC SDN. Returns recipient companyName, SAM UEI, awardAmountUsd, awardingAgency, NAICS code, corporate website, and kybVerdict with SHA-256 provenance.",
@@ -3480,6 +3693,19 @@
           "network": "eip155:43114",
           "amount": "50000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "50000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -3739,6 +3965,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Screens any company name, 20-char GLEIF LEI, EU VAT ID, French SIRET, or crypto wallet against 26,340+ US Treasury OFAC SDN, Consolidated Non-SDN, and US Trade CSL records plus GLEIF Level-2 Direct and Ultimate Parent ownership trees (OFAC 50% Rule). Returns CLEAR/REVIEW/BLOCK verdict, riskScore, and SHA-256 provenance.",
@@ -3986,6 +4225,19 @@
           "network": "eip155:43114",
           "amount": "20000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "20000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -4278,6 +4530,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "100000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Retrieves newly funded US startups, AI/SaaS companies, and private investment funds from official SEC EDGAR Form D filings enriched with USD capital raised, executive/founder names, corporate domains, verified decision-maker emails, state jurisdiction, and WebCrypto SHA-256 provenance.",
@@ -4515,6 +4780,19 @@
           "network": "eip155:43114",
           "amount": "180000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "180000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -4833,6 +5111,19 @@
             "version": "2",
             "assetTransferMethod": "eip3009"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "40000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance.",
@@ -5061,6 +5352,19 @@
           "network": "eip155:43114",
           "amount": "200000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "200000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
@@ -5297,6 +5601,19 @@
           "network": "eip155:43114",
           "amount": "120000",
           "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "120000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
           "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
           "maxTimeoutSeconds": 300,
           "extra": {
