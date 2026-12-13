@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SKVerity \u2014 Multi-Chain Wire-Preflight, Global KYB & B2B Intelligence (by SK Data Labs)",
-    "version": "3.7.2",
+    "version": "3.8.0",
     "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 46-registry verified B2B lead intelligence ($0.01\u2013$0.22 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430.",
     "termsOfService": "https://api.skdatalabs.com/terms",
     "contact": {
@@ -222,6 +222,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "stellar",
                 "xrpl",
                 "solana"
@@ -496,6 +499,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "stellar",
                 "xrpl",
                 "solana"
@@ -580,6 +586,9 @@
                       "ethereum",
                       "bsc",
                       "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche",
                       "stellar",
                       "xrpl",
                       "solana"
@@ -850,6 +859,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "stellar",
                 "xrpl",
                 "solana"
@@ -1128,6 +1140,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "stellar",
                 "xrpl",
                 "solana"
@@ -1228,6 +1243,9 @@
                       "ethereum",
                       "bsc",
                       "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche",
                       "stellar",
                       "xrpl",
                       "solana"
@@ -1482,7 +1500,10 @@
                 "tron",
                 "ethereum",
                 "bsc",
-                "base"
+                "base",
+                "polygon",
+                "arbitrum",
+                "avalanche"
               ],
               "examples": [
                 "tron"
@@ -1671,7 +1692,10 @@
                 "tron",
                 "ethereum",
                 "bsc",
-                "base"
+                "base",
+                "polygon",
+                "arbitrum",
+                "avalanche"
               ]
             }
           },
@@ -1720,7 +1744,10 @@
                       "tron",
                       "ethereum",
                       "bsc",
-                      "base"
+                      "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche"
                     ],
                     "examples": [
                       "tron"
@@ -1906,6 +1933,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "tron"
               ],
               "examples": [
@@ -2083,6 +2113,9 @@
                 "ethereum",
                 "bsc",
                 "base",
+                "polygon",
+                "arbitrum",
+                "avalanche",
                 "tron"
               ]
             }
@@ -2128,6 +2161,9 @@
                       "ethereum",
                       "bsc",
                       "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche",
                       "tron"
                     ],
                     "examples": [
@@ -2668,7 +2704,10 @@
                 "tron",
                 "ethereum",
                 "bsc",
-                "base"
+                "base",
+                "polygon",
+                "arbitrum",
+                "avalanche"
               ],
               "examples": [
                 "tron"
@@ -2884,7 +2923,10 @@
                 "tron",
                 "ethereum",
                 "bsc",
-                "base"
+                "base",
+                "polygon",
+                "arbitrum",
+                "avalanche"
               ]
             }
           },
@@ -2952,7 +2994,10 @@
                       "tron",
                       "ethereum",
                       "bsc",
-                      "base"
+                      "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche"
                     ],
                     "examples": [
                       "tron"
@@ -10587,7 +10632,10 @@
                       "tron",
                       "ethereum",
                       "bsc",
-                      "base"
+                      "base",
+                      "polygon",
+                      "arbitrum",
+                      "avalanche"
                     ],
                     "description": "Settlement blockchain ('tron', 'ethereum', 'bsc', or 'base'; auto-detected from txHash if omitted)."
                   },
