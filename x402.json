@@ -2,7 +2,7 @@
   "x402Version": 2,
   "service": "SKVerity \u2014 Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.7.2",
+  "version": "3.8.0",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
@@ -36,7 +36,7 @@
         ]
       }
     },
-    "version": "3.7.2",
+    "version": "3.8.0",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
@@ -154,7 +154,28 @@
         "0x55d398326f99059fF775485246999027B3197955"
       ],
       "decimals": 18,
-      "facilitator": "PayAI (Zero-Key EIP-3009 USD1/U + Permit2 USDC/USDT; B402 compatible)",
+      "facilitator": "PayAI (EIP-3009 USD1/U + Permit2 USDC/USDT; B402 compatible)",
+      "active": true
+    },
+    {
+      "network": "eip155:42161",
+      "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimals": 6,
+      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
+      "active": true
+    },
+    {
+      "network": "eip155:137",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "decimals": 6,
+      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
+      "active": true
+    },
+    {
+      "network": "eip155:43114",
+      "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+      "decimals": 6,
+      "facilitator": "PayAI (Gasless EIP-3009 Native USDC)",
       "active": true
     },
     {
@@ -172,6 +193,7 @@
       "active": false
     }
   ],
+  "supportedInspectionChainsEndpoint": "https://api.skdatalabs.com/v1/kyb/supported-chains",
   "directWeb3KeyBilling": {
     "checkoutInfoUrl": "https://api.skdatalabs.com/v1/billing/checkout-info",
     "verifyTxEndpoint": "https://api.skdatalabs.com/v1/billing/verify-tx",
@@ -185,7 +207,10 @@
       "ethereum",
       "tron",
       "bsc",
-      "base"
+      "base",
+      "arbitrum",
+      "polygon",
+      "avalanche"
     ]
   },
   "freeSampleMode": "Append ?sample=1 to any paid /v1/* route for an instant $0.00 deterministic schema sample with SHA-256 provenance.",
@@ -264,6 +289,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "140000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "140000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "140000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -351,6 +415,9 @@
                         "ethereum",
                         "bsc",
                         "base",
+                        "polygon",
+                        "arbitrum",
+                        "avalanche",
                         "stellar",
                         "xrpl",
                         "solana"
@@ -496,6 +563,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "160000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "160000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "160000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
@@ -582,6 +688,9 @@
                         "ethereum",
                         "bsc",
                         "base",
+                        "polygon",
+                        "arbitrum",
+                        "avalanche",
                         "stellar",
                         "xrpl",
                         "solana"
@@ -728,6 +837,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
@@ -802,7 +950,10 @@
                         "tron",
                         "ethereum",
                         "bsc",
-                        "base"
+                        "base",
+                        "polygon",
+                        "arbitrum",
+                        "avalanche"
                       ],
                       "description": "Blockchain network (auto-detected if omitted)."
                     },
@@ -929,6 +1080,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
@@ -999,6 +1189,9 @@
                         "ethereum",
                         "bsc",
                         "base",
+                        "polygon",
+                        "arbitrum",
+                        "avalanche",
                         "tron"
                       ],
                       "description": "Target chain (default 'ethereum'; auto-selects 'tron' for T... wallets)."
@@ -1125,6 +1318,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "30000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "30000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "30000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -1320,6 +1552,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "220000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "220000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "220000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
@@ -1394,7 +1665,10 @@
                         "tron",
                         "ethereum",
                         "bsc",
-                        "base"
+                        "base",
+                        "polygon",
+                        "arbitrum",
+                        "avalanche"
                       ],
                       "description": "Blockchain network (auto-detected if omitted)."
                     },
@@ -1533,6 +1807,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "10000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "10000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "10000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -1720,6 +2033,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Screens Hyperliquid HIP-3 TradFi/Pre-IPO perpetual markets (e.g. NVDA, TSLA, SPACEX), builder/oracle deployers, and trader 0x wallets against 26,340+ US Treasury OFAC SDN records, links underlying corporate issuers to SEC EDGAR & GLEIF LEI, and inspects OI-cap saturation and margin telemetry. Returns PASS/REVIEW/BLOCK JSON.",
@@ -1901,6 +2253,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "50000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "50000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "50000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -2105,6 +2496,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Validates 78-country ISO-13616 IBAN length and MOD-97 checksums, detects cross-border bank vs. supplier corporate domicile mismatches, verifies live EU 27-state VIES VAT, Global GLEIF LEI, and France INSEE status, screens 26,340+ OFAC SDN sanctions, and checks Cloudflare D1 vendor IBAN-swap memory. Returns PASS/REVIEW/BLOCK JSON.",
@@ -2305,6 +2735,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "160000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "160000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "160000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Executes parallel live lookups across Global GLEIF LEI + Level-2 Parent Ownership Tree, EU 27-state VIES VAT, France INSEE, US SEC EDGAR & Form D funding rounds, US Secretary of State corporate filings, USAspending federal contract awards, and US Treasury OFAC SDN sanctions. Returns executiveSummary, kybTrustScore, and SHA-256 provenance.",
@@ -2495,6 +2964,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "50000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "50000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "50000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -2695,6 +3203,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "80000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "80000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "80000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -2900,6 +3447,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "50000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "50000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "50000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -3113,6 +3699,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -3328,6 +3953,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "20000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "20000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "20000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -3575,6 +4239,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "100000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "100000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "100000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Retrieves newly funded US startups, AI/SaaS companies, and private investment funds from official SEC EDGAR Form D filings enriched with USD capital raised, executive/founder names, corporate domains, verified decision-maker emails, state jurisdiction, and WebCrypto SHA-256 provenance.",
@@ -3779,6 +4482,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "180000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "180000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "180000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -4052,6 +4794,45 @@
           "extra": {
             "assetTransferMethod": "permit2"
           }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "40000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "40000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "40000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
         }
       ],
       "description": "Performs real-time legal entity verification against official government registries: European Commission 27-state VIES VAT, Global GLEIF 20-character LEI, French INSEE/SIRENE (SIREN/SIRET & directors), or US SEC EDGAR CIK filings. Returns official legalName, active registration status, address, and SHA-256 provenance.",
@@ -4247,6 +5028,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "200000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "200000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "200000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
@@ -4444,6 +5264,45 @@
           "maxTimeoutSeconds": 300,
           "extra": {
             "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "120000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "120000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "120000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
           }
         }
       ],
