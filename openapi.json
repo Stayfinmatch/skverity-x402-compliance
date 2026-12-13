@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SKVerity \u2014 Multi-Chain Wire-Preflight, Global KYB & B2B Intelligence (by SK Data Labs)",
-    "version": "3.8.1",
+    "version": "3.9.0",
     "description": "TRON First-Class TRC-20 USDT & Ethereum/BNB/Base stablecoin wire-preflight gatekeeper, treasury security (address-poisoning, Permit2/EIP-7702 drain audit, stablecoin CSV accounting reconciliation, ERC-8004 agent scanner), 4-registry corporate KYB, and 46-registry verified B2B lead intelligence ($0.01\u2013$0.22 via x402 v2 or skv_live_... prepaid keys; ?sample=1 free). ERC-8004 Verified Agent #1234430.",
     "termsOfService": "https://api.skdatalabs.com/terms",
     "contact": {
@@ -162,19 +162,20 @@
     "/v1/kyb/wire-preflight": {
       "get": {
         "operationId": "get_v1_kyb_wire_preflight",
-        "summary": "TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.14 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+        "summary": "Multi-Chain Stablecoin Wire-Preflight Gate (TRON, Solana, ETH, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche) ($0.14 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Pre-payment smart-contract freeze & compliance gate across 9 primary networks + Stellar/XRPL: TRON (TRC-20 USDT bypassing java-tron #6523 + post-freeze trap), Solana (SPL USDC/USDT ATA frozen state + Token-2022 PYUSD PermanentDelegate), Arbitrum/Polygon/OP Mainnet (Circle Native USDC + Omnichain USD\u20ae0 via isBlocked 0xfbac3951 + deprecated USDC.e/legacy-USDT trap guard), Avalanche (Native USDC/USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (USDT/USDC/USD1/U/CAS20), Base, Stellar & XRPL, plus Pending Tether MultiSig proposals, 26,340+ OFAC SDN/CSL records & Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
         "tags": [
           "tron",
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "usdt0",
           "usdt-freeze",
           "wire-preflight",
-          "stablecoin-payouts",
-          "ethereum",
-          "bnb-chain",
-          "cas20",
           "ofac",
-          "d1-continuity",
-          "treasury"
+          "d1-continuity"
         ],
         "security": [
           {
@@ -201,7 +202,7 @@
             "name": "wallet",
             "in": "query",
             "required": true,
-            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+            "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...).",
             "schema": {
               "type": "string",
               "examples": [
@@ -214,20 +215,21 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Target settlement blockchain (auto-detected from wallet address if omitted).",
+            "description": "Target settlement blockchain (auto-detected for TRON T... and Solana Base58; pass explicit EVM chain for 0x... addresses, or use chains='all_evm').",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "stellar",
-                "xrpl",
-                "solana"
+                "xrpl"
               ],
               "examples": [
                 "tron"
@@ -236,10 +238,19 @@
             "example": "tron"
           },
           {
+            "name": "chains",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm') evaluated in parallel 1-HTTP JSON-RPC batches.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "token",
             "in": "query",
             "required": false,
-            "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract.",
+            "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Base58 Mint.",
             "schema": {
               "type": "string",
               "examples": [
@@ -443,19 +454,20 @@
       },
       "post": {
         "operationId": "post_v1_kyb_wire_preflight",
-        "summary": "POST /v1/kyb/wire-preflight \u2014 TRON First-Class & Multi-Chain Stablecoin Wire-Preflight Gate (PASS / REVIEW / FAIL) ($0.14 via x402 v2 or skv_live_...)",
-        "description": "Screens TRON TRC-20 USDT, Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (BSC-USD/USDC/USD1/CAS20), Base USDC, Stellar USDC, and XRPL RLUSD payout wallets for live smart-contract blacklists (bypassing java-tron #6523), pending Tether MultiSig freeze proposals, post-freeze incoming traps, 26,340+ US Treasury OFAC SDN records, and Cloudflare D1 supplier wallet swaps. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+        "summary": "POST /v1/kyb/wire-preflight \u2014 Multi-Chain Stablecoin Wire-Preflight Gate (TRON, Solana, ETH, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche) ($0.14 via x402 v2 or skv_live_...)",
+        "description": "Pre-payment smart-contract freeze & compliance gate across 9 primary networks + Stellar/XRPL: TRON (TRC-20 USDT bypassing java-tron #6523 + post-freeze trap), Solana (SPL USDC/USDT ATA frozen state + Token-2022 PYUSD PermanentDelegate), Arbitrum/Polygon/OP Mainnet (Circle Native USDC + Omnichain USD\u20ae0 via isBlocked 0xfbac3951 + deprecated USDC.e/legacy-USDT trap guard), Avalanche (Native USDC/USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (USDT/USDC/USD1/U/CAS20), Base, Stellar & XRPL, plus Pending Tether MultiSig proposals, 26,340+ OFAC SDN/CSL records & Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
         "tags": [
           "tron",
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "usdt0",
           "usdt-freeze",
           "wire-preflight",
-          "stablecoin-payouts",
-          "ethereum",
-          "bnb-chain",
-          "cas20",
           "ofac",
-          "d1-continuity",
-          "treasury"
+          "d1-continuity"
         ],
         "security": [
           {
@@ -482,7 +494,7 @@
             "name": "wallet",
             "in": "query",
             "required": false,
-            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana). (Optional URL override when sending JSON requestBody)",
+            "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -491,28 +503,38 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Target settlement blockchain (auto-detected from wallet address if omitted). (Optional URL override when sending JSON requestBody)",
+            "description": "Target settlement blockchain (auto-detected for TRON T... and Solana Base58; pass explicit EVM chain for 0x... addresses, or use chains='all_evm'). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "stellar",
-                "xrpl",
-                "solana"
+                "xrpl"
               ]
+            }
+          },
+          {
+            "name": "chains",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm') evaluated in parallel 1-HTTP JSON-RPC batches. (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
             }
           },
           {
             "name": "token",
             "in": "query",
             "required": false,
-            "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract. (Optional URL override when sending JSON requestBody)",
+            "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Base58 Mint. (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -573,33 +595,38 @@
                 "properties": {
                   "wallet": {
                     "type": "string",
-                    "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+                    "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...).",
                     "examples": [
                       "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
                     ]
                   },
                   "chain": {
                     "type": "string",
-                    "description": "Target settlement blockchain (auto-detected from wallet address if omitted).",
+                    "description": "Target settlement blockchain (auto-detected for TRON T... and Solana Base58; pass explicit EVM chain for 0x... addresses, or use chains='all_evm').",
                     "enum": [
                       "tron",
+                      "solana",
                       "ethereum",
                       "bsc",
                       "base",
-                      "polygon",
                       "arbitrum",
+                      "polygon",
+                      "optimism",
                       "avalanche",
                       "stellar",
-                      "xrpl",
-                      "solana"
+                      "xrpl"
                     ],
                     "examples": [
                       "tron"
                     ]
                   },
+                  "chains": {
+                    "type": "string",
+                    "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm') evaluated in parallel 1-HTTP JSON-RPC batches."
+                  },
                   "token": {
                     "type": "string",
-                    "description": "Stablecoin symbol ('USDT', 'USDC', 'RLUSD', 'PYUSD', 'USD1') or BNB CAS20 (0xCA52...) token contract.",
+                    "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Base58 Mint.",
                     "examples": [
                       "USDT"
                     ]
@@ -788,17 +815,20 @@
     "/v1/kyb/payment-firewall": {
       "get": {
         "operationId": "get_v1_kyb_payment_firewall",
-        "summary": "1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning) ($0.16 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+        "summary": "1-Call Multi-Chain Agent & Supplier Pre-Payment Firewall (TRON, Solana, Arbitrum, Polygon, Optimism, Avalanche, Base, BNB, ETH) ($0.16 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Composite 1-call pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche (Native USDC, USD\u20ae0 isBlocked & deprecated USDC.e guard), Stellar & XRPL: verifies ERC-8004/domain agent identity, live contract/ATA freeze & Pending Tether MultiSig, direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
         "tags": [
           "payment-firewall",
           "agent-firewall",
           "wire-preflight",
           "tron",
-          "usdt-freeze",
-          "erc-8004",
-          "supplier-continuity",
-          "treasury"
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "usdt0",
+          "erc-8004"
         ],
         "security": [
           {
@@ -825,7 +855,7 @@
             "name": "wallet",
             "in": "query",
             "required": false,
-            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+            "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...).",
             "schema": {
               "type": "string",
               "examples": [
@@ -851,20 +881,21 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Target settlement chain (auto-detected if omitted).",
+            "description": "Target settlement chain (auto-detected for TRON/Solana; specify target EVM chain for 0x... wallets).",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "stellar",
-                "xrpl",
-                "solana"
+                "xrpl"
               ],
               "examples": [
                 "tron"
@@ -873,10 +904,19 @@
             "example": "tron"
           },
           {
+            "name": "chains",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "token",
             "in": "query",
             "required": false,
-            "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract.",
+            "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Mint.",
             "schema": {
               "type": "string",
               "examples": [
@@ -1077,17 +1117,20 @@
       },
       "post": {
         "operationId": "post_v1_kyb_payment_firewall",
-        "summary": "POST /v1/kyb/payment-firewall \u2014 1-Call Agent & Supplier Pre-Payment Firewall (Identity + Freeze + OFAC + D1 Continuity + Poisoning) ($0.16 via x402 v2 or skv_live_...)",
-        "description": "Composite pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines: verifies counterparty ERC-8004/domain identity (if paying an agent), live target-contract stablecoin blacklist & Pending Tether MultiSig proposals (TRON/ETH/BNB/Base), direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+        "summary": "POST /v1/kyb/payment-firewall \u2014 1-Call Multi-Chain Agent & Supplier Pre-Payment Firewall (TRON, Solana, Arbitrum, Polygon, Optimism, Avalanche, Base, BNB, ETH) ($0.16 via x402 v2 or skv_live_...)",
+        "description": "Composite 1-call pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche (Native USDC, USD\u20ae0 isBlocked & deprecated USDC.e guard), Stellar & XRPL: verifies ERC-8004/domain agent identity, live contract/ATA freeze & Pending Tether MultiSig, direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
         "tags": [
           "payment-firewall",
           "agent-firewall",
           "wire-preflight",
           "tron",
-          "usdt-freeze",
-          "erc-8004",
-          "supplier-continuity",
-          "treasury"
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "usdt0",
+          "erc-8004"
         ],
         "security": [
           {
@@ -1114,7 +1157,7 @@
             "name": "wallet",
             "in": "query",
             "required": false,
-            "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana). (Optional URL override when sending JSON requestBody)",
+            "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -1132,28 +1175,38 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Target settlement chain (auto-detected if omitted). (Optional URL override when sending JSON requestBody)",
+            "description": "Target settlement chain (auto-detected for TRON/Solana; specify target EVM chain for 0x... wallets). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "stellar",
-                "xrpl",
-                "solana"
+                "xrpl"
               ]
+            }
+          },
+          {
+            "name": "chains",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm'). (Optional URL override when sending JSON requestBody)",
+            "schema": {
+              "type": "string"
             }
           },
           {
             "name": "token",
             "in": "query",
             "required": false,
-            "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract. (Optional URL override when sending JSON requestBody)",
+            "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Mint. (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -1223,7 +1276,7 @@
                 "properties": {
                   "wallet": {
                     "type": "string",
-                    "description": "Recipient payout wallet address (TRON T..., EVM 0x..., Stellar G..., XRPL r..., or Solana).",
+                    "description": "Recipient payout wallet address (TRON T..., Solana Base58 wallet or ATA, EVM 0x..., Stellar G..., or XRPL r...).",
                     "examples": [
                       "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
                     ]
@@ -1237,26 +1290,31 @@
                   },
                   "chain": {
                     "type": "string",
-                    "description": "Target settlement chain (auto-detected if omitted).",
+                    "description": "Target settlement chain (auto-detected for TRON/Solana; specify target EVM chain for 0x... wallets).",
                     "enum": [
                       "tron",
+                      "solana",
                       "ethereum",
                       "bsc",
                       "base",
-                      "polygon",
                       "arbitrum",
+                      "polygon",
+                      "optimism",
                       "avalanche",
                       "stellar",
-                      "xrpl",
-                      "solana"
+                      "xrpl"
                     ],
                     "examples": [
                       "tron"
                     ]
                   },
+                  "chains": {
+                    "type": "string",
+                    "description": "Optional comma-separated EVM multi-chain sweep (e.g. 'arbitrum,polygon,optimism,avalanche' or 'all_evm')."
+                  },
                   "token": {
                     "type": "string",
-                    "description": "Stablecoin symbol ('USDT', 'USDC', 'USD1', 'U', 'RLUSD', 'PYUSD') or BNB CAS20 contract.",
+                    "description": "Stablecoin symbol ('USDT', 'USDT0', 'USDC', 'PYUSD', 'RLUSD', 'USD1', 'U', 'USDC.e'), EVM 0x... contract, or Solana Mint.",
                     "examples": [
                       "USDT"
                     ]
@@ -1435,16 +1493,18 @@
     "/v1/kyb/address-poisoning-guard": {
       "get": {
         "operationId": "get_v1_kyb_address_poisoning_guard",
-        "summary": "TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+        "summary": "TRON, Solana & 7-Chain EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Scans recent TRC-20 (TRON), SPL/Token-2022 (Solana), and ERC-20/BEP-20 (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) transfer history for zero-value transfer spoofs, micro-dust probes (<= $0.05), and case-accurate vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "address-poisoning",
           "dust-attack",
           "tron",
-          "ethereum",
-          "bnb-chain",
-          "treasury-security",
-          "anti-spoofing"
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "treasury-security"
         ],
         "security": [
           {
@@ -1471,7 +1531,7 @@
             "name": "wallet",
             "in": "query",
             "required": true,
-            "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected.",
+            "description": "Your treasury wallet address (TRON T..., Solana Base58, or EVM 0x...) whose recent history & trusted counterparties are protected.",
             "schema": {
               "type": "string",
               "examples": [
@@ -1493,16 +1553,18 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Blockchain network (auto-detected if omitted).",
+            "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...).",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche"
               ],
               "examples": [
@@ -1631,16 +1693,18 @@
       },
       "post": {
         "operationId": "post_v1_kyb_address_poisoning_guard",
-        "summary": "POST /v1/kyb/address-poisoning-guard \u2014 TRON & EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...)",
-        "description": "Scans recent TRC-20 and ERC-20 transfer history on TRON, Ethereum L1, BNB Chain, and Base for zero-value transfer spoofs, micro-dust probes (<= $0.05), and vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
+        "summary": "POST /v1/kyb/address-poisoning-guard \u2014 TRON, Solana & 7-Chain EVM Address-Poisoning & Vanity Dust Lookalike Guard ($0.06 via x402 v2 or skv_live_...)",
+        "description": "Scans recent TRC-20 (TRON), SPL/Token-2022 (Solana), and ERC-20/BEP-20 (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) transfer history for zero-value transfer spoofs, micro-dust probes (<= $0.05), and case-accurate vanity prefix/suffix lookalike clones impersonating trusted counterparties or D1 approved suppliers. Returns PASS/REVIEW/FAIL JSON with SHA-256 provenance.",
         "tags": [
           "address-poisoning",
           "dust-attack",
           "tron",
-          "ethereum",
-          "bnb-chain",
-          "treasury-security",
-          "anti-spoofing"
+          "solana",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
+          "treasury-security"
         ],
         "security": [
           {
@@ -1667,7 +1731,7 @@
             "name": "wallet",
             "in": "query",
             "required": false,
-            "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected. (Optional URL override when sending JSON requestBody)",
+            "description": "Your treasury wallet address (TRON T..., Solana Base58, or EVM 0x...) whose recent history & trusted counterparties are protected. (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -1685,16 +1749,18 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Blockchain network (auto-detected if omitted). (Optional URL override when sending JSON requestBody)",
+            "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche"
               ]
             }
@@ -1728,7 +1794,7 @@
                 "properties": {
                   "wallet": {
                     "type": "string",
-                    "description": "Your treasury wallet address (TRON T... or EVM 0x...) whose recent history & trusted counterparties are protected.",
+                    "description": "Your treasury wallet address (TRON T..., Solana Base58, or EVM 0x...) whose recent history & trusted counterparties are protected.",
                     "examples": [
                       "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
                     ]
@@ -1739,14 +1805,16 @@
                   },
                   "chain": {
                     "type": "string",
-                    "description": "Blockchain network (auto-detected if omitted).",
+                    "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...).",
                     "enum": [
                       "tron",
+                      "solana",
                       "ethereum",
                       "bsc",
                       "base",
-                      "polygon",
                       "arbitrum",
+                      "polygon",
+                      "optimism",
                       "avalanche"
                     ],
                     "examples": [
@@ -1876,8 +1944,8 @@
     "/v1/kyb/approval-drain-audit": {
       "get": {
         "operationId": "get_v1_kyb_approval_drain_audit",
-        "summary": "Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+        "summary": "7-Chain EVM & TRON Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD\u20ae0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
         "tags": [
           "approval-audit",
           "permit2",
@@ -1886,7 +1954,10 @@
           "wallet-security",
           "tron",
           "ethereum",
-          "bnb-chain"
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche"
         ],
         "security": [
           {
@@ -1933,8 +2004,9 @@
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "tron"
               ],
@@ -2060,8 +2132,8 @@
       },
       "post": {
         "operationId": "post_v1_kyb_approval_drain_audit",
-        "summary": "POST /v1/kyb/approval-drain-audit \u2014 Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...)",
-        "description": "Inspects an EVM (Ethereum L1, BNB Chain, Base) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances, canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+        "summary": "POST /v1/kyb/approval-drain-audit \u2014 7-Chain EVM & TRON Wallet Approval-Drain, Permit2 & EIP-7702 Delegation Security Audit ($0.06 via x402 v2 or skv_live_...)",
+        "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD\u20ae0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
         "tags": [
           "approval-audit",
           "permit2",
@@ -2070,7 +2142,10 @@
           "wallet-security",
           "tron",
           "ethereum",
-          "bnb-chain"
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche"
         ],
         "security": [
           {
@@ -2113,8 +2188,9 @@
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche",
                 "tron"
               ]
@@ -2161,8 +2237,9 @@
                       "ethereum",
                       "bsc",
                       "base",
-                      "polygon",
                       "arbitrum",
+                      "polygon",
+                      "optimism",
                       "avalanche",
                       "tron"
                     ],
@@ -2647,17 +2724,19 @@
     "/v1/accounting/stablecoin-reconcile": {
       "get": {
         "operationId": "get_v1_accounting_stablecoin_reconcile",
-        "summary": "Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...; ?sample=1 free)",
-        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+        "summary": "9-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, Solana & 7 EVM -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...; ?sample=1 free)",
+        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, and Avalanche (USDC, USDT, USD\u20ae0, RLUSD, PYUSD, USD1), strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
         "tags": [
           "accounting",
           "stablecoin-reconciliation",
           "tron-usdt",
+          "solana-usdc",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
           "csv-export",
-          "treasury",
-          "audit",
-          "cpa",
-          "b2b-payouts"
+          "audit"
         ],
         "security": [
           {
@@ -2684,7 +2763,7 @@
             "name": "wallet",
             "in": "query",
             "required": true,
-            "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...).",
+            "description": "Treasury wallet address to reconcile (TRON T..., Solana Base58, or EVM 0x...).",
             "schema": {
               "type": "string",
               "examples": [
@@ -2697,16 +2776,18 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Blockchain network (auto-detected if omitted).",
+            "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...).",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche"
               ],
               "examples": [
@@ -2870,17 +2951,19 @@
       },
       "post": {
         "operationId": "post_v1_accounting_stablecoin_reconcile",
-        "summary": "POST /v1/accounting/stablecoin-reconcile \u2014 Multi-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, ETH L1, BNB, Base -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...)",
-        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers on TRON (TRC-20 USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Smart Chain (USDT/USDC/USD1), or Base (USDC), automatically strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+        "summary": "POST /v1/accounting/stablecoin-reconcile \u2014 9-Chain Stablecoin Accounting & Audit Reconciliation Pack (TRON, Solana & 7 EVM -> CSV + JSON) ($0.22 via x402 v2 or skv_live_...)",
+        "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, and Avalanche (USDC, USDT, USD\u20ae0, RLUSD, PYUSD, USD1), strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
         "tags": [
           "accounting",
           "stablecoin-reconciliation",
           "tron-usdt",
+          "solana-usdc",
+          "arbitrum",
+          "polygon",
+          "optimism",
+          "avalanche",
           "csv-export",
-          "treasury",
-          "audit",
-          "cpa",
-          "b2b-payouts"
+          "audit"
         ],
         "security": [
           {
@@ -2907,7 +2990,7 @@
             "name": "wallet",
             "in": "query",
             "required": false,
-            "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...). (Optional URL override when sending JSON requestBody)",
+            "description": "Treasury wallet address to reconcile (TRON T..., Solana Base58, or EVM 0x...). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string"
             }
@@ -2916,16 +2999,18 @@
             "name": "chain",
             "in": "query",
             "required": false,
-            "description": "Blockchain network (auto-detected if omitted). (Optional URL override when sending JSON requestBody)",
+            "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...). (Optional URL override when sending JSON requestBody)",
             "schema": {
               "type": "string",
               "enum": [
                 "tron",
+                "solana",
                 "ethereum",
                 "bsc",
                 "base",
-                "polygon",
                 "arbitrum",
+                "polygon",
+                "optimism",
                 "avalanche"
               ]
             }
@@ -2982,21 +3067,23 @@
                 "properties": {
                   "wallet": {
                     "type": "string",
-                    "description": "Treasury wallet address to reconcile (TRON T... or EVM 0x...).",
+                    "description": "Treasury wallet address to reconcile (TRON T..., Solana Base58, or EVM 0x...).",
                     "examples": [
                       "TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P"
                     ]
                   },
                   "chain": {
                     "type": "string",
-                    "description": "Blockchain network (auto-detected if omitted).",
+                    "description": "Blockchain network (auto-detected for TRON/Solana; specify EVM network for 0x...).",
                     "enum": [
                       "tron",
+                      "solana",
                       "ethereum",
                       "bsc",
                       "base",
-                      "polygon",
                       "arbitrum",
+                      "polygon",
+                      "optimism",
                       "avalanche"
                     ],
                     "examples": [
