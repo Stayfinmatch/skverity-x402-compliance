@@ -1,0 +1,13 @@
+[package]
+name = "SKVerityPreflightRegistry"
+version = "0.1.0"
+authors = ["Stefan Kachevskii <stefankach@gmail.com>"]
+license = "MIT"
+
+[addresses]
+skverity = "_"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
