@@ -16,6 +16,10 @@
 - **Live Zero-Key Avalanche C-Chain RPC Preflight**: [`https://api.skdatalabs.com/v1/avalanche/preflight?wallet=0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`](https://api.skdatalabs.com/v1/avalanche/preflight?wallet=0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A)
 - **Inspected Avalanche Contracts**: Circle Native `USDC` (`0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E`), Tether Native `USDt` (`0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7`), Circle `EURC` (`0xC891EB4cbdEFf6e073e859e987815Ed1505c2ACD`), plus deprecated `.e` bridge trap detection (`USDC.e` / `USDT.e`).
 - **Solidity Receipt Registry & TypeScript SDK**: [`contracts/PreflightAttestationRegistry.sol`](contracts/PreflightAttestationRegistry.sol) · [`sdk/avalanche-preflight.ts`](sdk/avalanche-preflight.ts)
+- **Verified Snowtrace Contract (`PreflightAttestationRegistry`)**: [`0xac0670beb9af80e6c4adc0e8e64a9934ce67fc61`](https://snowtrace.io/address/0xac0670beb9af80e6c4adc0e8e64a9934ce67fc61)
+- **Deployment Transaction**: [`0x572c6973c0a99d3291614b5ef857ca3bd8712e2621dce9fae36776d7a45b37d0`](https://snowtrace.io/tx/0x572c6973c0a99d3291614b5ef857ca3bd8712e2621dce9fae36776d7a45b37d0)
+- **Circle Native USDC (Avalanche) Attestation Tx**: [`0x053e708d6acd98960ee33c58508d500c40d0b894ba0dced73b5d9cf31d56d3b7`](https://snowtrace.io/tx/0x053e708d6acd98960ee33c58508d500c40d0b894ba0dced73b5d9cf31d56d3b7)
+- **Tether Native USDt (Avalanche) Attestation Tx**: [`0x7d3cdd375536ba214a64a03d5f3cb8d85c9e041f8300effa88503fd59821d8fb`](https://snowtrace.io/tx/0x7d3cdd375536ba214a64a03d5f3cb8d85c9e041f8300effa88503fd59821d8fb)
 <!-- AVALANCHE_MAINNET_END -->
 
 ## Choose the Right Product Suite (3 Focused Lines — Zero Overlap)
