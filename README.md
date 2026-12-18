@@ -30,6 +30,14 @@
 - **Cairo 2 Contract & TypeScript Agent SDK**: [`cairo/Scarb.toml`](cairo/Scarb.toml) · [`cairo/src/lib.cairo`](cairo/src/lib.cairo) · [`sdk/starknet-preflight.ts`](sdk/starknet-preflight.ts)
 <!-- STARKNET_MAINNET_END -->
 
+<!-- APTOS_MAINNET_START -->
+## Aptos Mainnet (`chain_id = 1`) — Fungible Asset (`USDC` / `USDt`) & Move 2 Preflight PoC
+
+- **Live Zero-Key Aptos Mainnet Preflight**: [`https://api.skdatalabs.com/v1/aptos/preflight?account=0x0000000000000000000000000000000000000000000000000000000000000001`](https://api.skdatalabs.com/v1/aptos/preflight?account=0x0000000000000000000000000000000000000000000000000000000000000001)
+- **Inspected Aptos Fungible Assets**: Circle Native `USDC` (`0xbae207659db88bea0cbead6da0ed00aac12edcdda169e591cd41c94180b46f3b`) and Tether Native `USDt` (`0x357b0b74bc833e95a115ad22604854d6b0fca151cecd94111770e5d6ffc9dc2b`) via `0x1::primary_fungible_store::is_frozen`, unified `APT`/`USDC`/`USDt` balances, and 26,325+ US Treasury OFAC SDN screening.
+- **Move 2 Contract & TypeScript Agent SDK**: [`move/Move.toml`](move/Move.toml) · [`move/sources/preflight_registry.move`](move/sources/preflight_registry.move) · [`sdk/aptos-preflight.ts`](sdk/aptos-preflight.ts)
+<!-- APTOS_MAINNET_END -->
+
 ## Choose the Right Product Suite (3 Focused Lines — Zero Overlap)
 
 To keep agent context windows lean and integration paths unambiguous, **SK Data Labs** separates FinTech Compliance, Crypto Quant Execution, and Regulated B2B Lead Scrapers into **3 dedicated suites**:
