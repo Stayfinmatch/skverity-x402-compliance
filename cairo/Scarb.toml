@@ -1,0 +1,13 @@
+[package]
+name = "skverity_starknet_preflight"
+version = "0.1.0"
+edition = "2024_07"
+description = "Stateless Cairo 2 Pre-Settlement Compliance Receipt & SNIP-6 Session-Key Policy Guard for Starknet AI Agents"
+license = "MIT"
+
+[dependencies]
+starknet = ">=2.8.0"
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
