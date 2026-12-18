@@ -22,6 +22,14 @@
 - **Tether Native USDt (Avalanche) Attestation Tx**: [`0x7d3cdd375536ba214a64a03d5f3cb8d85c9e041f8300effa88503fd59821d8fb`](https://snowtrace.io/tx/0x7d3cdd375536ba214a64a03d5f3cb8d85c9e041f8300effa88503fd59821d8fb)
 <!-- AVALANCHE_MAINNET_END -->
 
+<!-- STARKNET_MAINNET_START -->
+## Starknet Mainnet (`SN_MAIN`) — Account Abstraction, Native USDC & Cairo 2 Preflight PoC
+
+- **Live Zero-Key Starknet Mainnet RPC Preflight**: [`https://api.skdatalabs.com/v1/starknet/preflight?account=0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d`](https://api.skdatalabs.com/v1/starknet/preflight?account=0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d)
+- **Inspected Starknet Mainnet Contracts**: Circle Native `USDC` (`0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb`), legacy StarkGate Bridged `USDC.e` exposure detector (`0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8`), native `STRK` gas balance (`0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d`), and SNIP-6 smart-account deployment class hash (`starknet_getClassHashAt`) + 26,325+ US Treasury OFAC SDN screening.
+- **Cairo 2 Contract & TypeScript Agent SDK**: [`cairo/Scarb.toml`](cairo/Scarb.toml) · [`cairo/src/lib.cairo`](cairo/src/lib.cairo) · [`sdk/starknet-preflight.ts`](sdk/starknet-preflight.ts)
+<!-- STARKNET_MAINNET_END -->
+
 ## Choose the Right Product Suite (3 Focused Lines — Zero Overlap)
 
 To keep agent context windows lean and integration paths unambiguous, **SK Data Labs** separates FinTech Compliance, Crypto Quant Execution, and Regulated B2B Lead Scrapers into **3 dedicated suites**:
