@@ -10,6 +10,14 @@
 - **Apify Storefront (`46` Public Actors):** [https://apify.com/skdatalabs](https://apify.com/skdatalabs)
 
 <!-- SKDATALABS_3_PILLARS_ROUTER_START -->
+<!-- AVALANCHE_MAINNET_START -->
+## Avalanche C-Chain Mainnet (`eip155:43114`) — Pre-Settlement Preflight & Attestations
+
+- **Live Zero-Key Avalanche C-Chain RPC Preflight**: [`https://api.skdatalabs.com/v1/avalanche/preflight?wallet=0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`](https://api.skdatalabs.com/v1/avalanche/preflight?wallet=0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A)
+- **Inspected Avalanche Contracts**: Circle Native `USDC` (`0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E`), Tether Native `USDt` (`0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7`), Circle `EURC` (`0xC891EB4cbdEFf6e073e859e987815Ed1505c2ACD`), plus deprecated `.e` bridge trap detection (`USDC.e` / `USDT.e`).
+- **Solidity Receipt Registry & TypeScript SDK**: [`contracts/PreflightAttestationRegistry.sol`](contracts/PreflightAttestationRegistry.sol) · [`sdk/avalanche-preflight.ts`](sdk/avalanche-preflight.ts)
+<!-- AVALANCHE_MAINNET_END -->
+
 ## Choose the Right Product Suite (3 Focused Lines — Zero Overlap)
 
 To keep agent context windows lean and integration paths unambiguous, **SK Data Labs** separates FinTech Compliance, Crypto Quant Execution, and Regulated B2B Lead Scrapers into **3 dedicated suites**:
