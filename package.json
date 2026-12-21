@@ -1,0 +1,16 @@
+{
+  "name": "skverity-x402-compliance",
+  "version": "1.5.0",
+  "private": true,
+  "description": "SKVerity Multi-Chain Pre-Execution Compliance & Treasury Firewall (Starknet SNIP-6, Solana Token-2022, Celo, Circle Arc, Avalanche, 9-Chain Stablecoin Freeze & ISO-13616 IBAN/VIES/OFAC).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/compliance.test.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stayfinmatch/skverity-x402-compliance.git"
+  },
+  "homepage": "https://kyb.skdatalabs.com/docs"
+}
