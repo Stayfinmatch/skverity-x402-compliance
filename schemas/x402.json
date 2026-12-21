@@ -148,7 +148,7 @@
   ],
   "directWeb3KeyBilling": {
     "checkoutInfoUrl": "https://api.skdatalabs.com/v1/billing/checkout-info",
-    "verifyTxEndpoint": "https://api.skdatalabs.com/v1/billing/verify-tx",
+    "verifyTxEndpoint": "https://api.skdatalabs.com/v1/billing/buy-pack-x402",
     "plansUsd": {
       "starter": 29,
       "growth": 99,
