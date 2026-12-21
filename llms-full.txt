@@ -55,8 +55,8 @@ The network you **inspect** is completely independent of the network you use to 
 - **BNB Smart Chain (`eip155:56`):** Gasless EIP-3009 `USD1` & `U` (0 BNB gas!) + Permit2 `USDC`/`USDT` (18 dec) -> PayAI / Binance B402.
 - **Arbitrum (`eip155:42161`), Polygon (`eip155:137`), Avalanche (`eip155:43114`):** Native USDC (6 dec, Gasless EIP-3009) -> PayAI Facilitator + Dexter HA backup.
 - **OP Mainnet (`eip155:10`):** Native USDC (6 dec, Gasless EIP-3009) -> Dexter Facilitator + PayAI backup.
-- **Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`):** Native SPL USDC (6 dec, sponsored `extra.feePayer`) -> PayAI + Dexter + Coinbase CDP (payTo: HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF).
-- **Headless Bulk API Key (`skv_live_...`, $0.058–$0.083/call):** Send $5/$29/$99/$299 on TRON (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) or any of the 7 EVM chains (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`) and POST `{ "txHash": "...", "chain": "..." }` to `https://api.skdatalabs.com/v1/billing/verify-tx`.
+- **Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`):** Native SPL USDC (6 dec, sponsored `extra.feePayer`) -> PayAI + Dexter + Coinbase CDP (payTo: 4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p).
+- **Headless Bulk API Key (`skv_live_...`, $0.058–$0.083/call):** Send $5/$29/$99/$299 on TRON (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) or any of the 7 EVM chains (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`) and POST `{ "txHash": "...", "chain": "..." }` to `https://api.skdatalabs.com/v1/billing/buy-pack-x402`.
 
 ## 4. Deterministic Agent Action Matrix (`firewallDecision` & `verdict`)
 - `ALLOW_PAYMENT` / `PASS`: Live target-chain contract/ATA verified clean, 0 direct/1-hop OFAC matches, 0 pending MultiSig freezes, and D1 supplier wallet continuity matched (or recorded). Safe to sign `safeTransferPayload`.
