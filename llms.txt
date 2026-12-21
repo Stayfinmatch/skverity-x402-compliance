@@ -5,7 +5,7 @@
 ## How Autonomous Agents & B2B Systems Authenticate & Pay
 1. **Free Zero-Cost Preview (`$0.00`):** Append `?sample=1` to any `/v1/*` endpoint to inspect the exact signed JSON schema before paying.
 2. **Multi-Chain x402 v2 Micropayments (`$0.01–$0.22/call`):** Pay per request in Native USDC on **Base** (`eip155:8453`), **Arbitrum** (`eip155:42161`), **Polygon** (`eip155:137`), **Avalanche** (`eip155:43114`), **OP Mainnet** (`eip155:10`), **Solana** (`SPL USDC`), **Stellar** (`SEP-41 USDC`), or Gasless EIP-3009 `USD1` / `U` + Permit2 `USDC` / `USDT` on **BNB Smart Chain** (`eip155:56`). Zero funds charged on HTTP 4xx/5xx.
-3. **Prepaid `skv_live_...` API Key (`$5 / $29 / $99 / $299`):** Top up 100% non-custodially on-chain via `GET https://api.skdatalabs.com/v1/billing/checkout-info` -> `POST https://api.skdatalabs.com/v1/billing/verify-tx` across TRON (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) or any of 7 EVM networks (Ethereum, Base, BNB, Arbitrum, Polygon, OP Mainnet, Avalanche to `0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`).
+3. **Prepaid `skv_live_...` API Key (`$5 / $29 / $99 / $299`):** Top up 100% non-custodially on-chain via `GET https://api.skdatalabs.com/v1/billing/checkout-info` -> `POST https://api.skdatalabs.com/v1/billing/buy-pack-x402` across TRON (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) or any of 7 EVM networks (Ethereum, Base, BNB, Arbitrum, Polygon, OP Mainnet, Avalanche to `0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`).
 4. **Remote MCP Server (36 Tools) & Full Playbook:** Connect `POST https://api.skdatalabs.com/mcp` or `npx skdatalabs-b2b-mcp@1.9.0`, and read `GET https://api.skdatalabs.com/llms-full.txt`.
 
 ## Agent Quick-Routing Playbook (What to Call & Why)
