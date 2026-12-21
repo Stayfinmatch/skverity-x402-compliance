@@ -1,12 +1,16 @@
 {
   "x402Version": 2,
-  "service": "SKVerity \u2014 Global KYB & B2B",
+  "service": "SKVerity — Global KYB & B2B",
   "provider": "SK Data Labs",
-  "version": "3.9.0",
+  "version": "4.2.3",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
   "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
+  "baseAttribution": {
+    "builderCode": "bc_if0irxhl",
+    "erc8021DataSuffix": "0x62635f696630697278686c0b00802180218021802180218021802180218021"
+  },
   "settlementPolicy": "verify-then-fetch-then-settle (zero USDC charged on HTTP 4xx/5xx)",
   "provenanceStandard": "skdatalabs-provenance-v1 (WebCrypto SHA-256 + Official URL Citation + ERC-8004 Attestation)",
   "agentDecisionGuide": {
@@ -36,7 +40,7 @@
         ]
       }
     },
-    "version": "3.9.0",
+    "version": "4.2.3",
     "erc8004AgentId": 1234430,
     "guarantees": {
       "settlementSafety": "Verify-Then-Fetch-Then-Settle ($0 charged on HTTP 4xx/5xx; append ?sample=1 to any route for instant $0.00 schema preview)",
@@ -44,7 +48,7 @@
       "authenticationModes": [
         "1. Multi-chain x402 v2 pay-per-request ($0.01-$0.22): Base USDC (Coinbase CDP + PayAI), BNB Chain Gasless EIP-3009 USD1 & U + Permit2 USDC/USDT (PayAI/B402), Arbitrum USDC (PayAI), Polygon USDC (PayAI), Avalanche USDC (PayAI), OP Mainnet USDC (Dexter/PayAI), Solana USDC (PayAI/Dexter/CDP), Stellar USDC (OpenZeppelin)",
         "2. Prepaid API Key (Authorization: Bearer skv_live_... or X-API-Key): instant headless on-chain txHash top-up ($5/$29/$99/$299 on TRON + 7 EVM chains: Ethereum, Base, BNB, Arbitrum, Polygon, Optimism, Avalanche) or Card via Lava.top",
-        "3. Stateless Streamable HTTP Remote MCP at POST /mcp (36 tools) + full Chain-by-Chain Playbook at https://api.skdatalabs.com/llms-full.txt"
+        "3. Stateless Streamable HTTP Remote MCP at POST /mcp (42 tools) + full Chain-by-Chain Playbook at https://api.skdatalabs.com/llms-full.txt"
       ],
       "addressDisambiguationRules": {
         "tron": "T... (34-char Base58Check, 25 decoded bytes) -> auto-routed to chain='tron'",
@@ -144,7 +148,7 @@
   "mcp": {
     "transport": "streamable-http",
     "endpoint": "https://api.skdatalabs.com/mcp",
-    "toolsCount": 36,
+    "toolsCount": 42,
     "officialRegistryId": "io.github.Stayfinmatch/skdatalabs-b2b-mcp",
     "npmStdioPackage": "skdatalabs-b2b-mcp"
   },
@@ -366,7 +370,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "140000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -374,7 +378,7 @@
           }
         }
       ],
-      "description": "Pre-payment smart-contract freeze & compliance gate across 9 primary networks + Stellar/XRPL: TRON (TRC-20 USDT bypassing java-tron #6523 + post-freeze trap), Solana (SPL USDC/USDT ATA frozen state + Token-2022 PYUSD PermanentDelegate), Arbitrum/Polygon/OP Mainnet (Circle Native USDC + Omnichain USD\u20ae0 via isBlocked 0xfbac3951 + deprecated USDC.e/legacy-USDT trap guard), Avalanche (Native USDC/USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (USDT/USDC/USD1/U/CAS20), Base, Stellar & XRPL, plus Pending Tether MultiSig proposals, 26,340+ OFAC SDN/CSL records & Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
+      "description": "Pre-payment smart-contract freeze & compliance gate across 9 primary networks + Stellar/XRPL: TRON (TRC-20 USDT bypassing java-tron #6523 + post-freeze trap), Solana (SPL USDC/USDT ATA frozen state + Token-2022 PYUSD PermanentDelegate), Arbitrum/Polygon/OP Mainnet (Circle Native USDC + Omnichain USD₮0 via isBlocked 0xfbac3951 + deprecated USDC.e/legacy-USDT trap guard), Avalanche (Native USDC/USDT), Ethereum L1 (USDT/USDC/RLUSD/PYUSD), BNB Chain (USDT/USDC/USD1/U/CAS20), Base, Stellar & XRPL, plus Pending Tether MultiSig proposals, 26,340+ OFAC SDN/CSL records & Cloudflare D1 supplier wallet continuity. Returns PASS | REVIEW | FAIL.",
       "tags": [
         "tron",
         "solana",
@@ -670,7 +674,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "160000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -678,7 +682,7 @@
           }
         }
       ],
-      "description": "Composite 1-call pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche (Native USDC, USD\u20ae0 isBlocked & deprecated USDC.e guard), Stellar & XRPL: verifies ERC-8004/domain agent identity, live contract/ATA freeze & Pending Tether MultiSig, direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
+      "description": "Composite 1-call pre-payment firewall for AI agents, OTC desks, and CFO payout pipelines across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche (Native USDC, USD₮0 isBlocked & deprecated USDC.e guard), Stellar & XRPL: verifies ERC-8004/domain agent identity, live contract/ATA freeze & Pending Tether MultiSig, direct vs 1-hop OFAC sanctions, sender vanity address-poisoning, and D1 supplier wallet continuity. Logs an immutable D1 Treasury Evidence receipt and returns ALLOW_PAYMENT | HOLD_FOR_HUMAN_REVIEW | BLOCK_PAYMENT.",
       "tags": [
         "payment-firewall",
         "agent-firewall",
@@ -977,7 +981,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "60000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -1051,7 +1055,7 @@
                     },
                     "candidateRecipient": {
                       "type": "string",
-                      "description": "Optional target address you are about to pay \u2014 immediately flags FAIL if it is a vanity lookalike clone of a trusted counterparty."
+                      "description": "Optional target address you are about to pay — immediately flags FAIL if it is a vanity lookalike clone of a trusted counterparty."
                     },
                     "chain": {
                       "type": "string",
@@ -1249,7 +1253,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "60000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -1257,7 +1261,7 @@
           }
         }
       ],
-      "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD\u20ae0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
+      "description": "Inspects a 7-chain EVM (Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, Avalanche) or TRON treasury/agent wallet for active EIP-7702 (0xef0100) EOA code delegations, unlimited ERC-20/TRC-20 allowances (USDC, USDT, USD₮0, PYUSD, RLUSD, USD1), canonical Permit2 exposures, EOA drainer spenders, and OFAC-sanctioned spenders. Calculates atRiskBalanceUsd and returns ready-to-sign approve(spender, 0) revokeCalldataHex.",
       "tags": [
         "approval-audit",
         "permit2",
@@ -1517,7 +1521,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "30000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -1551,7 +1555,7 @@
               "verdict": "TRUSTED",
               "recommendedAction": "SAFE_FOR_AUTONOMOUS_X402_AND_MCP",
               "trustScore": 100,
-              "reason": "Verified ERC-8004 Agent #1234430 (SKVerity \u2014 Global KYB & B2B): live Base NFT ownership, bidirectional /.well-known/agent-registration.json proof, and 20-route x402 v2 manifest confirmed."
+              "reason": "Verified ERC-8004 Agent #1234430 (SKVerity — Global KYB & B2B): live Base NFT ownership, bidirectional /.well-known/agent-registration.json proof, and 21-route x402 v2 manifest confirmed."
             }
           }
         },
@@ -1775,7 +1779,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "220000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -1783,7 +1787,7 @@
           }
         }
       ],
-      "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, and Avalanche (USDC, USDT, USD\u20ae0, RLUSD, PYUSD, USD1), strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
+      "description": "Built for B2B finance teams, CPAs, and treasury agents: pulls confirmed stablecoin transfers across TRON (TRC-20 USDT), Solana (SPL USDC/USDT & Token-2022 PYUSD), Ethereum L1, Base, BNB Chain, Arbitrum, Polygon, OP Mainnet, and Avalanche (USDC, USDT, USD₮0, RLUSD, PYUSD, USD1), strips <= $0.05 address-poisoning dust spam, enriches counterparties with Cloudflare D1 supplier names & OFAC compliance flags, computes gross inflows/outflows/net cashflow, and outputs audit-ready JSON rows + RFC-4180 CSV.",
       "tags": [
         "accounting",
         "stablecoin-reconciliation",
@@ -2060,7 +2064,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "10000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -2310,7 +2314,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "60000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -2556,7 +2560,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "50000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -2823,7 +2827,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "60000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -3087,7 +3091,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "160000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -3342,7 +3346,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "50000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -3418,7 +3422,7 @@
                     },
                     "state": {
                       "type": "string",
-                      "description": "Optional state code: 'CT', 'NY', 'CO', 'TX', 'PA', or 'OR'."
+                      "description": "Optional 2-letter US state code across all 8 live Socrata states: 'CT', 'NY', 'CO', 'TX', 'PA', 'OR', 'CA', or 'IL'."
                     },
                     "daysBack": {
                       "type": "string",
@@ -3606,7 +3610,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "80000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -3875,7 +3879,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "50000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -3950,9 +3954,13 @@
                       "type": "string",
                       "description": "Optional exact USDOT number (e.g. '5141568') for instant carrier safety & authority KYB vetting."
                     },
+                    "mc": {
+                      "type": "string",
+                      "description": "Optional FMCSA MC/FF/MX Docket number (e.g. 'MC1582910') resolved live via L&I authority index."
+                    },
                     "query": {
                       "type": "string",
-                      "description": "Optional carrier or freight broker legal/DBA name."
+                      "description": "Optional carrier or freight broker legal/DBA name (or MC docket)."
                     },
                     "state": {
                       "type": "string",
@@ -3960,7 +3968,7 @@
                     },
                     "mode": {
                       "type": "string",
-                      "description": "'new_authorities' (daily new USDOT leads), 'active_fleets', or 'kyb_lookup'."
+                      "description": "'new_authorities' (daily new USDOT leads), 'active_fleets' (MC-insured interstate fleets), 'freight_brokers', or 'kyb_lookup'."
                     },
                     "minTrucks": {
                       "type": "string",
@@ -3977,6 +3985,10 @@
                     "requireEmail": {
                       "type": "string",
                       "description": "Only return carriers with direct MCS-150 filed email (default true)."
+                    },
+                    "requireMcAuthority": {
+                      "type": "string",
+                      "description": "Pass 'true' to return only carriers/brokers with an filed FMCSA L&I MC Docket number."
                     },
                     "limit": {
                       "type": "string",
@@ -4152,7 +4164,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "60000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -4431,7 +4443,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "20000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -4741,7 +4753,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "100000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -5010,7 +5022,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "180000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -5146,7 +5158,7 @@
                         "tron-usdt-wire-preflight",
                         "supplier-invoice-iban-kyb"
                       ],
-                      "description": "Target B2B registry alias or slug across all 38 official sources: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'cisco', 'microsoft', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'uk-gphc', 'uk-ifa', 'uk-trustmark', 'de-doctors', 'de-wpk', 'de-lawyers', 'de-tax', 'ch-medreg', 'ch-sav', 'at-orak', 'fr-rge', 'fr-oec', 'es-insurance', 'it-oam', 'nl-nova', 'ca-lso', 'au-tpb'. Call free GET /v1/b2b/registries for full list."
+                      "description": "Target B2B registry alias or slug across all 46 official sources: 'aws', 'ibm', 'redhat', 'fedramp', 'ai_finops', 'cisco', 'microsoft', 'sap', 'fortinet', 'checkpoint', 'sec-form-d', 'sec-ria', 'uk-sra', 'uk-gphc', 'uk-ifa', 'uk-trustmark', 'de-doctors', 'de-wpk', 'de-lawyers', 'de-tax', 'ch-medreg', 'ch-sav', 'at-orak', 'fr-rge', 'fr-oec', 'es-insurance', 'it-oam', 'nl-nova', 'ca-lso', 'au-tpb'. Call free GET /v1/b2b/registries for full list."
                     },
                     "country": {
                       "type": "string",
@@ -5346,7 +5358,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "40000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -5606,7 +5618,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "200000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
@@ -5698,6 +5710,1208 @@
                       "description": "Optional 2-letter ISO country code ('FR', 'US', 'DE', 'GB', 'CH')."
                     }
                   },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/arbitrage/polymarket-kalshi",
+      "sampleUrl": "https://api.skdatalabs.com/v1/arbitrage/polymarket-kalshi?sample=1",
+      "path": "/v1/arbitrage/polymarket-kalshi",
+      "title": "SKArbitra — Polymarket vs. Kalshi Cross-Venue Arbitrage Spreads (Fee-Adjusted Net Edge)",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "80000",
+      "priceUsd": "$0.08",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "80000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "80000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "80000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "80000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "80000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "80000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
+        }
+      ],
+      "description": "Live strict-twin prediction-market arbitrage scanner matching Polymarket and Kalshi contracts on entity, strike & 36h expiry window with fee-adjusted net edge and direct venue links. Save up to 96% with a $29/mo (5,000 calls) or $79/mo (25,000 calls) package via GET /v1/store.",
+      "tags": [
+        "polymarket",
+        "kalshi",
+        "arbitrage",
+        "prediction-markets",
+        "quant",
+        "x402"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "fed"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "matchedPairsCount": 4,
+              "opportunities": [
+                {
+                  "eventTitle": "Fed Interest Rate Decision",
+                  "polymarketYesPct": 62.5,
+                  "kalshiNoEquivalentYesPct": 58,
+                  "netFeeAdjustedEdgeBps": 295,
+                  "polymarketUrl": "https://polymarket.com",
+                  "kalshiUrl": "https://kalshi.com/markets"
+                }
+              ]
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional market keyword filter (e.g. 'fed', 'bitcoin', 'rates', 'cpi')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/polymarket/orderbook-slippage",
+      "sampleUrl": "https://api.skdatalabs.com/v1/polymarket/orderbook-slippage?sample=1",
+      "path": "/v1/polymarket/orderbook-slippage",
+      "title": "SKArbitra — Polymarket CLOB L2 Depth & $500 / $2,500 VWAP Slippage Calculator",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "60000",
+      "priceUsd": "$0.06",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "60000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
+        }
+      ],
+      "description": "Calculates real-time Polymarket CLOB L2 bid/ask wall imbalance, spread in bps, and exact $500 and $2,500 order VWAP execution slippage before sizing a trade. Save up to 95% with prepaid packages via GET /v1/store.",
+      "tags": [
+        "polymarket",
+        "orderbook",
+        "slippage",
+        "clob",
+        "quant",
+        "x402"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "bitcoin"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "executionVerdict": "READY_LIQUID",
+              "market": {
+                "question": "Bitcoin above strike?",
+                "spreadBps": 40,
+                "slippage500UsdBps": 22,
+                "slippage2500UsdBps": 85
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Market keyword or slug (e.g. 'bitcoin', 'fed', 'recession')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/polymarket/alpha-movers",
+      "sampleUrl": "https://api.skdatalabs.com/v1/polymarket/alpha-movers?sample=1",
+      "path": "/v1/polymarket/alpha-movers",
+      "title": "SKArbitra — Polymarket 5m / 15m / 1h Whale Alpha & Turnover Spike Scanner",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "60000",
+      "priceUsd": "$0.06",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "60000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
+        }
+      ],
+      "description": "Tracks top active Polymarket contracts experiencing live 5m/15m/1h probability repricing and whale volume turnover spikes. Save up to 95% with prepaid packages via GET /v1/store.",
+      "tags": [
+        "polymarket",
+        "whale-tracker",
+        "momentum",
+        "prediction-markets",
+        "x402"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "sortBy": "momentum5m"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "moversCount": 10,
+              "movers": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional topic keyword filter."
+                    },
+                    "sortBy": {
+                      "type": "string",
+                      "enum": [
+                        "momentum5m",
+                        "momentum15m",
+                        "momentum24h",
+                        "volumeSpike",
+                        "volume24h"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/arbitrage/hyperliquid-hip3",
+      "sampleUrl": "https://api.skdatalabs.com/v1/arbitrage/hyperliquid-hip3?sample=1",
+      "path": "/v1/arbitrage/hyperliquid-hip3",
+      "title": "SKArbitra — Hyperliquid HIP-3 Equities & Builder Perps Mark Spread + Funding APR",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "80000",
+      "priceUsd": "$0.08",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "80000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "80000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "80000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "80000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "80000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "80000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "80000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
+        }
+      ],
+      "description": "Scans Hyperliquid HIP-3 builder-deployed equities, commodities & pre-IPO perps (NVDA, TSLA, GOLD, SPACEX) for cross-builder mark spreads (bps), annualized funding APR & OI-cap squeeze alerts. Save up to 96% with packages via GET /v1/store.",
+      "tags": [
+        "hyperliquid",
+        "hip3",
+        "funding-rate",
+        "arbitrage",
+        "perps",
+        "x402"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "query": "NVDA"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "opportunities": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "Optional ticker filter (e.g. 'NVDA', 'TSLA', 'GOLD', 'SPACEX')."
+                    },
+                    "minSpreadBps": {
+                      "type": "string",
+                      "description": "Minimum cross-builder spread in bps (default '0')."
+                    },
+                    "limit": {
+                      "type": "string",
+                      "description": "Max rows to return (1-25, default '10')."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "queryParams"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "example"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "url": "https://api.skdatalabs.com/v1/crypto/token-rugcheck",
+      "sampleUrl": "https://api.skdatalabs.com/v1/crypto/token-rugcheck?sample=1",
+      "path": "/v1/crypto/token-rugcheck",
+      "title": "SKArbitra — 7-Chain Token RugCheck, Honeypot & DEX Liquidity Audit (Solana + 6 EVM)",
+      "service": "SKVerity by SK Data Labs",
+      "iconUrl": "https://raw.githubusercontent.com/Stayfinmatch/skdatalabs-b2b-scrapers-mcp/main/assets/avatar-kyb-1234430.jpg",
+      "discoverable": true,
+      "method": "GET",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+      "amount": "60000",
+      "priceUsd": "$0.06",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "60000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "World Liberty Financial USD",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0xcE24439F2D9C6a2289F741120FE202248B666666",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "United Stables",
+            "version": "1",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "60000000000000000",
+          "asset": "0x55d398326f99059fF775485246999027B3197955",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "60000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "60000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:43114",
+          "amount": "60000",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:10",
+          "amount": "60000",
+          "asset": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "payTo": "0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": "eip3009"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "60000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
+            "areFeesSponsored": true
+          }
+        }
+      ],
+      "description": "Audits any ERC-20 token (Base, Ethereum, Arbitrum, Optimism, Polygon, BSC) or Solana SPL mint for honeypot traps, buy/sell taxes, mint/freeze authority, and same-chain DEX liquidity. Save up to 95% with packages via GET /v1/store.",
+      "tags": [
+        "rugcheck",
+        "honeypot",
+        "solana",
+        "base",
+        "token-security",
+        "x402"
+      ],
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "chain": "base"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "ok": true,
+              "verdict": "SAFE",
+              "riskScore": 5,
+              "chain": "base"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "description": "Token contract address (0x... for EVM or Base58 mint for Solana)."
+                    },
+                    "chain": {
+                      "type": "string",
+                      "enum": [
+                        "base",
+                        "ethereum",
+                        "arbitrum",
+                        "optimism",
+                        "polygon",
+                        "bsc",
+                        "solana"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "address"
+                  ],
                   "additionalProperties": false
                 }
               },
@@ -5867,7 +7081,7 @@
           "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
           "amount": "120000",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "payTo": "HfrDTcGqkKDYs9L3mc6WQ5DgCuDZbC2WVAvW3btTyntF",
+          "payTo": "4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p",
           "maxTimeoutSeconds": 300,
           "extra": {
             "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4",
