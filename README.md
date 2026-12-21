@@ -28,7 +28,7 @@ claude mcp add --transport http skdatalabs-hub https://api.skdatalabs.com/mcp
 
 ## Turnkey B2B Dataset CSV Packs & `$5` Agent Micro-Pack (Zero `APIFY_TOKEN` Needed)
 
-- **Impulse `$5` Agent Micro-Pack (`150` Full Unmasked Calls · `$0.033/call`):** Built for autonomous bots & quick developer sprints — send `$5` USDC/USDT on Base, Solana, or TRON and redeem via `POST /v1/billing/verify-tx` (`planId: "micro_150"`). See [`examples/autonomous_agent_x402_and_5usd_micro_pack.mjs`](examples/autonomous_agent_x402_and_5usd_micro_pack.mjs).
+- **Impulse `$5` Agent Micro-Pack (`150` Full Unmasked Calls · `$0.033/call`):** Built for autonomous bots & quick developer sprints — send `$5` USDC/USDT on Base, Solana, or TRON and redeem via `POST /v1/billing/buy-pack-x402` (`planId: "micro_150"`). See [`examples/autonomous_agent_x402_and_5usd_micro_pack.mjs`](examples/autonomous_agent_x402_and_5usd_micro_pack.mjs).
 - **Pack #1 — US FMCSA Licensed Freight Brokers & Insured Trucking Fleets (`4.54M` Registry + Daily New MC Authorities):** Verified `$75,000` broker bonds, `$750K–$5M` BIPD liability coverage, fleet truck counts, officer names & direct MCS-150 emails -> **[Live Preview & 1-Click CSV Download ($49)](https://api.skdatalabs.com/packs#fmcsa)**
 - **Pack #2 — US Newly Funded Startups & Funds (`SEC EDGAR Form D` Daily Feed):** Fresh `$500K–$100M+` US venture raises enriched with corporate domains, CEO/Founder names & verified decision-maker emails -> **[Live Preview & 1-Click CSV Download ($49)](https://api.skdatalabs.com/packs#form-d)**
 
@@ -72,7 +72,7 @@ claude mcp add --transport http skdatalabs-hub https://api.skdatalabs.com/mcp
 | **Growth All-in-One** | **$99/mo** | **2,500 full KYB + B2B API calls/mo** + **BOTH Weekly FMCSA & SEC Form D CSV Drops** + 200 D1 watched vendors | [Upgrade Growth ($99)](https://api.skdatalabs.com/packs#checkout) |
 | **Scale / Fleet** | **$299/mo** | **10,000 API calls/mo** + 2,000 D1 monitors + priority SLA | [Scale & 2-Sec Web3 Unlock](https://api.skdatalabs.com/packs#checkout) |
 
-> **2-Second Autonomous On-Chain Provisioning (`$5` Micro / `$49` Vault / `$99` Growth):** Transfer USDC/USDT on **Base / Ethereum / BNB / Arbitrum** (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`), **Solana** (`4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p`), or **TRON TRC-20** (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) and `POST https://api.skdatalabs.com/v1/billing/verify-tx` `{ "txHash": "0x..._or_SolanaSig", "planId": "micro_150" }` for an instant `skv_live_...` key.
+> **2-Second Autonomous On-Chain Provisioning (`$5` Micro / `$49` Vault / `$99` Growth):** Transfer USDC/USDT on **Base / Ethereum / BNB / Arbitrum** (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`), **Solana** (`4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p`), or **TRON TRC-20** (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) and `POST https://api.skdatalabs.com/v1/billing/buy-pack-x402` `{ "txHash": "0x..._or_SolanaSig", "planId": "micro_150" }` for an instant `skv_live_...` key.
 
 
 ## Running 10,000–500,000+ Row Custom Enterprise Crawls on Apify? (46 Official Actors)
