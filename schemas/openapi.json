@@ -3346,7 +3346,7 @@
         }
       }
     },
-    "/v1/billing/verify-tx": {
+    "/v1/billing/buy-pack-x402": {
       "post": {
         "summary": "Verify On-Chain Stablecoin/ETH Transaction Hash (TRON, ETH L1, BNB, Base) & Instantly Issue skv_live_... API Key",
         "responses": {
