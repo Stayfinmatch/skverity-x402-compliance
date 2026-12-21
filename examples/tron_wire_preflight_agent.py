@@ -5,7 +5,7 @@ SKVerity v3.4.2 — Python Zero-Dependency Treasury & Autonomous Agent Example
 Demonstrates:
   1. $0.00 schema preview (`?sample=1`) with explicit User-Agent (Cloudflare WAF compliant).
   2. Multi-chain `HTTP 402` challenge inspection (`Base`, `BNB Chain` + `directWeb3KeyBilling` on `TRON` & `ETH L1`).
-  3. Headless 1-tx on-chain `txHash` redemption (`POST /v1/billing/verify-tx`) for TRON / Ethereum L1 agents
+  3. Headless 1-tx on-chain `txHash` redemption (`POST /v1/billing/buy-pack-x402`) for TRON / Ethereum L1 agents
      -> returns a live `skv_live_...` API key with zero UI and zero email!
   4. Authenticated TRON First-Class TRC-20 USDT wire-preflight (`GET /v1/kyb/wire-preflight`).
 """
@@ -45,7 +45,7 @@ def main() -> None:
     cashier = (c402.get("extensions") or {}).get("directWeb3KeyBilling") or {}
     print(f"[2] HTTP {st402} CHALLENGE: x402 accepts={len(c402.get('accepts', []))} chains | TRON treasury={cashier.get('wallets', {}).get('tron')}")
 
-    # 3. Optional: if SKVERITY_API_KEY is set (or redeemed via /v1/billing/verify-tx), run live TRON preflight
+    # 3. Optional: if SKVERITY_API_KEY is set (or redeemed via /v1/billing/buy-pack-x402), run live TRON preflight
     api_key = os.environ.get("SKVERITY_API_KEY", "").strip()
     if api_key:
         st_live, verdict = skverity_request(
