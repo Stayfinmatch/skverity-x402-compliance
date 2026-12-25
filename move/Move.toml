@@ -5,7 +5,10 @@ authors = ["Stefan Kachevskii <stefankach@gmail.com>"]
 license = "MIT"
 
 [addresses]
-skverity = "_"
+skverity = "0xba5e11ed0000000000000000000000000000000000000000000000000000cafe"
+
+[dev-addresses]
+skverity = "0xba5e11ed0000000000000000000000000000000000000000000000000000cafe"
 
 [dependencies.AptosFramework]
 git = "https://github.com/aptos-labs/aptos-framework.git"
